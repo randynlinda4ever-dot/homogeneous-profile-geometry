@@ -25,6 +25,24 @@ The central approach is proof-first: specify the mathematical model, derive exac
 
 All five results are stated for arbitrary admissible finite systems and whole-number parameters. Each theorem also records the hypotheses under which its conclusion holds.
 
+## Formal Lean project
+
+The complete 15-module Lean formalization is published in [formal/](formal/README.md). It includes all source modules, a pinned Lean 4.22.0 toolchain, Lake project configuration, and a strict theorem/axiom audit runner. The project has no Mathlib or third-party Lean package dependency.
+
+Build it from the repository root:
+
+~~~sh
+cd formal
+lake build
+~~~
+
+To reproduce the 129-declaration source audit and check theorem dependencies:
+
+~~~sh
+python tools/audit_lean.py --lean /path/to/lean
+~~~
+
+Omit the --lean argument when Lean 4.22.0 is already on PATH. See [formal/README.md](formal/README.md) and [VERIFICATION.md](VERIFICATION.md) for details.
 ## How HPG develops a result
 
 1. **Model the problem.** Define the state space, observations, admissible parameters, and error assumptions.
@@ -39,6 +57,7 @@ This process distinguishes a mathematical guarantee from an empirical result. A 
 | File | Purpose |
 |---|---|
 | [THEOREMS.md](THEOREMS.md) | Definitions, theorem statements, and complete proof arguments. |
+| [formal/](formal/README.md) | Complete Lean source project and reproducible formal audit. |
 | [VERIFICATION.md](VERIFICATION.md) | Lean verification status, declaration mapping, and formal scope. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Standards for proposing and documenting mathematical results. |
 | [LICENSE](LICENSE) | Repository license. |
