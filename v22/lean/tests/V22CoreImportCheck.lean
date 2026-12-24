@@ -1,0 +1,55 @@
+import Main
+import General
+import PolynomialFamily
+import TrianglePositiveError
+import TriangleWeightedCauchy
+import HPG_v21_Section83_Reduction
+import HPG_v21_Weighted_Routing_AllN
+import HPG_v21_Section83_AllN
+import HPG_v21_Section83_IncidenceIdentity
+import HPG_v21_Section83_SymmetricPairNormalization
+import Section83SymmetricDemandNormalization
+import HPG_v21_Galois_Descent_All_n
+import HPGGaloisOrbitCompression
+import HPGRationalSystemAlgebraicity_Agent3
+import HeterogeneousStarCaps
+
+/-! Independent v22 import gate for all carried-forward source modules. -/
+
+#check HPGSingleCrossing.exact_minimum_distance
+#check HPGSingleCrossing.robust_unique_target
+#check HPGFiniteN.exact_minimum_distance_for_schedule
+#check HPGFiniteN.robust_unique_target_for_schedule
+
+#check HPGPolynomial.anchorPolynomial
+#check HPGPolynomial.anchorPolynomial_natDegree
+#check HPGPolynomial.anchorPolynomial_eval
+#check HPGPolynomial.polynomialFamily 0
+#check HPGPolynomial.polynomialFamily 1
+#check HPGPolynomial.polynomialFamily 2
+
+#check HPGTriangleResearch.triangleForm_sq_le_energy
+#check HPGTriangleResearch.fractional_triangle_bound
+#check HPGSection83.weighted_net_price_reduction
+#check HPGWeightedRouting.weighted_route_bound
+#check HPGWeightedRouting.weighted_half_tour_bound
+#check HPGSection83AllN.all_finite_weighted_net_price
+#check HPGSection83AllN.all_finite_spectral_upper_bound
+#check HPGSection83Incidence.spoke_cost_eq_section83
+#check HPGSection83PairNormalization.demandCost_eq_unorderedDemandCost
+
+#check HPGGaloisDescent.unique_decomposition_is_invariant
+#check HPG.Algebraicity.rationalSystem_has_algebraic_solution
+#check HPGGaloisOrbitCompression.orbitCompressed_average_sum
+#check HPGGaloisOrbitCompression.orbitCompressed_term_count
+
+#check HPGHeterogeneousStar.exists_effective_caps
+
+#print axioms HPGPolynomial.polynomialFamily
+#print axioms HPGWeightedRouting.weighted_route_bound
+#print axioms HPGWeightedRouting.weighted_half_tour_bound
+#print axioms HPGSection83AllN.all_finite_weighted_net_price
+#print axioms HPGSection83AllN.all_finite_spectral_upper_bound
+#print axioms HPGGaloisDescent.unique_decomposition_is_invariant
+#print axioms HPG.Algebraicity.rationalSystem_has_algebraic_solution
+#print axioms HPGGaloisOrbitCompression.orbitCompressed_average_sum
