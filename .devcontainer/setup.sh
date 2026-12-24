@@ -12,7 +12,7 @@ if ! command -v elan >/dev/null 2>&1; then
 fi
 
 export PATH="$HOME/.elan/bin:$PATH"
-WORKSPACE="${CODESPACE_VSCODE_FOLDER:-$(git rev-parse --show-toplevel)}"
+WORKSPACE="$(git rev-parse --show-toplevel)"
 cd "$WORKSPACE/v22/lean"
 
 lean --version
