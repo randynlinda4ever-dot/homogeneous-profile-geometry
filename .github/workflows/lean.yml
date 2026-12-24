@@ -1,0 +1,40 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formal/**"
+      - "THEOREMS.md"
+      - "VERIFICATION.md"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "formal/**"
+      - "THEOREMS.md"
+      - "VERIFICATION.md"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    name: Lean 4.22.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Build the published formal baseline
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: true
+          test: false
+          use-mathlib-cache: false
+
+      - name: Run the strict theorem and axiom audit
+        run: python formal/tools/audit_lean.py
