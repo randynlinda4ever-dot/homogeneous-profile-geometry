@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this research repository, please cite this dated public snapshot. For an HPG v22 documentation-only citation, see v22/CITATION.md."
+message: "If you use HPG, please cite this repository snapshot. For the public HPG v22 Lean source and research release, cite the HPG v22 publication described in v22/CITATION.md."
 title: "Homogeneous Profile Geometry (HPG)"
-abstract: "A proof-first mathematical research programme for structure, information, and computation. This public snapshot contains the reproducible HPG v21 Lean formal baseline and curated HPG v22 research documentation; it does not contain the internal HPG v22 Lean source tree."
+abstract: "A proof-first mathematical research programme for structure, information, and computation. This public repository contains the HPG v22 Lean 4.22.0 source package with 18 registered core modules and 8 import-check fixtures, a separate set of 8 GTC research-only modules, curated HPG v22 research documentation, and the earlier reproducible HPG v21 Lean baseline."
 authors:
   - family-names: "Haidar"
     given-names: "Levi"

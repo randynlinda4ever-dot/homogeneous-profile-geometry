@@ -14,7 +14,13 @@ HPG v22 extends the research programme beyond the earlier robust-identification 
 
 The public Lean source package is in [lean/](lean/README.md). It contains the 18 registered core source roots, 8 independent import-check fixtures, the separately marked 8-module GTC Scratch research set, pinned Lean/Lake configuration, and retained third-party license texts.
 
-To build, run cd v22/lean, then lake build HPGV22Core HPGV22Tests and bash scripts/strict-replay.sh.
+From the repository root:
+
+```sh
+cd v22/lean
+lake build HPGV22Core HPGV22Tests
+bash scripts/strict-replay.sh
+```
 
 The Scratch modules are research-only and are not registered as part of HPGV22Core or HPGV22Tests. They do not constitute a proof or disproof of the Graceful Tree Conjecture.
 

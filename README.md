@@ -41,11 +41,23 @@ The repository includes a configured Lean development container. Codespaces crea
 | **HPG v22** | Registered Lean core, import-check fixtures, and separately marked GTC research modules | [v22/lean/README.md](v22/lean/README.md) |
 | **HPG v21** | Earlier self-contained Lean formal baseline, theorem catalogue, and strict axiom audit | [formal/README.md](formal/README.md) |
 
-To build HPG v22 locally, run cd v22/lean, then lake build HPGV22Core HPGV22Tests and bash scripts/strict-replay.sh.
+Build HPG v22 from the repository root:
+
+```sh
+cd v22/lean
+lake build HPGV22Core HPGV22Tests
+bash scripts/strict-replay.sh
+```
 
 The v22 project pins Lean 4.22.0 and Mathlib 4.22.0. The 18 registered core roots and 8 independent import-check roots are built separately from the 8 GTC Scratch research modules. The GTC material is not part of the registered core and does not prove or disprove the Graceful Tree Conjecture.
 
-To build the published v21 baseline, run cd formal, lake build, and python tools/audit_lean.py.
+Build the published v21 baseline:
+
+```sh
+cd formal
+lake build
+python tools/audit_lean.py
+```
 
 ## Explore the research
 
