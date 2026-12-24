@@ -8,7 +8,7 @@ This roadmap describes the intended direction of Homogeneous Profile Geometry (H
 |---|---|
 | HPG v21 headline mathematics | Published in [THEOREMS.md](THEOREMS.md). |
 | HPG v21 Lean foundation | Published and reproducibly buildable; see [VERIFICATION.md](VERIFICATION.md). |
-| Broader HPG v22 research line | In development; not yet published here as a complete, release-ready package. |
+| HPG v22 curated public documentation | Published under [v22/](v22/); documentation-only. The full research archive and v22 Lean source package are not included in this release. |
 | Generalized structural and tensor theory | Active research direction. |
 | Symmetry and algebraic methods | Active research direction. |
 | Spectral, positivity, and optimization results | Active research direction. |
@@ -52,56 +52,14 @@ Research themes:
 - symmetry actions, invariants, orbit structure, and algebraic descent;
 - structured positivity and spectral constraints.
 
-The publication standard is an exact theorem with a complete proof and a clearly scoped formalization where applicable. Candidate results and partial proof obligations must remain visibly labeled as such.
-
 ## Stage 4 — Turn structure into efficient computation
 
 **Status: Planned research and evaluation**
 
-Investigate whether the mathematical structure can yield practical computational savings.
-
-Objectives:
-- replace redundant enumeration with canonical or symmetry-reduced representations where valid;
-- exploit sparse structure and decompositions;
-- derive algorithms from exact recurrences and structural identities;
-- analyze time, memory, and scaling complexity;
-- benchmark against transparent baselines on identical workloads.
-
-A simpler-looking formula or fewer symbolic terms does not by itself establish a faster algorithm.
+Investigate whether mathematical structure can yield practical computational savings. Complexity analysis and reproducible baselines are required; an algebraic identity alone is not an efficiency result.
 
 ## Stage 5 — Explore applications
 
 **Status: Exploratory**
 
-Potential application areas include:
-
-- robust identification and experiment design;
-- inverse problems and tensor methods;
-- graph, tree, routing, and network optimization;
-- exact algebraic computation;
-- formally verified mathematical and scientific software;
-- mathematical analysis of AI representations, specialist coordination, and selected verification tasks.
-
-Applications become established only when there is a well-defined problem, a correct mapping from the mathematics to that problem, and reproducible evidence of usefulness.
-
-## Publication gates
-
-A new result should enter the established public theorem catalogue only after the following checks appropriate to that result have been completed:
-
-1. **Statement gate:** definitions, domains, quantifiers, and assumptions are explicit.
-2. **Proof gate:** a complete mathematical proof exists, including edge cases.
-3. **Provenance gate:** relevant prior work has been checked and novelty language is appropriately restrained.
-4. **Formal gate:** when Lean verification is claimed, the exact declaration, imports, toolchain, and axiom dependencies are recorded.
-5. **Independence gate:** important formal results receive a separate import or downstream-use check where appropriate.
-6. **Computation gate:** any performance claim is supported by reproducible benchmarks and a stated baseline.
-7. **Documentation gate:** the public theorem catalogue, verification guide, and status labels agree.
-
-Not every exploratory idea needs to pass every gate before it can be discussed. It must, however, be labeled honestly.
-
-## What will not be claimed prematurely
-
-HPG will not describe itself as a completed universal theory, claim mathematical novelty from Lean compilation alone, infer real-world correctness from a formal proof whose assumptions have not been validated, or claim AI improvements without reproducible model evaluations.
-
-## How to follow progress
-
-The public repository will prioritize stable results, reproducible formalizations, and clear research summaries. Internal work files and incomplete candidate proofs are not automatically public releases. When a result is ready, it should arrive with enough context for an independent reader to inspect what is proved and reproduce the relevant checks.
+Potential areas include robust identification, inverse problems, tensor methods, graph/tree/network optimization, exact algebraic computation, formally verified scientific software, and mathematical analysis of AI representations. Applications become established only with a defined problem, a correct mapping, and reproducible evidence.
