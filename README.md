@@ -61,6 +61,8 @@ python tools/audit_lean.py
 
 ## Explore the research
 
+- [Cite this repository](CITATION.cff) or use the [HPG v22 release citation](v22/CITATION.md).
+
 - [HPG v22 research overview](v22/README.md)
 - [Theorem and claim limitations](v22/LIMITATIONS.md)
 - [Public roadmap](ROADMAP.md)
