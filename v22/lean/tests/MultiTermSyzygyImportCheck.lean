@@ -1,0 +1,19 @@
+import MultiTermSyzygy
+
+#check HPGMultiTermSyzygy.rTensor_injective_of_injective
+#check HPGMultiTermSyzygy.rTensor_ker_rangeRestrict
+#check HPGMultiTermSyzygy.rTensor_ker
+#check HPGMultiTermSyzygy.ker_tensorized_sumSubspacesMap
+#check HPGMultiTermSyzygy.relationTensorToKernel
+#check HPGMultiTermSyzygy.relationTensorEquiv
+#check HPGMultiTermSyzygy.ker_constraintsMap
+#check HPGMultiTermSyzygy.ker_constraintsMap_eq_iInf
+#check HPGMultiTermSyzygy.ker_relationConstraintsMap
+#check HPGMultiTermSyzygy.tensorPiLeftEquiv
+#check HPGMultiTermSyzygy.tensorTermCoordinates
+#check HPGMultiTermSyzygy.tensorTermCoordinates_injective
+#check HPGMultiTermSyzygy.tensorTermEmbedding
+#check HPGMultiTermSyzygy.tensorTermEmbedding_injective
+#check HPGMultiTermSyzygy.tensorSumMap
+#check HPGMultiTermSyzygy.ker_tensorSumMap
+#check HPGMultiTermSyzygy.ker_tensorSumMap_eq_preimage_relationTensor

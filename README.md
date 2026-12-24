@@ -2,48 +2,73 @@
 
 **A proof-first mathematical research programme for structure, information, and computation.**
 
+[![Lean verification](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/lean.yml/badge.svg)](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/lean.yml)
+[![Lean 4.22.0](https://img.shields.io/badge/Lean-4.22.0-6f4f9b.svg)](formal/lean-toolchain)
+[![HPG v22 source](https://img.shields.io/badge/HPG-v22%20Lean%20source-blue.svg)](v22/lean/README.md)
+
 HPG studies how complex systems are structured, what can be inferred from partial or imperfect information, which constraints govern their possible states, and how those conclusions can be proved exactly.
 
-**Current public snapshot:** HPG v22 curated documentation  
-**Published formal baseline:** HPG v21 Lean project under `formal/`  
-**Documentation snapshot:** 24 December 2026
+## A flagship theorem: the sharp threshold for target recovery
 
-## Start here
+Suppose each possible world \(h\) predicts a finite answer word \(w_h\), and a transcript may contain at most \(e_h\) substitutions when explained by that world. Let \(t(h)\) be the target associated with \(h\), and let \(D_H\) denote Hamming distance.
 
-- **[HPG v22 public documentation](v22/README.md)** — curated research dossier and supporting release disclosures.
-- [HPG v22 mathematical dossier](v22/HPG_v22_Public_Dossier.md) — research scope and theorem/claim boundaries.
-- [HPG v22 limitations](v22/LIMITATIONS.md) — open questions, assumptions, and non-claims.
-- [HPG v22 publication status](v22/PUBLICATION_STATUS.md) — precise public-release scope.
-- [Source provenance and reuse review](v22/SOURCE_PROVENANCE_AND_REUSE_REVIEW_R20.md) — R20 source-to-expression review summary and qualifications.
-- [External source attribution and change notices](v22/EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md).
-- [AI-origin and MIT boundary](v22/AI_ORIGIN_AND_MIT_BOUNDARY_R20.md) and [third-party notices](v22/THIRD_PARTY_NOTICES.md).
-- [Reproduction guidance](v22/REPRODUCTION.md).
+The target is uniquely determined by every transcript compatible with at least one world **if and only if**
 
-## Published formal baseline
+\[
+\boxed{
+t(h) \ne t(k)
+\quad\Longrightarrow\quad
+D_H(w_h,w_k) > e_h + e_k
+}
+\]
 
-The root [THEOREMS.md](THEOREMS.md), [VERIFICATION.md](VERIFICATION.md), and [formal/](formal/README.md) describe the previously published HPG v21 mathematical foundation: robust target identification, adaptive question planning, shared power-law identification, incomplete-experiment reserve, and new-subject calibration.
+for every pair of worlds \(h,k\).
 
-The HPG v22 documents describe a broader research programme and its current mathematical claim boundary. This update publishes curated v22 documents only; it does not publish the full internal v22 Lean source tree or complete historical master archive. Do not treat the root `formal/` directory as an HPG v22 formalization.
+The strict inequality is sharp. For example, if one explanation permits one incorrect response and another permits two, their predicted answer words must differ in at least four positions. If they differ in only three, a transcript can lie within both error allowances, so the target cannot always be recovered.
 
-## Research directions
+The theorem distinguishes **targets**, not necessarily hidden worlds: two different worlds with the same target do not need to be distinguished. Read the full proof in [THEOREMS.md, Theorem 1](THEOREMS.md#1-exact-target-identification-under-bounded-substitutions), and inspect its Lean declarations in [Identification.lean](formal/HPG21/Identification.lean).
 
-| Area | Public description |
-|---|---|
-| Finite-parameter calibration and robust identification | Conditional finite-n results under explicit crossing and interpolation hypotheses. |
-| Weighted inequalities and routing | Formalized weighted triangle/energy and finite routing statements under stated assumptions. |
-| Tensor and kernel structure | Relations, kernels, tensor constraints, and multi-term syzygy results with explicit hypotheses. |
-| Algebraic symmetry | Finite group actions, orbit compression, and rational-system algebraicity under stated premises. |
-| Weighted cut profiles | Exact finite weighted subset, pair-demand, and cut-deficit identities. |
-| Graceful Tree Conjecture | Research-only rank-transposition analysis; no proof or disproof of the conjecture. |
+## Open the proofs in your browser
 
-The [limitations](v22/LIMITATIONS.md) document distinguishes proved, conditional, partial, empirical, and open statements. Finite experiments are not proofs for all sizes, successful compilation is not proof of novelty, and possible applications are not demonstrated capabilities.
+[**Open HPG in GitHub Codespaces**](https://codespaces.new/randynlinda4ever-dot/homogeneous-profile-geometry)
 
-## Publication and verification boundaries
+The repository includes a configured Lean development container. Codespaces creates a browser-based VS Code environment and installs the pinned Lean toolchain; the setup builds the HPG v22 source package. GitHub account and Codespaces availability are required.
 
-The v22 update is documentation-only. The complete internal R20 archive, historical master dossier, v22 Lean sources, and internal machine-readable origin registers are not distributed here. R20 passed byte-integrity and checksum checks, but those checks are not a completed fresh clean-checkout reproduction or independent peer review.
+## Source and formalization
 
-The project owner waived seven planned external reviewer roles. No external peer review, independent certification, or DOI is claimed. Source review and licensing boundaries are documented in [v22/](v22/).
+| Version | What is published | Build |
+|---|---|---|
+| **HPG v22** | Registered Lean core, import-check fixtures, and separately marked GTC research modules | [v22/lean/README.md](v22/lean/README.md) |
+| **HPG v21** | Earlier self-contained Lean formal baseline, theorem catalogue, and strict axiom audit | [formal/README.md](formal/README.md) |
 
-## License
+Build HPG v22 from the repository root:
 
-See [LICENSE](LICENSE). The HPG MIT notice applies only to original HPG-owned human-authored expression, to the extent the project owner holds the relevant rights. Third-party works and dependencies retain their own licenses and notices.
+```sh
+cd v22/lean
+lake build HPGV22Core HPGV22Tests
+bash scripts/strict-replay.sh
+```
+
+The v22 project pins Lean 4.22.0 and Mathlib 4.22.0. The 18 registered core roots and 8 independent import-check roots are built separately from the 8 GTC Scratch research modules. The GTC material is not part of the registered core and does not prove or disprove the Graceful Tree Conjecture.
+
+Build the published v21 baseline:
+
+```sh
+cd formal
+lake build
+python tools/audit_lean.py
+```
+
+## Explore the research
+
+- [Cite this repository](CITATION.cff) or use the [HPG v22 release citation](v22/CITATION.md).
+
+- [HPG v22 research overview](v22/README.md)
+- [Theorem and claim limitations](v22/LIMITATIONS.md)
+- [Public roadmap](ROADMAP.md)
+- [Research vision](VISION.md)
+- [Contribution and proof standards](CONTRIBUTING.md)
+
+## Provenance and licensing
+
+The project’s human/AI contribution record, MIT scope, third-party dependency notices, and independent-review status are collected in [PROVENANCE.md](PROVENANCE.md). The detailed v22 research limitations remain in [v22/LIMITATIONS.md](v22/LIMITATIONS.md).

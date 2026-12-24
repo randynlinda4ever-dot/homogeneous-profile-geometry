@@ -1,0 +1,20 @@
+import TriangleWeightedCauchy
+import HPG_v21_Section83_Reduction
+
+#check HPGTriangleResearch.triangleForm_sq_le_energy
+#check HPGTriangleResearch.fractional_triangle_bound
+#check HPGTriangleResearch.normalized_capture_square_le
+#check HPGSection83.weighted_net_price_reduction
+#check HPGSection83.balanced_mass_cap
+#check HPGSection83.dominant_mass_cap
+#check HPGSection83.section83_upper_bound_of_mass_cap
+#check HPGSection83.toy_mass_inequality_fails
+
+#print axioms HPGTriangleResearch.triangleForm_sq_le_energy
+#print axioms HPGTriangleResearch.fractional_triangle_bound
+#print axioms HPGTriangleResearch.normalized_capture_square_le
+#print axioms HPGSection83.weighted_net_price_reduction
+#print axioms HPGSection83.section83_upper_bound_of_mass_cap
+#print axioms HPGSection83.toyWire_triangle
+#print axioms HPGSection83.toy_half_tour
+#print axioms HPGSection83.toy_mass_inequality_fails

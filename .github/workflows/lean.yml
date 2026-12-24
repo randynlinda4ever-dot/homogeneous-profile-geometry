@@ -1,0 +1,54 @@
+name: Lean verification
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formal/**"
+      - "THEOREMS.md"
+      - "VERIFICATION.md"
+      - "v22/lean/**"
+      - ".devcontainer/**"
+      - ".github/workflows/lean.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "formal/**"
+      - "THEOREMS.md"
+      - "VERIFICATION.md"
+      - "v22/lean/**"
+      - ".devcontainer/**"
+      - ".github/workflows/lean.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lean-v21:
+    name: HPG v21 — Lean 4.22.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Build the published v21 formal baseline
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: formal
+          build: true
+          test: false
+          use-mathlib-cache: false
+      - name: Run the strict theorem and axiom audit
+        run: python formal/tools/audit_lean.py
+  lean-v22:
+    name: HPG v22 — Lean 4.22.0
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Build the registered v22 core and import checks
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: v22/lean
+          build: true
+          test: false
+          use-mathlib-cache: true
+      - name: Run strict source/import replay and proof-escape scan
+        run: bash v22/lean/scripts/strict-replay.sh

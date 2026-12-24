@@ -1,0 +1,18 @@
+import WeightedCutProfile
+
+#check HPGWeightedCutProfile.totalWeight
+#check HPGWeightedCutProfile.subsetWeight
+#check HPGWeightedCutProfile.subsetSquareWeight
+#check HPGWeightedCutProfile.outsideWeight
+#check HPGWeightedCutProfile.crossPairDemand
+#check HPGWeightedCutProfile.internalOrderedPairDemand
+#check HPGWeightedCutProfile.pairCutDemand
+#check HPGWeightedCutProfile.privateCutBudget
+#check HPGWeightedCutProfile.cutDeficit
+#check HPGWeightedCutProfile.outsideWeight_eq
+#check HPGWeightedCutProfile.crossPairDemand_eq
+#check HPGWeightedCutProfile.diagonalPairDemand_eq
+#check HPGWeightedCutProfile.internalOrderedPairDemand_eq
+#check HPGWeightedCutProfile.privateCutBudget_sum_eq
+#check HPGWeightedCutProfile.weightedCutDeficit_formula
+#print axioms HPGWeightedCutProfile.weightedCutDeficit_formula

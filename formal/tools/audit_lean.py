@@ -167,8 +167,25 @@ if __name__ == "__main__":
     parser.add_argument(
         "--lean",
         type=Path,
-        default=Path(shutil.which("lean") or "lean"),
+        default=None,
         help="Path to the Lean 4.22.0 executable",
     )
     options = parser.parse_args()
-    audit(options.lean)
+    lean_exe = options.lean
+    if lean_exe is None:
+        elan = shutil.which("elan")
+        resolved = None
+        if elan is not None and (ROOT / "lean-toolchain").is_file():
+            probe = subprocess.run(
+                [elan, "which", "lean"],
+                cwd=ROOT,
+                encoding="utf-8",
+                capture_output=True,
+                check=False,
+            )
+            if probe.returncode == 0 and probe.stdout.strip():
+                candidate = Path(probe.stdout.strip())
+                if candidate.is_file():
+                    resolved = candidate
+        lean_exe = resolved or Path(shutil.which("lean") or "lean")
+    audit(lean_exe)

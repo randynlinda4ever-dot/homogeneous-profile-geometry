@@ -1,0 +1,25 @@
+HPG LICENSE SCOPE NOTICE
+
+The MIT License text below applies only to original HPG-owned human-authored project expression created by Levi Haidar, and only to the extent the project owner holds the applicable rights in that expression. It does not apply to third-party components or works, material included under separate license or permission, or portions for which the project does not hold the relevant rights. It does not claim copyright in expression generated wholly by an AI system without qualifying human authorship. AI-assisted or machine-generated release-preparation documents and inventories are identified in Metadata/AI_ASSISTED_RELEASE_DOCUMENTATION_REGISTER.csv; their inclusion does not automatically place them under this MIT grant. Third-party dependencies and embedded materials retain their own licenses and notices. The MIT license text below is unchanged; this scope notice defines the HPG material to which the project intends it to apply.
+
+MIT License
+
+Copyright (c) 2026 Levi Haidar
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
