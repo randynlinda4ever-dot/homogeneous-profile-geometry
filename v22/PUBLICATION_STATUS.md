@@ -1,32 +1,33 @@
-# HPG v22 — Public Documentation Release Status
+# HPG v22 — public release status
 
 **Snapshot:** 24 December 2026  
-**Scope:** Curated documentation-only publication
+**Release scope:** curated research documentation and Lean source package
 
-## Included
+## Published
 
-- Curated HPG v22 mathematical dossier
-- Limitations and open-problem boundaries
-- Provenance and AI-origin disclosures
-- Source-to-expression review summary
-- External attribution and change notices
-- Third-party license boundary
-- Reproduction and verification qualifications
+- Curated HPG v22 public research dossier, limitations, attribution, and third-party notices.
+- Runnable Lean source package under [lean/](lean/README.md), containing 18 registered core source roots and 8 independent import-check fixtures.
+- Eight GTC rank-transposition modules in lean/Scratch/, clearly separated from the registered core.
+- Lean 4.22.0 toolchain pin, Lake package configuration/manifest, strict source/import replay script, and 12 retained upstream dependency license/permission texts.
+- Root [PROVENANCE.md](../PROVENANCE.md), which explains owner-origin statements, supervised AI work, the limited MIT scope, third-party notices, and verification boundaries.
 
 ## Not included
 
-The full historical master dossier, internal R20 candidate archive, HPG v22 Lean source tree, internal machine-readable origin registers, internal audit workpapers, and ProofWidgets npm subtree/assets are not included. The root `formal/` directory remains the published HPG v21 Lean baseline.
+The full historical master dossier, internal R20 candidate archive, private audit workpapers, and full machine-readable origin/rights registers are not included. The excluded ProofWidgets npm lockfile, npm-installed dependencies, generated widget bundle, fonts, and widget assets are not redistributed.
 
-## Source review
+## Verification
 
-R20 records origin/expression information for 710 master blocks, context for all 145 URL locators, direct page/repository/API/dataset checks for 108 URL rows, and context-only status for 37. Seventeen source families have attribution/change records; 114 candidate package paths have origin/licensing classifications.
+The R20 clean-room reproduction record reports:
 
-The review did not identify verbatim external proof prose, copied external code, or external figures/assets in the checked HPG content. This is a bounded finding, not a line-by-line comparison of every cited source or a legal opinion. F-012 exact-version indexed metadata reports CC BY 4.0, but the official Hexagon page was not directly accessible; only a brief attributed result summary is retained in the internal candidate.
+- Fresh Lake build of HPGV22Core and HPGV22Tests under Lean 4.22.0.
+- Strict warning-as-error replay of 18/18 registered core roots and 8/8 import-check roots.
+- No explicit axiom, sorry, or admit declaration hits in the 26 registered source/import files.
+- Separate strict warning-as-error compilation of the 8 GTC Scratch modules.
 
-## Verification and review
+The public GitHub Actions workflow repeats the v21 and v22 builds and strict checks. Consult the live Actions page for the current hosted result; do not treat a newly added workflow as a completed passing run.
 
-R20 passed 114/114 package-to-extraction byte comparisons and 113/113 payload checksum/size checks. This does not establish a fresh clean-checkout reproduction of the exact archive. Seven planned external review roles were waived by the project owner; no peer review, external certification, or DOI is claimed.
+## Review and claim boundaries
 
-## License
+The project owner waived seven planned external reviews. No independent mathematical, technical, or dossier review was performed. This is not a peer-reviewed or externally certified release.
 
-The HPG MIT scope is limited to original HPG-owned human-authored expression, to the extent the owner holds the relevant rights. No blanket HPG copyright or MIT coverage is asserted for wholly AI-generated expression. Third-party sources and dependencies retain their own licenses and notices.
+OPEN and PARTIAL mathematical claims remain labelled in [LIMITATIONS.md](LIMITATIONS.md). The Graceful Tree Conjecture remains unresolved. The v22 Lean package is a source publication, not a claim that every statement in the historical master dossier has been proved.

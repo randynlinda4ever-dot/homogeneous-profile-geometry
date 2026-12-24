@@ -1,28 +1,25 @@
-# HPG v22 — Public Documentation
+# HPG v22 — public research and Lean source
 
-**Snapshot:** 24 December 2026  
-**Scope:** Curated mathematical and research documentation
+HPG v22 extends the research programme beyond the earlier robust-identification baseline into finite-parameter calibration, weighted inequalities and routing, tensor/kernel structure, algebraic symmetry, weighted cut profiles, and exploratory rank-transposition work related to the Graceful Tree Conjecture.
 
-HPG v22 broadens the HPG research programme across finite-parameter calibration and robust identification, weighted inequalities and routing, tensor and kernel structure, algebraic symmetry, weighted cut profiles, and rank-transposition research related to the Graceful Tree Conjecture.
-
-## Read this first
+## Read the research
 
 1. [Mathematical dossier](HPG_v22_Public_Dossier.md)
 2. [Limitations and open questions](LIMITATIONS.md)
-3. [Publication scope and status](PUBLICATION_STATUS.md)
-4. [Provenance](PROVENANCE.md)
-5. [Source-to-expression review](SOURCE_PROVENANCE_AND_REUSE_REVIEW_R20.md)
-6. [External attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
-7. [AI-origin and MIT boundary](AI_ORIGIN_AND_MIT_BOUNDARY_R20.md)
-8. [Third-party notices](THIRD_PARTY_NOTICES.md)
-9. [Reproduction boundaries](REPRODUCTION.md)
+3. [Publication status](PUBLICATION_STATUS.md)
+4. [External-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
+5. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
-## Important scope note
+## Inspect and build the Lean source
 
-This directory publishes documentation only. It does not include the internal HPG v22 Lean source tree, complete historical master dossier, internal R20 archive, or private audit workpapers. The repository's root `formal/` directory remains the previously published HPG v21 Lean baseline.
+The public Lean source package is in [lean/](lean/README.md). It contains the 18 registered core source roots, 8 independent import-check fixtures, the separately marked 8-module GTC Scratch research set, pinned Lean/Lake configuration, and retained third-party license texts.
 
-The Graceful Tree Conjecture remains unresolved. Seven planned external review roles were waived by the project owner; no peer review or external certification is claimed.
+To build, run cd v22/lean, then lake build HPGV22Core HPGV22Tests and bash scripts/strict-replay.sh.
 
-## License
+The Scratch modules are research-only and are not registered as part of HPGV22Core or HPGV22Tests. They do not constitute a proof or disproof of the Graceful Tree Conjecture.
 
-The root [LICENSE](../LICENSE) applies only to original HPG-owned human-authored expression to the extent the owner holds the relevant rights. Third-party materials retain their own terms.
+## Release boundaries
+
+The full historical master dossier, internal R20 archive, private workpapers, and full machine-readable audit registers are not included. The root [PROVENANCE.md](../PROVENANCE.md) explains the human/AI contribution record, MIT scope, third-party dependency boundaries, and verification/review limits.
+
+No external peer review or independent certification is claimed. The OPEN/PARTIAL status of mathematical dependencies is preserved in [LIMITATIONS.md](LIMITATIONS.md).
