@@ -22,7 +22,7 @@ Fix a finite list of m≥ 0 probes. Each world h∈ H predicts an answer word
 
 > wₕ=(o(h,q₁),…,o(h,qₘ))
 
-over a common answer alphabet. Let eₕ∈mathbb N be the maximum number of substitutions allowed when world h explains an observed transcript. Insertions and deletions are not allowed.
+over a common answer alphabet. Let eₕ∈ℕ be the maximum number of substitutions allowed when world h explains an observed transcript. Insertions and deletions are not allowed.
 
 Write D(u,v) for Hamming distance, the number of positions at which two equal-length words differ. A transcript is compatible with h when its Hamming distance from wₕ is at most eₕ.
 
@@ -62,7 +62,7 @@ The criterion separates targets, not necessarily every hidden detail of a world.
 
 Let H be a finite set of possible worlds, T a target set, and t:H→ T the target map. Let Q be a finite, exhaustive menu of questions, and let A be a finite, exhaustive reply alphabet. The predicted reply to question q∈ Q in world h is o(h,q)∈ A.
 
-A current state V is a nonempty finite set of pairs (h,r), where r∈mathbb N is that world's remaining substitution allowance. Each question has a positive integer cost c(q)≥1. The remaining total budget is B∈mathbb N.
+A current state V is a nonempty finite set of pairs (h,r), where r∈ℕ is that world's remaining substitution allowance. Each question has a positive integer cost c(q)≥1. The remaining total budget is B∈ℕ.
 
 For a question q and reply a∈ A, define
 
@@ -102,17 +102,17 @@ The recurrence is an exact decision specification for finite adaptive experiment
 
 ### Setting
 
-Let S be a nonempty finite set of subjects and let Q be a finite schedule of N readings. Each reading is a pair (s,x), with subject s∈ S and positive integer input x∈mathbb N₊.
+Let S be a nonempty finite set of subjects and let Q be a finite schedule of N readings. Each reading is a pair (s,x), with subject s∈ S and positive integer input x∈ℕ₊.
 
 The unknown law has the form
 
 > y=cₛ xᵈ,
 
-where the shared exponent d∈mathbb N is nonnegative and each subject has its own unknown positive integer coefficient cₛ∈mathbb N₊. Across the entire schedule, at most e∈mathbb N readings may be replaced by arbitrary incorrect values.
+where the shared exponent d∈ℕ is nonnegative and each subject has its own unknown positive integer coefficient cₛ∈ℕ₊. Across the entire schedule, at most e∈ℕ readings may be replaced by arbitrary incorrect values.
 
 Let n₍s,x₎ be the number of readings at input x for subject s. Define the effective separation of the schedule by
 
-> I(Q)=N-∑₍s∈ S₎max₍x∈mathbb N₊₎n₍s,x₎.
+> I(Q)=N-∑₍s∈ S₎max₍x∈ℕ₊₎n₍s,x₎.
 
 Only finitely many counts are nonzero, so each maximum is well-defined. Equivalently, I(Q) is the minimum, over choices of one anchor input per subject, of the number of readings whose input differs from that subject's anchor.
 
@@ -166,7 +166,7 @@ The same transcript is therefore admissible under two different exponents. No pr
 
 ### Setting
 
-Use the shared power-law model from Theorem 3. Let Q be a **nonempty** finite initial schedule, and let I(Q) be its effective separation. There is a total error budget e∈mathbb N.
+Use the shared power-law model from Theorem 3. Let Q be a **nonempty** finite initial schedule, and let I(Q) be its effective separation. There is a total error budget e∈ℕ.
 
 A reserve of r additional questions is chosen before seeing the replies. The questions may be issued adaptively, and the next input may depend on previous replies. The reserve is sufficient only if it guarantees identification for every admissible law and every legal error pattern.
 
@@ -206,11 +206,11 @@ The nonempty-schedule hypothesis is necessary. With no initial subject, the exac
 
 ### Setting
 
-Suppose the shared exponent d∈mathbb N in the power law
+Suppose the shared exponent d∈ℕ in the power law
 
 > y=c xᵈ
 
-is already known. A subject has an unknown positive integer coefficient c∈mathbb N₊. It has received N readings (xᵢ,yᵢ), where each input xᵢ is a positive integer. Let E∈mathbb N be the error allowance still available for this subject after accounting for unavoidable errors elsewhere.
+is already known. A subject has an unknown positive integer coefficient c∈ℕ₊. It has received N readings (xᵢ,yᵢ), where each input xᵢ is a positive integer. Let E∈ℕ be the error allowance still available for this subject after accounting for unavoidable errors elsewhere.
 
 For each candidate coefficient c, define its support count
 
