@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="560" viewBox="0 0 1120 560" role="img" aria-label="Homogeneous operations are matrix actions">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8190a5"/></marker>
+<marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6baf"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="560" fill="#ffffff"/>
+<text x="38" y="42" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" fill="#15263f">Homogeneous operations are matrix actions</text>
+<text x="38" y="72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#66758a">A single pair representation handles finite values and exceptional coordinates without denominator charts.</text>
+<text x="75" y="135" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#66758a">Operation</text>
+<text x="340" y="135" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#66758a">Matrix acting on p</text>
+<text x="720" y="135" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#66758a">Raw homogeneous output</text>
+<rect x="65" y="158" width="970" height="46" rx="8" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="187" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#2f6baf">Addition</text>
+<text x="340" y="187" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[d,c],[0,d]]</text>
+<text x="720" y="187" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(ad+bc, bd)</text>
+<rect x="65" y="216" width="970" height="46" rx="8" fill="#ffffff" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="245" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#1d8a83">Subtraction</text>
+<text x="340" y="245" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[d,−c],[0,d]]</text>
+<text x="720" y="245" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(ad−bc, bd)</text>
+<rect x="65" y="274" width="970" height="46" rx="8" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="303" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#7561a8">Multiplication</text>
+<text x="340" y="303" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[c,0],[0,d]]</text>
+<text x="720" y="303" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(ac, bd)</text>
+<rect x="65" y="332" width="970" height="46" rx="8" fill="#ffffff" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="361" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#d59b2d">Division</text>
+<text x="340" y="361" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[d,0],[0,c]]</text>
+<text x="720" y="361" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(ad, bc)</text>
+<rect x="65" y="390" width="970" height="46" rx="8" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="419" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#bc5b50">Reciprocal</text>
+<text x="340" y="419" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[0,1],[1,0]]</text>
+<text x="720" y="419" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(b, a)</text>
+<rect x="65" y="448" width="970" height="46" rx="8" fill="#ffffff" stroke="#d9e1ec" stroke-width="1"/>
+<text x="80" y="477" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="700" fill="#15263f">Negation</text>
+<text x="340" y="477" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">[[-1,0],[0,1]]</text>
+<text x="720" y="477" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">(−a, b)</text>
+<rect x="75" y="520" width="970" height="32" rx="8" fill="#f1f8f7" stroke="#1d8a83" stroke-width="1.5"/>
+<text x="560" y="541" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#1d8a83">Composition:  Tₘ(Tₙ(p)) = Tₘₙ(p)</text>
+<text x="38" y="542" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#66758a">Matrices may depend on operands evaluated at subexpressions; preserve guards and selected intermediate outputs.</text>
+</svg>
