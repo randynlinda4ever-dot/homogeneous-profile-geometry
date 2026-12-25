@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="620" viewBox="0 0 1040 620" role="img" aria-label="Homogeneous pairs and the projective circle">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8190a5"/></marker>
+<marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6baf"/></marker>
+</defs>
+<rect x="0" y="0" width="1040" height="620" fill="#ffffff"/>
+<text x="38" y="42" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" fill="#15263f">Homogeneous pairs and the projective circle</text>
+<text x="38" y="72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#66758a">The projective part is a circle under the canonical coordinate; bottom is the zero pair and sits outside that circle.</text>
+<circle cx="315" cy="335" r="210" fill="#fbfdff" stroke="#2f6baf" stroke-width="3"/>
+<line x1="70" y1="335" x2="560" y2="335" stroke="#aeb9c8" stroke-width="1.4"/>
+<line x1="315" y1="90" x2="315" y2="580" stroke="#aeb9c8" stroke-width="1.4"/>
+<circle cx="105" cy="335" r="7" fill="#2f6baf" stroke="#ffffff" stroke-width="2"/>
+<circle cx="315" cy="125" r="7" fill="#1d8a83" stroke="#ffffff" stroke-width="2"/>
+<circle cx="525" cy="335" r="7" fill="#d59b2d" stroke="#ffffff" stroke-width="2"/>
+<circle cx="315" cy="545" r="7" fill="#7561a8" stroke="#ffffff" stroke-width="2"/>
+<text x="315" y="77" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#15263f">canonical unit-circle image C([a:b])</text>
+<text x="315" y="348" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">projective coordinates</text>
+<text x="95" y="363" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">−1</text>
+<text x="535" y="363" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">1</text>
+<text x="328" y="120" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">1</text>
+<text x="328" y="549" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">−1</text>
+<text x="70" y="565" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="600" fill="#243248">Finite x maps by</text>
+<text x="70" y="588" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="600" fill="#2f6baf">((x²−1)/(x²+1), 2x/(x²+1))</text>
+<rect x="690" y="160" width="290" height="160" rx="16" fill="#fffaf0" stroke="#d59b2d" stroke-width="2"/>
+<text x="715" y="198" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#d59b2d">Bottom element</text>
+<circle cx="745" cy="253" r="20" fill="#bc5b50" stroke="#bc5b50" stroke-width="2"/>
+<text x="780" y="250" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#15263f">[0:0]</text>
+<text x="715" y="286" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">The zero pair is not a</text>
+<text x="715" y="305" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">projective direction.</text>
+<rect x="690" y="360" width="290" height="145" rx="16" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="715" y="398" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1d8a83">Chordal distance</text>
+<text x="715" y="437" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">d([p],[q]) = |Δ(p,q)|</text>
+<text x="715" y="462" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="400" fill="#243248">                 / √(N(p)N(q))</text>
+<text x="715" y="487" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="400" fill="#66758a">for nonzero pairs p and q.</text>
+<text x="38" y="602" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#66758a">All circle points represent projective classes; the central red marker is a separate bottom value.</text>
+</svg>
