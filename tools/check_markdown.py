@@ -50,8 +50,10 @@ def check_file(path: Path) -> list[str]:
     display_math_open = False
     display_math_line = 0
     outside_fence_lines: list[tuple[int, str]] = []
+    lines = source.splitlines()
 
-    for line_number, line in enumerate(source.splitlines(), start=1):
+    for line_index, line in enumerate(lines):
+        line_number = line_index + 1
         fence_match = FENCE_OPEN_RE.match(line)
 
         if active_fence is not None:
@@ -70,9 +72,25 @@ def check_file(path: Path) -> list[str]:
 
         outside_fence_lines.append((line_number, line))
 
-        if line.strip() == "$$":
-            display_math_open = not display_math_open
-            display_math_line = line_number if display_math_open else 0
+        if line.strip() == "$":
+            if not display_math_open:
+                # GitHub parses display math as its own Markdown block. The
+                # opening fence must be separated from preceding prose/code.
+                if line_index > 0 and lines[line_index - 1].strip():
+                    errors.append(
+                        f"{relative}:{line_number}: add a blank line before the opening display-math $"
+                    )
+                display_math_open = True
+                display_math_line = line_number
+            else:
+                # The closing fence must be followed by a blank line before
+                # ordinary Markdown continues (unless the file ends here).
+                if line_index + 1 < len(lines) and lines[line_index + 1].strip():
+                    errors.append(
+                        f"{relative}:{line_number}: add a blank line after the closing display-math $"
+                    )
+                display_math_open = False
+                display_math_line = 0
             continue
 
         # Inline code is literal text; math-looking characters inside it do not
