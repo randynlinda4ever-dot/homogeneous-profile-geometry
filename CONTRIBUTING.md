@@ -19,7 +19,7 @@ A result involving a parameter n should hold for every admissible whole-number v
 
 ## Presentation
 
-Use consistent notation, define symbols before use, and make the proof independently readable. Separate mathematical guarantees from implementation details and empirical measurements. Cite relevant prior work and distinguish an extension of an existing result from a new theorem.
+Use consistent notation, define symbols before use, and make the proof independently readable. In published Markdown, write equations with ordinary Unicode symbols (for example ∀, ∈, ≠, ≤, ⇒, ℕ, ℝ, ∑, and ∏), using Unicode subscripts and superscripts where available. Do not use dollar-delimited math or backslash-prefixed LaTeX commands. Separate mathematical guarantees from implementation details and empirical measurements. Cite relevant prior work and distinguish an extension of an existing result from a new theorem.
 
 ## Independent review workflow
 
