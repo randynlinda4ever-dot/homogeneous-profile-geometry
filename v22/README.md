@@ -17,6 +17,17 @@ This is the landing page for the curated HPG v22 release. The repository-wide [m
 | Inspect external attribution | [External-source notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md) | Identified mathematical source families, adaptations, and qualifications |
 | Inspect dependency terms | [Third-party notices](THIRD_PARTY_NOTICES.md) · [retained license texts](lean/ThirdPartyLicenses/README.md) | External source boundaries and exact pinned dependency notices |
 
+## HPG v22 flagship theorem
+
+The public v22 package's flagship result is the **exact finite-`n` schedule-distance theorem** in [`General.lean`](lean/src/General.lean). For a finite schedule `q : S × I → X` and a response family satisfying n-crossing and n-interpolation, let each subject's anchor set contain at most `n` queried inputs and maximize the number of scheduled slots it captures. The theorem `exact_minimum_distance_for_schedule` proves that
+
+> minimum Hamming distance between different-target worlds
+> = total scheduled observations − maximum n-anchor mass.
+
+The optimum is constructed for every finite schedule. The corollary `robust_unique_target_for_schedule` guarantees unique target recovery whenever the exact information score is greater than `2e), where `e` is the substitution allowance for each candidate explanation. [`PolynomialFamily.lean`](lean/src/PolynomialFamily.lean) realizes the required family hypotheses with polynomial response functions for every finite `n`.
+
+**Claim boundary:** this is conditional on the stated n-crossing and n-interpolation properties. The polynomial family is a concrete realization; the theorem does not claim that arbitrary response systems satisfy those properties. The full statement, assumptions, proof narrative, and related results are in the [theorem catalogue](THEOREM_CATALOGUE.md#hpg-v22-flagship-theorem-exact-finite-n-schedule-separation). Build and verification scope are documented in [REPRODUCTION.md](REPRODUCTION.md).
+
 ## Recommended reading paths
 
 **Mathematics-first:** read the [theorem catalogue](THEOREM_CATALOGUE.md), check the [limitations register](LIMITATIONS.md), then inspect the linked Lean declarations.
