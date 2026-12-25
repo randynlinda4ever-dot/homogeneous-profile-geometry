@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Check GitHub-rendered Markdown, math delimiters, and local links.
+
+This is deliberately dependency-free so the documentation checks run on a
+standard GitHub Actions runner without installing a Markdown toolchain.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+from urllib.parse import unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+FENCE_OPEN_RE = re.compile(r"^\\s*(`{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)(.*?)\\1(?!`)")
+INLINE_MATH_RE = re.compile(r"(?<!\\\\)\\$(?!\\$)")
+NONSTANDARD_MATH_RE = re.compile(r"\\\\[()[\\]]")
+LINK_RE = re.compile(r"!?(?:\\[[^\\]]*\\])\\((<[^>]+>|[^)\\s]+)(?:\\s+[^)]*)?\\)")
+
+
+def markdown_files() -> list[Path]:
+    """Return repository Markdown files, excluding generated environments."""
+    ignored = {".git", ".lake", ".venv", "venv", "node_modules"}
+    return sorted(
+        path
+        for path in ROOT.rglob("*.md")
+        if not any(part in ignored for part in path.relative_to(ROOT).parts)
+    )
+
+
+def check_file(path: Path, known_files: set[Path]) -> list[str]:
+    errors: list[str] = []
+    relative = path.relative_to(ROOT).as_posix()
+    raw = path.read_bytes()
+
+    try:
+        source = raw.decode("utf-8")
+    except UnicodeDecodeError as exc:
+        return [f"{relative}: is not valid UTF-8 ({exc})"]
+
+    if b"\\r" in raw:
+        errors.append(f"{relative}: contains CR/CRLF line endings; use LF")
+    if raw and not raw.endswith(b"\\n"):
+        errors.append(f"{relative}: is missing a final newline")
+    if "\\ufffd" in source:
+        errors.append(f"{relative}: contains the Unicode replacement character U+FFFD")
+
+    lines = source.splitlines()
+    active_fence: tuple[str, int, int] | None = None
+    display_math_open = False
+    display_math_line = 0
+
+    for line_number, line in enumerate(lines, start=1):
+        fence_match = FENCE_OPEN_RE.match(line)
+
+        if active_fence is not None:
+            fence_char, fence_length, opening_line = active_fence
+            close_re = re.compile(r"^\\s*" + re.escape(fence_char) + "{" + str(fence_length) + r",}\\s*$")
+            if close_re.match(line):
+                active_fence = None
+            continue
+
+        if fence_match:
+            marker = fence_match.group(1)
+            active_fence = (marker[0], len(marker), line_number)
+            continue
+
+        stripped = line.strip()
+        if stripped == "$$":
+            display_math_open = not display_math_open
+            if not display_math_open:
+                display_math_line = 0
+            else:
+                display_math_line = line_number
+            continue
+
+        if "$$" in line:
+            errors.append(
+                f"{relative}:{line_number}: put display-math $$ delimiters on their own lines"
+            )
+
+        if NONSTANDARD_MATH_RE.search(line):
+            errors.append(
+                f"{relative}:{line_number}: use GitHub math delimiters $...$ or $$...$$, "
+                "not \\( \\) or \\[ \\]"
+            )
+
+        # Inline code is literal text; dollar signs inside it are not math.
+        without_code = INLINE_CODE_RE.sub("", line)
+        if len(INLINE_MATH_RE.findall(without_code)) % 2:
+            errors.append(f"{relative}:{line_number}: unmatched inline math $ delimiter")
+
+    if active_fence is not None:
+        _, _, opening_line = active_fence
+        errors.append(f"{relative}:{opening_line}: unclosed fenced code block")
+    if display_math_open:
+        errors.append(
+            f"{relative}:{display_math_line}: display-math block opened here has no closing $$"
+        )
+
+    # Validate relative Markdown links and images. Anchors are left to GitHub's
+    # heading renderer; absolute web/mail links are outside this local check.
+    for match in LINK_RE.finditer(source):
+        destination = match.group(1)
+        if destination.startswith("<") and destination.endswith(">"):
+            destination = destination[1:-1]
+
+        parsed = urlsplit(destination)
+        if parsed.scheme or parsed.netloc or destination.startswith("#"):
+            continue
+
+        target_text = unquote(parsed.path)
+        target = (path.parent / target_text).resolve() if target_text else path.resolve()
+
+        try:
+            target.relative_to(ROOT.resolve())
+        except ValueError:
+            errors.append(
+                f"{relative}: link escapes repository: {destination}"
+            )
+            continue
+
+        if not target.exists():
+            errors.append(
+                f"{relative}: broken local link: {destination}"
+            )
+
+    return errors
+
+
+def main() -> int:
+    files = markdown_files()
+    known_files = {path.resolve() for path in files}
+    errors: list[str] = []
+
+    for path in files:
+        errors.extend(check_file(path, known_files))
+
+    if errors:
+        print("Markdown validation failed:")
+        for error in errors:
+            print(f" - {error}")
+        print(f"\\n{len(errors)} issue(s) across {len(files)} Markdown file(s).")
+        return 1
+
+    print(
+        f"Markdown validation passed: {len(files)} files checked for UTF-8, "
+        "LF endings, final newlines, code fences, GitHub math delimiters, "
+        "and local links."
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
