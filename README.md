@@ -14,17 +14,13 @@ HPG studies how complex systems are structured, what can be inferred from partia
 
 ## A flagship theorem: the sharp threshold for target recovery
 
-Suppose each possible world $h$ predicts a finite answer word $w_h$, and a transcript may contain at most $e_h$ substitutions when explained by that world. Let $t(h)$ be the target associated with $h$, and let $D_H$ denote Hamming distance.
+Suppose each possible world h predicts a finite answer word wₕ, and a transcript may contain at most eₕ substitutions when explained by that world. Let t(h) be the target associated with h, and let D₍H₎ denote Hamming distance.
 
 The target is uniquely determined by every transcript compatible with at least one world **if and only if**
-$$
-\boxed{
-t(h) \ne t(k)
-\quad\Longrightarrow\quad
-D_H(w_h,w_k) > e_h + e_k
-}
-$$
-for every pair of worlds $h,k$.
+
+> t(h) ≠ t(k) ⇒ D₍H₎(wₕ, wₖ) > eₕ + eₖ
+
+for every pair of worlds h,k.
 
 The strict inequality is sharp. For example, if one explanation permits one incorrect response and another permits two, their predicted answer words must differ in at least four positions. If they differ in only three, a transcript can lie within both error allowances, so the target cannot always be recovered.
 
