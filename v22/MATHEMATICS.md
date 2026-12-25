@@ -6,6 +6,9 @@ The guide and catalogue describe the complete *published source package*, not ev
 
 ## How to read the mathematics
 
+- [Theorem catalogue](THEOREM_CATALOGUE.md) — readable principal results and hypotheses.
+- [Complete declaration index](DECLARATION_INDEX.md) — all 220 named declarations in the 18 registered core roots, linked to source lines.
+
 1. Read the [theorem catalogue](THEOREM_CATALOGUE.md) for the mathematical statements and principal results.
 2. Read the [v22 research dossier](HPG_v22_Public_Dossier.md) for research questions and scope.
 3. Use the source map below to open definitions, theorem declarations, and proof terms.
