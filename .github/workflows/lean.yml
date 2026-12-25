@@ -6,7 +6,8 @@ on:
       - "formal/**"
       - "THEOREMS.md"
       - "VERIFICATION.md"
-      - "v22/lean/**"
+      - "MATH_INDEX.md"
+      - "v22/**"
       - ".devcontainer/**"
       - ".github/workflows/lean.yml"
   pull_request:
@@ -15,7 +16,8 @@ on:
       - "formal/**"
       - "THEOREMS.md"
       - "VERIFICATION.md"
-      - "v22/lean/**"
+      - "MATH_INDEX.md"
+      - "v22/**"
       - ".devcontainer/**"
       - ".github/workflows/lean.yml"
   workflow_dispatch:
