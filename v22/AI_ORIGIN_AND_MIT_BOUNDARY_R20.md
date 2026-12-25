@@ -1,7 +1,7 @@
 # HPG v22 — AI Origin, Contributions, and MIT Boundary
 
 **Snapshot:** 24 December 2026  
-**Scope:** Curated documentation publication; full R20 archive not distributed here.
+**Scope:** Public curated documentation and Lean source package; full R20 archive not distributed here.
 
 ## Owner-origin statement
 
@@ -23,6 +23,6 @@ The HPG MIT notice does not relicense third-party papers, source code, datasets,
 
 ## Public-release boundary
 
-This public update contains curated documentation only. It does not publish the complete internal R20 package, historical master dossier, internal source registers, or internal HPG v22 Lean source tree. The existing root `formal/` directory remains the HPG v21 formal baseline.
+The public repository contains the curated v22 documentation and runnable v22 Lean source package under `lean/`, alongside the separate v21 formal baseline under the root `formal/` directory. It does not publish the complete internal R20 package, historical master dossier, private workpapers, or full internal source registers.
 
 See [SOURCE_PROVENANCE_AND_REUSE_REVIEW_R20.md](SOURCE_PROVENANCE_AND_REUSE_REVIEW_R20.md), [EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md), and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
