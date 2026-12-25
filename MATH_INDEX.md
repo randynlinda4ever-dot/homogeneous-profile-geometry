@@ -4,6 +4,10 @@ This page is the shortest route to the actual mathematical content in the reposi
 
 > **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
 
+## Human review
+
+Use the [independent human review guide](REVIEW_GUIDE.md) for the recommended reading order, repository map, mathematical audit checklist, and reproducible review-report format.
+
 ## 1. Read the mathematical statements first
 
 ### HPG v21 — five fully stated results
