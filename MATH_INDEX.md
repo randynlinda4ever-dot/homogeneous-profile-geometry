@@ -6,7 +6,8 @@ This page is the shortest route to the actual mathematical content in the reposi
 
 ## Mathematical notation and GitHub rendering
 
-Published Markdown uses GitHub's native math renderer. Use single-dollar delimiters for inline expressions and double-dollar delimiters on their own lines for display equations. Keep source files UTF-8 and leave Unicode symbols intact. The documentation check rejects unbalanced delimiters, malformed code fences, and broken relative links.
+All published equations use ordinary Unicode text rather than LaTeX or a math-rendering extension. Mathematical symbols such as ∀, ∈, ≠, ≤, ⇒, ℕ, ℝ, ∑, ∏, ∩, and tensor products are stored directly in UTF-8, with Unicode subscripts and superscripts where available. This keeps equations readable in GitHub file views, previews, and plain-text copies without requiring special Markdown math handling.
+
 ## Human review
 
 Use the [independent human review guide](REVIEW_GUIDE.md) for the recommended reading order, repository map, mathematical audit checklist, and reproducible review-report format.
