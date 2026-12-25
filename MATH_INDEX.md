@@ -27,7 +27,7 @@ The [v22 mathematical dossier](v22/HPG_v22_Public_Dossier.md) summarizes researc
 | Mathematical topic | What to look for | Public Lean source |
 |---|---|---|
 | Weighted routing and bounds | Weighted routing, half-tour and star-cap inequalities | [HPG_v21_Weighted_Routing_AllN.lean](v22/lean/src/HPG_v21_Weighted_Routing_AllN.lean), [HeterogeneousStarCaps.lean](v22/lean/src/HeterogeneousStarCaps.lean) |
-| Section 83 identities and normalization | Incidence identities, reductions, symmetric-pair normalization | [Section 83 source directory](v22/lean/src/) |
+| Section 83 identities and normalization | Incidence identities, reductions, symmetric-pair normalization | [All-n results](v22/lean/src/HPG_v21_Section83_AllN.lean), [incidence identity](v22/lean/src/HPG_v21_Section83_IncidenceIdentity.lean), [reduction](v22/lean/src/HPG_v21_Section83_Reduction.lean), [symmetric-pair normalization](v22/lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean), [demand normalization](v22/lean/src/Section83SymmetricDemandNormalization.lean) |
 | Tensor, kernel, and syzygy structure | Relation-space/tensor-kernel results and multi-term syzygies | [MultiTermSyzygy.lean](v22/lean/src/MultiTermSyzygy.lean) |
 | Finite group actions and orbit compression | Galois descent and finite orbit-multiset compression | [HPGGaloisOrbitCompression.lean](v22/lean/src/HPGGaloisOrbitCompression.lean), [HPG_v21_Galois_Descent_All_n.lean](v22/lean/src/HPG_v21_Galois_Descent_All_n.lean) |
 | Polynomial systems and algebraicity | Algebraicity for the stated rational-coefficient polynomial systems | [HPGRationalSystemAlgebraicity_Agent3.lean](v22/lean/src/HPGRationalSystemAlgebraicity_Agent3.lean), [PolynomialFamily.lean](v22/lean/src/PolynomialFamily.lean) |
