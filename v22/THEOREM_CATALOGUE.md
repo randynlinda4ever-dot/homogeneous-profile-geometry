@@ -244,8 +244,9 @@ $
 For a vector space $B$, the tensorized sum map has the exact kernel
 $
 \ker(\Sigma_U\otimes\operatorname{id}_B)
-=\operatorname{im}\bigl(\mathcal R(U)\hookrightarrow
-\prod_i U_i\;\otimes B\bigr).
+=\operatorname{im}(\iota_{\mathcal R}\otimes\operatorname{id}_B),
+\qquad
+\iota_{\mathcal R}:\mathcal R(U)\hookrightarrow\prod_i U_i.
 $
 The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is therefore the preimage of the relation-tensor image under that embedding. The module also proves a full-family quotient-constraint formula: if $V_i\le B$ and $p_i:\mathcal R(U)\to U_i$ is the $i$th relation-coordinate map, then
 $
@@ -372,7 +373,7 @@ These are finite-array inequalities; they do not by themselves establish a spect
 $$
 w_i=1+\mathbf 1_{\{i=0\}}(n\bmod 2),\qquad W=n+(n\bmod 2).
 $$
-Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset with exactly half the total weight. For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
+Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset $F$ with exactly half the total weight: For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
 $$
 \frac{A(W-A)}2=\frac{W^2}{8}.
 $$
