@@ -75,7 +75,7 @@ precludes two different targets from both explaining that transcript within the 
 
 [HPGOrderedTopN.lean](lean/src/HPGOrderedTopN.lean) supplies a deterministic executable alternative to the powerset-based optimizer. Given a caller-supplied ordered list Lₛ, it repeatedly selects a maximum-frequency input and removes it. Theorems `topNOrdered_subset`, `topNOrdered_card_le`, and `topNOrdered_optimal` establish:
 
-> |Tₙ(Lₛ)|≤ n,qquad ∑₍x∈ B₎fₛ(x)≤∑₍x∈ Tₙ(Lₛ)₎fₛ(x)
+> |Tₙ(Lₛ)|≤ n, ∑₍x∈ B₎fₛ(x)≤∑₍x∈ Tₙ(Lₛ)₎fₛ(x)
 
 for every B⊆ Lₛ with |B|≤ n. Here fₛ(x) is the number of scheduled slots querying x.
 
@@ -127,7 +127,7 @@ This is a separate formal route from the general n-crossing/n-interpolation abst
 
 > cᵢⱼ={0 if i=j; wᵢwⱼ if i≠ j,} S=∑ᵢ wᵢ(∑₍j≠ i₎wⱼ)dᵢ,
 
-> P=frac12∑₍i,j₎cᵢⱼeᵢⱼ, T=frac12∑₍i,j₎cᵢⱼτᵢⱼ.
+> P=½∑₍i,j₎cᵢⱼeᵢⱼ, T=½∑₍i,j₎cᵢⱼτᵢⱼ.
 
 The row-sum and spoke identities identify both ordered spoke contributions with S.
 
@@ -145,13 +145,13 @@ These are the formal results `weighted_route_bound` and `weighted_half_tour_boun
 
 [HPG_v21_Section83_Reduction.lean](lean/src/HPG_v21_Section83_Reduction.lean) isolates a scalar implication. For real numbers v,a,D,α, if
 
-> 2v≤ a+D, D≤ a, α≤tfrac12,
+> 2v≤ a+D, D≤ a, α≤½,
 
 then
 
 > v-(1-α)a≤α D.
 
-The proof is elementary: combine the half-tour upper bound on v with the routing bound and use the sign of α-tfrac12.
+The proof is elementary: combine the half-tour upper bound on v with the routing bound and use the sign of α-½.
 
 The arbitrary-finite all-n assembly in [HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean) instantiates v=T, a=S, and D=P, obtaining
 
@@ -178,7 +178,7 @@ The same reduction file contains a four-site abstract toy obstruction: its pseud
 
 [HPG_v21_Section83_IncidenceIdentity.lean](lean/src/HPG_v21_Section83_IncidenceIdentity.lean) proves
 
-> W=wᵢ+∑₍j≠ i₎wⱼ,qquad ∑₍j≠ i₎wⱼ=W-wᵢ,
+> W=wᵢ+∑₍j≠ i₎wⱼ, ∑₍j≠ i₎wⱼ=W-wᵢ,
 
 and rewrites the spoke cost as
 
@@ -249,7 +249,7 @@ This is an abstract finite-list uniqueness/descent lemma. The file does not form
 
 ### G2. Orbit-compressed averaging
 
-[HPGGaloisOrbitCompression.lean](lean/src/HPGGaloisOrbitCompression.lean) considers a finite group G acting linearly over mathbb Q on a rational vector space V. If
+[HPGGaloisOrbitCompression.lean](lean/src/HPGGaloisOrbitCompression.lean) considers a finite group G acting linearly over ℚ on a rational vector space V. If
 
 > ∑₍i=1₎ⁿ tᵢ=v and g· v=v (g∈ G),
 
@@ -259,7 +259,7 @@ form the set mathcal O of distinct conjugate ordered decompositions, not the mul
 
 The compressed number of terms is n|mathcal O|, and |mathcal O|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
 
-Writing ρ:G→GL₍mathbb Q₎(V) for the representation and D₍g₎=(ρ(g)tᵢ)₍i=1₎ⁿ, the distinct orbit is
+Writing ρ:G→GL₍ℚ₎(V) for the representation and D₍g₎=(ρ(g)tᵢ)₍i=1₎ⁿ, the distinct orbit is
 
 > mathcal O={D₍g₎:g∈ G}, m=|mathcal O|.
 
@@ -275,13 +275,13 @@ This is an abstract orbit/averaging theorem. The concrete HPG application must s
 
 [HPGRationalSystemAlgebraicity_Agent3.lean](lean/src/HPGRationalSystemAlgebraicity_Agent3.lean) proves the following finite-variable statement. Let
 
-> f₁,…,fₘ∈mathbb Q[x₁,…,xₙ]
+> f₁,…,fₘ∈ℚ[x₁,…,xₙ]
 
 and suppose there is a complex common zero x∈mathbb Cⁿ:
 
 > fⱼ(x)=0 (1≤ j≤ m).
 
-Then there is a common zero y∈mathbb Q̅ⁿ, where the algebraic closure is represented inside mathbb C, satisfying the same polynomial equations after extending coefficients from mathbb Q:
+Then there is a common zero y∈ℚ̅ⁿ, where the algebraic closure is represented inside mathbb C, satisfying the same polynomial equations after extending coefficients from ℚ:
 
 > fⱼ(y)=0 (1≤ j≤ m).
 
@@ -301,16 +301,16 @@ The cross-pair demand, internal ordered-pair demand, pair-cut demand, and privat
 
 Consequently, the exact cut-deficit identity is
 
-> deficit₍undefined₎alpha(F) =α WA-A²/2 +(frac12-α)Q.
+> deficit₍undefined₎alpha(F) =α WA-A²/2 +(½-α)Q.
 
 This is a finite rational algebraic identity. Positivity, tensor-cut, or asymptotic conclusions do not follow without additional hypotheses and bridges.
 
 ## J. Triangle contraction and fractional Cauchy–Schwarz
 
 [TriangleWeightedCauchy.lean](lean/src/TriangleWeightedCauchy.lean) considers finite sets A,B,C and real coefficient arrays
-x:A× B→mathbb R,
-y:B× C→mathbb R, and
-z:A× C→mathbb R. Define
+x:A× B→ℝ,
+y:B× C→ℝ, and
+z:A× C→ℝ. Define
 
 > T=∑₍a∈ A,c∈ C₎ (∑₍b∈ B₎x₍ab₎y₍bc₎)z₍ac₎,
 
@@ -344,7 +344,7 @@ For a balanced cut with side weight A=W/2, the defined cut value satisfies
 
 The rate equality is not unconditional. A `RateCertificate n` explicitly assumes the three inequalities
 
-> W²/8≤ r₊,qquad r₊≤ r₍exact₎, r₍exact₎≤ W²/8.
+> W²/8≤ r₊, r₊≤ r₍exact₎, r₍exact₎≤ W²/8.
 
 Under that certificate, the module deduces
 
