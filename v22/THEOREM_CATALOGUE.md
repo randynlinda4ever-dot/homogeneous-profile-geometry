@@ -85,7 +85,7 @@ $$
 |T_n(L_s)|\le n,qquad
 \sum_{x\in B}f_s(x)\le\sum_{x\in T_n(L_s)}f_s(x)
 $$
-for every $B\subseteq L_s$ with $|B|\le n$. Here (f_s(x)) is the number of scheduled slots querying $x$.
+for every $B\subseteq L_s$ with $|B|\le n$. Here $f_s(x)$ is the number of scheduled slots querying $x$.
 
 The exact schedule theorem `exact_minimum_distance_for_ordered_schedule` requires the explicit premise that the supplied list enumerates exactly the queried-input support:
 $$
@@ -95,7 +95,7 @@ Tie-breaking is determined by the supplied order. This selector is opt-in; the p
 
 ### A5. Polynomial response-family realization
 
-[PolynomialFamily.lean](lean/src/PolynomialFamily.lean) constructs a concrete instance of the abstract calibrated-family assumptions. A world has a Boolean target and, for each subject, a real polynomial of degree at most $n$; the coefficient of $x^n$ is fixed to (1) for target true and (0) for target false. For a finite anchor set $A$ with $|A|\le n$, define
+[PolynomialFamily.lean](lean/src/PolynomialFamily.lean) constructs a concrete instance of the abstract calibrated-family assumptions. A world has a Boolean target and, for each subject, a real polynomial of degree at most $n$; the coefficient of $x^n$ is fixed to $1$ for target true and $0$ for target false. For a finite anchor set $A$ with $|A|\le n$, define
 $$
 P_A(x)=\left(\prod_{a\in A}(x-a)\right)x^{n-|A|}.
 $$
@@ -110,9 +110,9 @@ $$
 \theta\ne\phi\ \land\ V(\theta,x)V(\phi,y)
 =V(\theta,y)V(\phi,x)\quad\Longrightarrow\quad x=y.
 $$
-A world consists of a target $\theta$ and nonzero subject scales $c_s$, and its observation is (c_sV(\theta,q(s,i))).
+A world consists of a target $\theta$ and nonzero subject scales $c_s$, and its observation is $c_sV(\theta,q(s,i))$.
 
-The file proves that agreement and disagreement partition all scheduled slots, that pairwise Hamming disagreement is bounded by the sum of the two worlds' mismatches against a common received transcript, and that the schedule distance is exactly the disagreement count. It also proves the modal-input agreement bound and a calibrated witness attaining that bound. The resulting exact distance is the total schedule length minus the sum of the per-subject maximum input frequencies. Its robust uniqueness corollary uses the strict (2e) separation rule. Exponential-tilt response models are supplied as a concrete single-crossing instance.
+The file proves that agreement and disagreement partition all scheduled slots, that pairwise Hamming disagreement is bounded by the sum of the two worlds' mismatches against a common received transcript, and that the schedule distance is exactly the disagreement count. It also proves the modal-input agreement bound and a calibrated witness attaining that bound. The resulting exact distance is the total schedule length minus the sum of the per-subject maximum input frequencies. Its robust uniqueness corollary uses the strict $2e$ separation rule. Exponential-tilt response models are supplied as a concrete single-crossing instance.
 
 This is a separate formal route from the general n-crossing/n-interpolation abstraction in section A. Read the exact declaration hypotheses in the file before identifying the two frameworks as interchangeable.
 
@@ -150,7 +150,7 @@ then
 $$
 \boxed{v-(1-\alpha)a\le\alpha D.}
 $$
-The proof is elementary: combine the half-tour upper bound on $v$ with the routing bound and use the sign of $\alpha-1/2\$.
+The proof is elementary: combine the half-tour upper bound on $v$ with the routing bound and use the sign of $\alpha-\tfrac12$.
 
 The arbitrary-finite all-$n$ assembly in [HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean) instantiates $v=T$, $a=S$, and $D=P$, obtaining
 $$
@@ -184,7 +184,7 @@ $$
 0\le c'_i\le c_i,\qquad
 \sum_{i=1}^k c'_i=\min\left(B,\sum_{i=1}^k c_i\right).
 $$
-With $B=A\cdot D$, the resulting total is bounded by both ambient dimension (AD) and supplied demand. This file formalizes the arithmetic truncation core only. Its module comment explicitly says that the matching tensor-subspace construction and Vandermonde argument in the addendum are not formalized here.
+With $B=A\cdot D$, the resulting total is bounded by both ambient dimension $AD$ and supplied demand. This file formalizes the arithmetic truncation core only. Its module comment explicitly says that the matching tensor-subspace construction and Vandermonde argument in the addendum are not formalized here.
 
 ## F. Tensor kernels, coordinate constraints, and multi-term syzygies
 
@@ -241,7 +241,7 @@ and suppose there is a complex common zero $x\in\mathbb C^n$:
 $$
 f_j(x)=0\quad(1\le j\le m).
 $$
-Then there is a common zero $y\in\overline{\mathbb Q}^{\,n}\$, where the algebraic closure is represented inside $\mathbb C$, satisfying the same polynomial equations after extending coefficients from $\mathbb Q$:
+Then there is a common zero $y\in\overline{\mathbb Q}^{\,n}$, where the algebraic closure is represented inside $\mathbb C$, satisfying the same polynomial equations after extending coefficients from $\mathbb Q$:
 $$
 f_j(y)=0\quad(1\le j\le m).
 $$
@@ -249,7 +249,7 @@ The formal proof uses the weak Nullstellensatz through Mathlib. The statement is
 
 ## I. Weighted cut-profile identities
 
-[WeightedCutProfile.lean](lean/src/WeightedCutProfile.lean) works on a finite index type with rational weights $w_i\$. For $F\subseteq I$, write
+[WeightedCutProfile.lean](lean/src/WeightedCutProfile.lean) works on a finite index type with rational weights $w_i$.  For $F\subseteq I$, write
 $$
 W=\sum_iw_i,\quad A=\sum_{i\in F}w_i,\quad
 Q=\sum_{i\in F}w_i^2.
@@ -276,7 +276,7 @@ This is a finite rational algebraic identity. Positivity, tensor-cut, or asympto
 
 ## J. Triangle contraction and fractional Cauchy–Schwarz
 
-[TriangleWeightedCauchy.lean](lean/src/TriangleWeightedCauchy.lean) considers finite sets (A,B,C) and real coefficient arrays
+[TriangleWeightedCauchy.lean](lean/src/TriangleWeightedCauchy.lean) considers finite sets $A,B,C$ and real coefficient arrays
 $x:A\times B\to\mathbb R$,
 $y:B\times C\to\mathbb R$, and
 $z:A\times C\to\mathbb R$. Define
@@ -292,7 +292,7 @@ If every coefficient lies in ([0,1]), then each squared energy is bounded by the
 $$
 0\le T,\qquad T^2\le M^3.
 $$
-The normalized corollary, for $d>0$ and (T^2\le(md)^3), is
+The normalized corollary, for $d>0$ and $T^2\le(md)^3$, is
 $$
 \left(\frac{T}{d^3}\right)^2\le\left(\frac md\right)^3.
 $$
