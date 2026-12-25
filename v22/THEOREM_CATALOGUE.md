@@ -126,7 +126,7 @@ Then the exact distance is
 $$
 d_{\min}=N-\sum_{s\in S}f_s(a_s).
 $$
-The theorem assumes these modal anchors are supplied, that the target space contains two distinct target values, and that the nonzero calibration/single-crossing conditions in \`ResponseModel\` hold.
+The theorem assumes these modal anchors are supplied, that the target space contains two distinct target values, and that the nonzero calibration/single-crossing conditions in `ResponseModel` hold.
 
 This is a separate formal route from the general n-crossing/n-interpolation abstraction in section A. Read the exact declaration hypotheses in the file before identifying the two frameworks as interchangeable.
 
@@ -226,7 +226,9 @@ With $B=A\cdot D$, the resulting total is bounded by both ambient dimension $AD$
 The central tensor exactness statement is: for a linear map $f:M\to N$ and a $K$-vector space $Q$, the kernel of the tensor map $f\otimes\mathrm{id}_Q$ is exactly the image of the tensor of the original kernel inclusion:
 $$
 \ker(f\otimes\mathrm{id}_Q)
-=\operatorname{im}\big((\ker f)\hookrightarrow M\;\otimes\;Q\big).
+=\operatorname{im}\bigl(\iota_f\otimes\operatorname{id}_Q\bigr),
+\qquad
+\iota_f:\ker f\hookrightarrow M.
 $$
 The file proves tensoring an injective map remains injective, then handles an arbitrary $f$ by factoring it through its range. It also proves the left-tensor analogue.
 
@@ -267,7 +269,7 @@ $$
 \operatorname{im}(\iota_{\ker p_i}\otimes\operatorname{id}_B)
 \right),
 $$
-where $\iota_{V_i}:V_i\hookrightarrow B$ and $\iota_{\ker p_i}:\ker p_i\hookrightarrow\mathcal R(U)$ are the canonical inclusions. This is the mathematical content of \`ker_relationConstraintsMap\`; the Lean declaration specifies the precise range submodules and coercions.
+where $\iota_{V_i}:V_i\hookrightarrow B$ and $\iota_{\ker p_i}:\ker p_i\hookrightarrow\mathcal R(U)$ are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
 
 ## G. Finite group actions, descent, and orbit compression
 
@@ -380,7 +382,11 @@ These are finite-array inequalities; they do not by themselves establish a spect
 $$
 w_i=1+\mathbf 1_{\{i=0\}}(n\bmod 2),\qquad W=n+(n\bmod 2).
 $$
-Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset $F$ with exactly half the total weight: For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
+Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset $F$ with exactly half the total weight, namely
+$
+2\sum_{i\in F}w_i=W.
+$
+For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
 $$
 \frac{A(W-A)}2=\frac{W^2}{8}.
 $$
