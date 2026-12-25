@@ -653,7 +653,7 @@ and
 
 For μ ≠ 0, the compactified parameter profile consists of four pieces:
 
-> S₁₀ = ([0,∞]×{0}×{0}); ∪({0}×{0}×[0,∞]); ∪({0}×[0,∞]×{∞}); ∪({∞}×{0}×[0,∞]).
+> S₁₀ = ([0, ∞] × {0} × {0}) ∪ ({0} × {0} × [0, ∞]) ∪ ({0} × [0, ∞] × {∞}) ∪ ({∞} × {0} × [0, ∞]).
 
 The historical dossier gives explicit witnesses using y = u⁶, x = auᵖ, with z and w determined by the constraints. A representative witness table is:
 
@@ -1317,7 +1317,7 @@ Historical prime-denominator covariance and counting arguments in the earlier ar
 
 Let Tₘ(x) = mx mod 1 on the circle, and for a Borel probability measure μ define
 
-> μ̂(k) = ∫₍T₎e⁽− 2π ikx⁾dμ(x).
+> μ̂(k) = ∫₍T₎ e⁽−2πikx⁾ dμ(x).
 
 Invariance under Tₘ implies μ̂(k) = μ̂(mk). If a T₂-invariant probability measure is Rajchman, meaning μ̂(k) → 0 as |k| → ∞, then each nonzero Fourier coefficient vanishes by iteration; Fourier uniqueness identifies it with Haar measure.
 
