@@ -304,6 +304,27 @@ The circle coordinate is convenient because:
 - it turns projective convergence into ordinary Euclidean convergence on a compact set;
 - its distance formula is expressed by the determinant of the two homogeneous pairs.
 
+### 4.1 The full quotient topology and the bottom element
+
+The set decomposition \(W(\mathbb R)=\mathbb{RP}^1\sqcup\{\bot\}\) does not mean that the quotient topology on the entire wheel is the disjoint-union topology with an isolated bottom point.
+
+In the quotient topology inherited from \(\mathbb R^2\) under nonzero rescaling, every saturated open neighborhood of the zero vector contains a small Euclidean ball around zero. Every nonzero scaling orbit meets that ball, so saturation forces the neighborhood to contain every nonzero pair as well. Consequently the only open saturated set containing zero is the whole plane. The full quotient topology is therefore non-Hausdorff at bottom; it is not the circle with an isolated extra point.
+
+For profile analysis, HPG often uses the compact projective part \(\mathbb{RP}^1\) as the target and records bottom by the admissibility guard. If bottom itself is to be included as an observed output, a separate totalized target topology or metric must be defined explicitly. The two choices must not be silently identified.
+
+### 4.2 Higher-dimensional projective coordinates
+
+For a nonzero vector \(v\in\mathbb R^{m+1}\), the rank-one projector
+\[
+P(v)=\frac{vv^{\mathsf T}}{v^{\mathsf T}v}
+\]
+is invariant under nonzero rescaling of v and therefore depends only on its projective class. The normalized Frobenius distance
+\[
+d([v],[w])=\frac{\|P(v)-P(w)\|_F}{\sqrt2}
+\]
+is the corresponding real projective chordal metric. This extends the two-dimensional circle-coordinate viewpoint to higher-dimensional real projective spaces.
+
+
 ---
 
 # Part II — Observation geometry and limiting behavior
@@ -532,6 +553,17 @@ The construction can increase polynomial degree and introduce auxiliary variable
 Tarski–Seidenberg and real quantifier elimination provide the classical basis for deciding finite first-order polynomial conditions over real closed fields. Effective algorithms require coefficients represented in an effective exact way, such as rational or real algebraic coefficients. Arbitrary real coefficients give a definability statement but not automatically an executable algorithm.
 
 The historical HPG research does not claim a universal solver for arbitrary trajectories, infinite sequences, or measures merely by writing a finite residual.
+
+### 8.3 Real-algebraic curve selection and resolution
+
+A central classical tool is the semialgebraic curve selection lemma. If S is a semialgebraic subset of a real Euclidean space and \(p\in\overline S\setminus S\), then there is a continuous semialgebraic arc
+\[
+\gamma:(0,\varepsilon)\to S,\qquad \gamma(t)\to p.
+\]
+For profile membership, apply this to the **joint graph** of the source constraints and all selected outputs. This yields one admissible arc and therefore respects synchronization. It does not give a universal degree bound, a polynomial parameterization of bounded complexity, or a finite formula for arbitrary non-semialgebraic trajectories.
+
+Resolution of singularities can replace a singular algebraic or analytic source by a smoother space with a proper map to the original source. Under the relevant properness and domain hypotheses, limiting observations may be read from the image of an exceptional fiber under the lifted observation map. This is a proof and computation strategy, not a replacement for the canonical graph-closure definition. One must still check that the lifted domain, selected outputs, and exceptional divisors preserve the original admissibility conditions.
+
 
 ## 9. Asymptotics, valuations, and monomial profile geometry
 
@@ -1148,7 +1180,53 @@ The inequalities in the certificate are assumptions, not hidden axioms and not p
 
 Let K be an arbitrary field and let M, N, Q be K-vector spaces. No finite-dimensionality is imposed on these spaces in the general tensor-kernel results.
 
-### 20.1 Tensoring preserves injectivity
+### 20.1 Tree tensor networks, cuts, and rank notions
+
+A finite tree tensor network consists of a finite tree \(T=(V,E)\), a local tensor at each vertex, physical indices at the external legs, and an index of dimension \(d_e\) on each internal edge e. The contracted tensor has entries of the form
+\[
+\mathcal T(i_1,\ldots,i_m)
+=
+\sum_{(j_e)_{e\in E}}
+\prod_{v\in V}
+A^{(v)}_{\text{physical indices at }v,\ \text{incident edge indices}}.
+\]
+For a vertex subset F, let \(\partial F\) denote the edges crossing between F and its complement. A standard flattening argument factors the matrix obtained by splitting physical indices across the cut through the crossing bond-index space. Consequently,
+\[
+\operatorname{rank}(\mathcal T_F)
+\le \prod_{e\in\partial F}d_e.
+\]
+This is an exact cut-rank upper bound for a representation with those bond dimensions. A lower bound on the target flattening rank can therefore force a lower bound on the representation's cut capacity or term count.
+
+The rate questions that appear in HPG must be kept distinct:
+
+- **Exact rank:** the minimum number of terms in an exact representation.
+- **Asymptotic rank:** the exponential growth rate of exact rank under tensor powers, commonly expressed through a limit of \(R(\mathcal T^{\otimes n})^{1/n}\) when the usual submultiplicativity hypotheses apply.
+- **Stable or border-type rank:** a representation notion allowing exact limiting approximation, with its own topology and closure convention.
+- **Positive-error rate:** a rate at a fixed nonzero approximation tolerance, for a specified norm and order of limits.
+- **Finite cut lower bound:** a rank or capacity inequality for a particular finite flattening.
+
+No implication between these quantities should be used without an explicit theorem and its hypotheses. Exact rank bounds do not automatically give fixed-error Frobenius bounds; asymptotic rank does not automatically determine a stable or positive-error rate.
+
+### 20.2 Repeated-identity Frobenius estimate used in the cut research
+
+A useful generic matrix estimate is the following. Suppose a matrix M satisfies
+\[
+MM^*=L I_R,\qquad L>0,
+\]
+and Z has rank at most k. Let Q be the orthogonal projector onto the column space of Z. Then
+\[
+\|M-Z\|_F^2
+\ge \|(I-Q)M\|_F^2
+=\operatorname{tr}((I-Q)MM^*)
+=L(R-\operatorname{tr}Q)
+\ge L(R-k).
+\]
+This is a clean residual lower bound for the repeated-identity Gram structure. It is useful only after a concrete target flattening is shown to have that Gram form and the approximant's rank is bounded by the relevant HPG branch capacities.
+
+The Section 70 HPG application remains partial precisely because the coefficientwise row/column map, selected-block extraction, branch-private-wire rank cap, and original-Theta/quotient bridge must be established in the actual HPG tensor coordinates. The generic matrix inequality is not a substitute for those maps.
+
+
+### 20.3 Tensoring preserves injectivity
 
 If \(f:M\to N\) is injective, then tensoring with Q preserves injectivity:
 \[
@@ -1156,7 +1234,7 @@ f\otimes\operatorname{id}_Q
 \]
 is injective. The v22 source proves this using basis coordinates. The result is then used to establish exact kernel identities for arbitrary linear maps.
 
-### 20.2 Kernel of a tensorized linear map
+### 20.4 Kernel of a tensorized linear map
 
 For an arbitrary linear map \(f:M\to N\), let \(\iota_f:\ker f\hookrightarrow M\) be the inclusion. Then
 \[
@@ -1168,7 +1246,7 @@ For an arbitrary linear map \(f:M\to N\), let \(\iota_f:\ker f\hookrightarrow M\
 \]
 There is a left-tensor analogue. The proof factors f through its range and uses right exactness together with injectivity of the range inclusion after tensoring.
 
-### 20.3 Simultaneous coordinate constraints
+### 20.5 Simultaneous coordinate constraints
 
 For a family of coordinate maps \(f_i:M\to W_i\) and \(g_i:Q\to X_i\), define
 \[
@@ -1180,7 +1258,7 @@ The common kernel is the intersection of coordinate kernels:
 \]
 Under the exact surjectivity hypotheses in the source, the individual coordinate kernel is a sum of the two factor-kernel tensor images. Thus one obtains the corresponding intersection-of-sums formula. The surjectivity assumptions and range submodules are part of the exact Lean declaration.
 
-### 20.4 Finite relation space of a family of subspaces
+### 20.6 Finite relation space of a family of subspaces
 
 Let \(\iota\) be finite and let \(U_i\le A\). Define the sum map
 \[
@@ -1204,7 +1282,7 @@ where \(\iota_{\mathcal R}\) includes the relation space into the finite product
 
 The finite term-coordinate tensor embedding is injective. The kernel of the tensor-sum map is the preimage of the tensorized relation space under this embedding.
 
-### 20.5 Full family of quotient-coordinate constraints
+### 20.7 Full family of quotient-coordinate constraints
 
 Let \(V_i\le B\), let \(p_i:\mathcal R(U)\to U_i\) be the ith coordinate map of a relation, and let \(\pi_i:B\to B/V_i\) be the quotient map. The common quotient-constraint kernel has the form
 \[
@@ -1444,6 +1522,20 @@ f(t)=ct^v+o(t^v),\qquad c\ne0,
 multiplication adds orders and multiplies leading coefficients; inversion negates order and inverts the coefficient. Addition is more subtle: if orders differ, the smaller order dominates; if they agree, leading coefficients may cancel, requiring higher terms. Thus first-order order/leading-coefficient tags are not a congruence for addition.
 
 A historical obstruction also rules out an injective unital ring embedding of all tail sequences modulo eventual equality into continuous real-valued germs on a connected punctured interval: an alternating 0,1 sequence gives a nontrivial idempotent, while a continuous idempotent satisfies \(e^2=e\) and is eventually zero or one. This is an obstruction to a universal arithmetic-preserving interpolation, not a prohibition on restricted sequence classes or richer germ categories.
+
+### 23.7 AI, agents, attention, and readout applications
+
+The historical HPG master also explored applications to finite model readouts and agent-style information gathering. The recurring mathematical questions include:
+
+- how many distinct inputs or demonstrations are needed to identify a shared response law;
+- how much query or attention capacity is lost to repeated anchors;
+- when an adaptive question can reduce the remaining hypothesis set;
+- how branch or head capacities constrain a finite representation;
+- when a partial readout can certify a winner without evaluating every candidate;
+- how evidence, substitutions, and calibration budgets affect a final decision.
+
+These are natural application directions for the finite-n, top-n, Hamming-separation, and capacity results. They are not, by themselves, proofs of improved language-model quality, reasoning ability, training speed, benchmark performance, or a new neural-network architecture. A practical application must identify the response family, show that its crossing/interpolation or capacity assumptions hold, and validate the actual implementation against the mathematical model. Synthetic pilot measurements and historical agent experiments remain empirical evidence with finite scope.
+
 
 ---
 
