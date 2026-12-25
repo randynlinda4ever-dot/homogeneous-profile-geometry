@@ -39,6 +39,6 @@ The separate Scratch research records rank transpositions, exact local edge-diff
 
 The public v22 Lean package has a registered core, separate import-check fixtures, and separate GTC Scratch research modules. Exact inventory, included/excluded materials, and the external-review boundary are recorded in [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md). Build commands and historical verification evidence are in [REPRODUCTION.md](REPRODUCTION.md).
 
-The package does not make every historical statement a Lean theorem, and compilation does not certify every sentence in this overview or the comprehensive dossier. Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free. The [limitations register](LIMITATIONS.md) records open and conditional mathematical claims.
+The package does not make every historical statement a Lean theorem, and compilation does not certify every sentence in this overview or the comprehensive dossier. The [limitations register](LIMITATIONS.md) records open and conditional mathematical claims and the axiom boundary.
 
-The public release does not include the complete historical master dossier, internal R20 candidate archive, private workpapers, or full machine-readable audit registers. No independent external mathematical peer review or certification is claimed.
+The public release does not include the complete historical master dossier, internal R20 candidate archive, private workpapers, or full machine-readable audit registers. The release inventory and independent-review status are recorded in [publication status](PUBLICATION_STATUS.md).
