@@ -4,7 +4,7 @@ HPG v22 extends the research programme beyond the earlier robust-identification 
 
 ## Find the actual mathematics
 
-Use the repository-wide [HPG mathematics index](../MATH_INDEX.md) for direct links to theorem statements and individual Lean source files. The [v22 mathematical dossier](HPG_v22_Public_Dossier.md) is the research overview; the source files are linked by topic in the index.
+Start with the **[complete HPG v22 mathematics guide](MATHEMATICS.md)**. It inventories all 18 registered Lean source roots and all eight separate GTC Scratch research modules, summarizes their mathematical contributions, and links directly to the declarations and proof source. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
 
 ## Read the research
 
