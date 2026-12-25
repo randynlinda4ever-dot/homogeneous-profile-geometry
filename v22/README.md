@@ -14,9 +14,10 @@ The dossier includes nine reproducible SVG diagrams. They are generated from exp
 
 ~~~sh
 python figures/generate_figures.py
+python verify_comprehensive_dossier.py
 ~~~
 
-The [source snapshot and reconciliation note](COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md) records the exact public main baseline used for the dossier.
+The [source snapshot and reconciliation note](COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md) records the exact public main baseline used for the dossier. The portable [verification script](verify_comprehensive_dossier.py) checks the embedded diagrams, source-map links, and key numerical examples.
 
 ## Independent review
 
