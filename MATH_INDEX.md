@@ -24,7 +24,7 @@ The v21 source project contains 15 Lean modules. Its [formalization guide](forma
 
 For the readable mathematics, open the **[HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md)**. It states the principal finite-n identification, robust decoding, weighted routing, Section 83 reduction, tensor-kernel, orbit-compression, algebraicity, weighted-cut, triangle-contraction, and conditional positive-error results with their assumptions and limitations.
 
-For the complete inventory of all 18 registered v22 source roots and the eight separate GTC Scratch modules, use the [complete v22 mathematics/source guide](v22/MATHEMATICS.md). The [v22 research dossier](v22/HPG_v22_Public_Dossier.md) summarizes broader research scope; the [v22 limitations register](v22/LIMITATIONS.md) marks OPEN, PARTIAL, and excluded claims.
+For the complete inventory of all 220 named declarations across the 18 registered core source roots, use the [v22 declaration index](v22/DECLARATION_INDEX.md). For the package-wide source map and the eight separate GTC Scratch modules, use the [complete v22 mathematics/source guide](v22/MATHEMATICS.md). The [v22 research dossier](v22/HPG_v22_Public_Dossier.md) summarizes broader research scope; the [v22 limitations register](v22/LIMITATIONS.md) marks OPEN, PARTIAL, and excluded claims.
 
 | Mathematical topic | Public Lean source |
 |---|---|
