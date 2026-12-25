@@ -1,14 +1,14 @@
 # HPG v22 mathematics — complete public source guide
 
-This page is the full navigation and mathematical-content guide to the **public HPG v22 Lean package**. It inventories all 18 registered source roots and the separate eight-module Graceful Tree Conjecture (GTC) research set. Each source link opens the actual Lean definitions and proof terms on GitHub; theorem and lemma names are listed so a reviewer can move directly from the mathematical topic to the formal declaration.
+This page is the full navigation and source-inventory guide to the **public HPG v22 Lean package**. For a researcher-facing presentation of the principal results—with mathematical notation, definitions, hypotheses, conclusions, and explicit conditionality—start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)**. This guide inventories all 18 registered source roots and the separate eight-module Graceful Tree Conjecture (GTC) research set, linking directly to the actual Lean definitions and proof terms.
 
-This is a guide to the complete *published source package*, not a claim that every historical HPG statement is formalized or that every research direction is complete. The exact hypotheses in Lean are authoritative. Status qualifications are collected in [Limitations and open questions](LIMITATIONS.md).
+The guide and catalogue describe the complete *published source package*, not every historical HPG statement or every internal research direction. The exact hypotheses in Lean are authoritative. Status qualifications are collected in [Limitations and open questions](LIMITATIONS.md).
 
 ## How to read the mathematics
 
-1. Read the [v22 research dossier](HPG_v22_Public_Dossier.md) for the research questions and scope.
-2. Use the source map below to open the relevant definitions and theorem declarations.
-3. Read the theorem signatures and hypotheses in Lean; do not detach a conclusion from its assumptions.
+1. Read the [theorem catalogue](THEOREM_CATALOGUE.md) for the mathematical statements and principal results.
+2. Read the [v22 research dossier](HPG_v22_Public_Dossier.md) for research questions and scope.
+3. Use the source map below to open definitions, theorem declarations, and proof terms.
 4. Check the [limitations register](LIMITATIONS.md) and [publication status](PUBLICATION_STATUS.md).
 5. Reproduce the registered package with the [build and strict replay instructions](REPRODUCTION.md).
 
@@ -46,15 +46,15 @@ Open [Main.lean](lean/src/Main.lean) for the complete definitions, assumptions, 
 
 The statements are for finite leaf types under their explicit nonnegativity and price/routing hypotheses.
 
-**[HeterogeneousStarCaps.lean](lean/src/HeterogeneousStarCaps.lean)** formalizes greedy truncation of a finite list of heterogeneous caps under a dimension budget. It proves preservation of list length/order, pointwise cap bounds, exact total use up to the smaller of budget and demand, existence of effective caps, and ambient/demand dimension bounds.
+**[HeterogeneousStarCaps.lean](lean/src/HeterogeneousStarCaps.lean)** formalizes greedy truncation of a finite list of heterogeneous caps under a dimension budget. It proves preservation of list length/order, pointwise cap bounds, exact total use up to the smaller of budget and demand, existence of effective caps, and ambient/demand dimension bounds. The arithmetic truncation is formalized; the matching tensor-subspace/Vandermonde construction described in the source comment is not formalized in this module.
 
 ### 3. Section 83 — all-n weighted price and spectral bounds
 
 These five files expose the separate steps of the Section 83 development:
 
-- **[HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean)** — `all_finite_weighted_net_price` and `all_finite_spectral_upper_bound`, the finite all-(n) weighted net-price and spectral upper-bound statements under the file's hypotheses.
+- **[HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean)** — `all_finite_weighted_net_price` and `all_finite_spectral_upper_bound`. The latter is conditional on a supplied spectral pair-mass cap.
 - **[HPG_v21_Section83_IncidenceIdentity.lean](lean/src/HPG_v21_Section83_IncidenceIdentity.lean)** — total-weight decomposition, other-weight identity, and the spoke-cost identity used in the all-(n) argument.
-- **[HPG_v21_Section83_Reduction.lean](lean/src/HPG_v21_Section83_Reduction.lean)** — weighted net-price reduction; balanced-mass and dominant-leaf cap specializations; an upper-bound theorem from a mass cap; and a finite four-site toy obstruction showing why a proposed mass inequality cannot simply be dropped.
+- **[HPG_v21_Section83_Reduction.lean](lean/src/HPG_v21_Section83_Reduction.lean)** — weighted net-price reduction; balanced/dominant mass-cap specializations; an upper-bound theorem from a mass cap; and a finite four-site toy obstruction showing why a proposed mass inequality cannot simply be dropped.
 - **[HPG_v21_Section83_SymmetricPairNormalization.lean](lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean)** — equivalence between the half-ordered pair-cost convention and the conventional unordered-pair sum under symmetry.
 - **[Section83SymmetricDemandNormalization.lean](lean/src/Section83SymmetricDemandNormalization.lean)** — corresponding normalization of the half-ordered three-site demand-cost sum for symmetric demand prices.
 
@@ -64,7 +64,7 @@ These modules should be read together. The identities and normalization lemmas a
 
 **[MultiTermSyzygy.lean](lean/src/MultiTermSyzygy.lean)** develops a general finite-family linear-algebra framework over a field. Its declarations include:
 - injectivity after tensoring an injective map;
-- preservation of kernels under tensoring;
+- preservation of kernels under tensoring, including arbitrary maps via factorization through the range;
 - kernels of families of coordinatewise tensor constraints and their intersection description;
 - term-coordinate embeddings and their injectivity;
 - the finite sum-of-subspaces map and the complete relation space (tuples whose sum is zero);
@@ -111,7 +111,7 @@ It proves complement and cross-pair identities, rewrites internal ordered-pair d
 
 ## II. Separate GTC rank-transposition research — eight Scratch modules
 
-These eight modules are published for inspection but are **not** registered in `HPGV22Core` or `HPGV22Tests`. They are research artifacts, not part of the verified core package and not a proof or disproof of the Graceful Tree Conjecture.
+These eight modules are published for inspection but are **not** registered in `HPGV22Core` or `HPGV22Tests`. They are research artifacts, not part of the registered core package and not a proof or disproof of the Graceful Tree Conjecture.
 
 - [GracefulSwapLocalEffect.lean](lean/Scratch/GracefulSwapLocalEffect.lean) — local edge-difference effects of a vertex transposition.
 - [GracefulSwapMultisetUpdate.lean](lean/Scratch/GracefulSwapMultisetUpdate.lean) — exact multiset update bookkeeping for a swap.
@@ -132,6 +132,7 @@ Likewise, the public v22 source package is not the complete historical master do
 
 ## Status and source boundaries
 
+- [Theorem catalogue — readable mathematical statements](THEOREM_CATALOGUE.md)
 - [Research dossier](HPG_v22_Public_Dossier.md)
 - [Limitations, open questions, and non-claims](LIMITATIONS.md)
 - [Publication status](PUBLICATION_STATUS.md)
