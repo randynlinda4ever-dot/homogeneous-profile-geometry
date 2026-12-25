@@ -9,11 +9,13 @@ This guide is for mathematicians, formal-methods researchers, and other reviewer
 1. [Repository overview](README.md) — project scope and publication boundary.
 2. [Mathematics index](MATH_INDEX.md) — entry point to both formal generations.
 3. [HPG v21 theorem catalogue](THEOREMS.md) — five principal v21 results with proofs and source links.
-4. [HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) — readable equations, assumptions, principal conclusions, and conditionality for v22.
-5. [HPG v22 declaration index](v22/DECLARATION_INDEX.md) — all 220 named declarations found in the 18 registered v22 core roots, linked to exact source lines.
-6. [HPG v22 limitations register](v22/LIMITATIONS.md) — OPEN, PARTIAL, conditional, and excluded claims.
-7. [Publication status](v22/PUBLICATION_STATUS.md) and [provenance](PROVENANCE.md) — what is included, how it originated, licensing scope, and what review has or has not occurred.
-8. [Reproduction guide](v22/REPRODUCTION.md) — pinned toolchain and verification procedure.
+4. [HPG v22 landing page](v22/README.md) — choose the right catalogue, dossier, source map, or verification guide.
+5. [HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) — concise statements, assumptions, principal conclusions, and conditionality.
+6. [HPG v22 comprehensive research dossier](v22/COMPREHENSIVE_RESEARCH_DOSSIER.md) — the full foundations-to-frontier mathematical narrative.
+7. [HPG v22 declaration index](v22/DECLARATION_INDEX.md) — all 220 named declarations found in the 18 registered v22 core roots, linked to exact source lines.
+8. [HPG v22 limitations register](v22/LIMITATIONS.md) — OPEN, PARTIAL, conditional, and excluded claims.
+9. [Publication status](v22/PUBLICATION_STATUS.md) and [provenance](PROVENANCE.md) — what is included, how it originated, licensing scope, and what review has or has not occurred.
+10. [Reproduction guide](v22/REPRODUCTION.md) — pinned toolchain and verification procedure.
 
 A reviewer interested in a specific theorem can go directly from the catalogue to the linked Lean declaration and its imports.
 
@@ -24,7 +26,7 @@ A reviewer interested in a specific theorem can go directly from the catalogue t
 | `formal/` | Earlier HPG v21 Lean formal baseline | Separate project and toolchain configuration from v22 |
 | `THEOREMS.md` | Human-readable v21 theorem statements | Check statements against v21 source |
 | `MATH_INDEX.md` | Cross-version mathematical navigation | Index, not proof source |
-| `v22/THEOREM_CATALOGUE.md` | Researcher-facing v22 mathematical statements | Exposition; exact types remain in Lean |
+| `v22/README.md` | v22 documentation landing page | Navigation across catalogues, dossier, source maps, status, and reproduction |\n| `v22/THEOREM_CATALOGUE.md` | Concise researcher-facing v22 mathematical statements | Exposition; exact types remain in Lean |\n| `v22/COMPREHENSIVE_RESEARCH_DOSSIER.md` | Full foundations-to-frontier research narrative | Broad exposition; not every claim is a registered Lean theorem |
 | `v22/DECLARATION_INDEX.md` | Named declaration inventory with source-line links | Navigation inventory; not a theorem-quality assessment |
 | `v22/MATHEMATICS.md` | v22 source and topic map | Scope and navigation |
 | `v22/LIMITATIONS.md` | Open problems and non-claims | Read alongside any broad application claim |
