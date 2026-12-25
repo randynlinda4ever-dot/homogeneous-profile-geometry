@@ -10,6 +10,24 @@
 
 This page explains the principal mathematical results; it is not the full source inventory. Use the [mathematics guide](MATHEMATICS.md) for the 18 registered source roots, the [declaration index](DECLARATION_INDEX.md) for all named declarations, and the [limitations register](LIMITATIONS.md) for unresolved and conditional claims. Build instructions are maintained in [REPRODUCTION.md](REPRODUCTION.md).
 
+## HPG v22 flagship theorem: exact finite-n schedule separation
+
+The central theorem of the registered v22 mathematical package is the all-finite-`n` exact-distance result formalized in [`General.lean`](lean/src/General.lean). Fix a finite subject set `S), a finite slot set `I), an input type `X`, and a schedule `q : S × I → X`. Let `F : CalibratedFamily n Θ S X I` satisfy:
+
+1. **n-crossing:** any two worlds with different targets agree at no more than `n` distinct input values for each subject (`crossing_bound`);
+2. **n-interpolation:** for every family of per-subject anchor sets of size at most `n`, some pair of different-target worlds agrees at all those anchors (`interpolate_anchors`).
+
+For each subject, choose an anchor set `Aₛ` of at most `n` inputs maximizing the captured schedule mass
+`#{i ∈ I : q(s,i) ∈ Aₛ}`. Define
+
+> `Iₙ(q) = |S|·|I| − Σₛ #{i ∈ I : q(s,i) ∈ Aₛ}`.
+
+The theorem `exact_minimum_distance_for_schedule` proves both directions of the exact formula: every pair of different-target worlds has Hamming distance at least `Iₙ(q)`, and a pair attaining exactly `Iₙ(q)` exists. The optimal anchor sets themselves are proved to exist for every finite schedule by `exists_optimal_anchor` and selected by `optimalAnchors`; they are not an additional design assumption.
+
+The corollary `robust_unique_target_for_schedule` proves that if `Iₙ(q) > 2e`, two worlds that are each within `e` substitutions of the same received transcript must have the same target. The concrete [`PolynomialFamily.lean`](lean/src/PolynomialFamily.lean) construction satisfies n-crossing and n-interpolation for every finite `n`, so the abstract theorem has a formal polynomial-response realization at every finite degree.
+
+**Scope boundary.** The result is conditional on n-crossing and n-interpolation for the response family under study. The polynomial family establishes one concrete realization; it does not establish those hypotheses for arbitrary response systems. The exact Lean declarations and proof terms remain authoritative.
+
 ## A. Finite-n calibration and exact schedule separation
 
 ### A1. Mathematical setup
