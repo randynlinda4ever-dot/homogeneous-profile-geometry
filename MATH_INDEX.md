@@ -1,81 +1,47 @@
-# HPG mathematics — start here
+# HPG mathematics — cross-version index
 
-This page is the shortest route to the actual mathematical content in the repository. It links readable theorem statements, corresponding Lean source, and build instructions. Start with theorem statements; use source links to inspect the machine-checked formalizations.
+Use this page to move between the principal mathematical results in HPG v21 and v22. It is an index, not a second exposition: the theorem catalogues contain readable statements, the Lean files contain authoritative formal declarations, and the v22 source guide inventories the package.
 
-> **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
+> **Scope:** A file being present does not mean every claim in it is a completed theorem. Read the [v22 limitations register](v22/LIMITATIONS.md) alongside conditional, partial, open, and research-only claims.
 
-## Mathematical notation (Unicode-first)
+## Mathematical notation
 
-All published equations use ordinary Unicode text rather than LaTeX or a math-rendering extension. Mathematical symbols such as ∀, ∈, ≠, ≤, ⇒, ℕ, ℝ, ∑, ∏, ∩, and tensor products are stored directly in UTF-8, with Unicode subscripts and superscripts where available. This keeps equations readable in GitHub file views, previews, and plain-text copies without requiring special Markdown math handling.
+Published equations use ordinary Unicode text rather than LaTeX or a math-rendering extension. Symbols such as ∀, ∈, ≠, ≤, ⇒, ℕ, ℝ, ∑, ∏, ∩, and ⊗ are stored directly in UTF-8, with Unicode subscripts and superscripts where available.
 
-## Human review
+## HPG v21 — principal results
 
-Use the [independent human review guide](REVIEW_GUIDE.md) for the recommended reading order, repository map, mathematical audit checklist, and reproducible review-report format.
+The [v21 theorem catalogue](THEOREMS.md) gives the assumptions, exact statements, proof arguments, and interpretations.
 
-## 1. Read the mathematical statements first
-
-### HPG v21 — five fully stated results
-
-The [theorem catalogue](THEOREMS.md) gives assumptions, exact statements, proof arguments, and interpretations.
-
-| Result | What it establishes | Formal source |
+| Result | Main question | Lean source |
 |---|---|---|
-| [Exact target identification](THEOREMS.md#1-exact-target-identification-under-bounded-substitutions) | Necessary-and-sufficient Hamming-separation condition for robust target recovery under bounded substitutions | [Identification.lean](formal/HPG21/Identification.lean) |
-| [Adaptive question feasibility](THEOREMS.md#2-exact-feasibility-for-adaptive-questions) | Exact recursive characterization of whether an adaptive strategy can guarantee the target within a budget | [Decision.lean](formal/HPG21/Decision.lean), [Finite.lean](formal/HPG21/Finite.lean) |
-| [Shared power-law identification](THEOREMS.md#3-a-sharp-threshold-for-shared-power-laws) | Sharp schedule-separation threshold for identifying a shared exponent with subject-specific coefficients | [Power.lean](formal/HPG21/Power.lean) |
-| [Incomplete-experiment reserve](THEOREMS.md#4-the-exact-reserve-for-an-incomplete-experiment) | Exact reserve needed to extend an incomplete experiment to a valid identifying design | [Continuation.lean](formal/HPG21/Continuation.lean) |
-| [New-subject calibration cost](THEOREMS.md#5-the-exact-cost-of-calibrating-a-new-subject) | Exact calibration cost under the stated finite response-family assumptions | [Calibration.lean](formal/HPG21/Calibration.lean) |
+| [Exact target identification](THEOREMS.md#1-exact-target-identification-under-bounded-substitutions) | When do bounded-substitution transcripts determine the target exactly? | [Identification.lean](formal/HPG21/Identification.lean) |
+| [Adaptive question feasibility](THEOREMS.md#2-exact-feasibility-for-adaptive-questions) | When can an adaptive strategy guarantee the target within a fixed budget? | [Decision.lean](formal/HPG21/Decision.lean) · [Finite.lean](formal/HPG21/Finite.lean) |
+| [Shared power-law identification](THEOREMS.md#3-a-sharp-threshold-for-shared-power-laws) | What schedule separation identifies a shared exponent? | [Power.lean](formal/HPG21/Power.lean) |
+| [Incomplete-experiment reserve](THEOREMS.md#4-the-exact-reserve-for-an-incomplete-experiment) | What reserve is necessary and sufficient to complete an identifying design? | [Continuation.lean](formal/HPG21/Continuation.lean) |
+| [New-subject calibration cost](THEOREMS.md#5-the-exact-cost-of-calibrating-a-new-subject) | What is the exact calibration cost under the finite response-family assumptions? | [Calibration.lean](formal/HPG21/Calibration.lean) |
 
-The v21 source project contains 15 Lean modules. Its [formalization guide](formal/README.md) maps public results to declarations and explains how to build and audit them.
+The separate v21 Lean project contains 15 source modules. See its [formalization and audit guide](formal/README.md).
 
-## 2. HPG v22 — theorem catalogue and complete source map
+## HPG v22 — principal result families
 
-For a guided overview of the v22 release, start at the [HPG v22 documentation hub](v22/README.md). For the readable mathematics, open the **[HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md)**. It states the principal finite-n identification, robust decoding, weighted routing, Section 83 reduction, tensor-kernel, orbit-compression, algebraicity, weighted-cut, triangle-contraction, and conditional positive-error results with their assumptions and limitations.
+The [v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) presents the principal mathematical statements and their hypotheses. The following are topic groups, not claims that every broader research direction is complete.
 
-For the complete inventory of all 220 named declarations across the 18 registered core source roots, use the [v22 declaration index](v22/DECLARATION_INDEX.md). For a single foundations-to-frontier treatment spanning the original homogeneous/profile theory, robust identification, weighted routing, tensor kernels, algebraic symmetry, and current open problems, read the new [HPG v22 Comprehensive Research Dossier](v22/COMPREHENSIVE_RESEARCH_DOSSIER.md), with [nine reproducible SVG figures](v22/figures/) and its [source snapshot](v22/COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md). For the package-wide source map and the eight separate GTC Scratch modules, use the [complete v22 mathematics/source guide](v22/MATHEMATICS.md). The [v22 research dossier](v22/HPG_v22_Public_Dossier.md) summarizes broader research scope; the [v22 limitations register](v22/LIMITATIONS.md) marks OPEN, PARTIAL, and excluded claims.
-
-| Mathematical topic | Public Lean source |
+| Result family | Where to read |
 |---|---|
-| Finite-n calibrated family and exact minimum distance | [General.lean](v22/lean/src/General.lean), [Main.lean](v22/lean/src/Main.lean) |
-| Polynomial realization of crossing/interpolation | [PolynomialFamily.lean](v22/lean/src/PolynomialFamily.lean) |
-| Deterministic ordered top-n optimizer | [HPGOrderedTopN.lean](v22/lean/src/HPGOrderedTopN.lean) |
-| Weighted routing and half-tour | [HPG_v21_Weighted_Routing_AllN.lean](v22/lean/src/HPG_v21_Weighted_Routing_AllN.lean) |
-| Section 83 reduction and normalization | [All-n](v22/lean/src/HPG_v21_Section83_AllN.lean), [reduction](v22/lean/src/HPG_v21_Section83_Reduction.lean), [incidence identities](v22/lean/src/HPG_v21_Section83_IncidenceIdentity.lean), [pair normalization](v22/lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean), [demand normalization](v22/lean/src/Section83SymmetricDemandNormalization.lean) |
-| Heterogeneous cap truncation | [HeterogeneousStarCaps.lean](v22/lean/src/HeterogeneousStarCaps.lean) |
-| Tensor kernels and multi-term syzygies | [MultiTermSyzygy.lean](v22/lean/src/MultiTermSyzygy.lean) |
-| Galois descent and orbit compression | [Descent](v22/lean/src/HPG_v21_Galois_Descent_All_n.lean), [orbit compression](v22/lean/src/HPGGaloisOrbitCompression.lean) |
-| Rational-system algebraicity | [HPGRationalSystemAlgebraicity_Agent3.lean](v22/lean/src/HPGRationalSystemAlgebraicity_Agent3.lean) |
-| Weighted cut profiles | [WeightedCutProfile.lean](v22/lean/src/WeightedCutProfile.lean) |
-| Triangle contraction and conditional positive-error rate | [TriangleWeightedCauchy.lean](v22/lean/src/TriangleWeightedCauchy.lean), [TrianglePositiveError.lean](v22/lean/src/TrianglePositiveError.lean) |
-| GTC rank-transposition research (non-core) | [Eight Scratch modules](v22/lean/Scratch/) |
+| Finite-n calibration, robust decoding, and polynomial response families | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) · [comprehensive dossier](v22/COMPREHENSIVE_RESEARCH_DOSSIER.md) |
+| Weighted routing, Section 83 reduction, and heterogeneous caps | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) |
+| Tensor kernels, relation spaces, and multi-term syzygies | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) |
+| Finite group actions, descent, and orbit compression | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) |
+| Rational-system algebraicity and weighted cut profiles | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) |
+| Triangle contraction and conditional positive-error rate work | [Theorem catalogue](v22/THEOREM_CATALOGUE.md) |
+| Graceful Tree Conjecture rank-transposition research | [Scratch research index](v22/lean/Scratch/README.md) · [limitations](v22/LIMITATIONS.md) |
 
-This is a navigation map, not a claim that every topic is complete or independently reviewed. The GTC Scratch modules are research-only; they do not prove or disprove the Graceful Tree Conjecture.
+For every registered v22 source root, use the [complete source guide](v22/MATHEMATICS.md). For all 220 named declarations in those roots, use the [declaration index](v22/DECLARATION_INDEX.md). The [comprehensive dossier](v22/COMPREHENSIVE_RESEARCH_DOSSIER.md) gives the full foundations-to-frontier narrative; the shorter [public research overview](v22/HPG_v22_Public_Dossier.md) summarizes the release scope.
 
-## 3. Build and check the formal source
+## Reproducing formal checks
 
-- [HPG v21 build and theorem map](formal/README.md)
-- [HPG v22 Lean package and build instructions](v22/lean/README.md)
-- [Combined reproduction and verification guide](v22/REPRODUCTION.md)
-- [Verification scope and limitations](VERIFICATION.md)
+- [HPG v21 build and audit](formal/README.md)
+- [HPG v22 build, strict replay, and verification boundaries](v22/REPRODUCTION.md)
+- [Current hosted workflow results](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions)
 
-From the repository root, build v22 with:
-
-```sh
-cd v22/lean
-lake build HPGV22Core HPGV22Tests
-bash scripts/strict-replay.sh
-```
-
-Build v21 with:
-
-```sh
-cd formal
-lake build
-python tools/audit_lean.py
-```
-
-A successful Lean build checks formal declarations and dependencies included in that project. It is not a substitute for checking whether a real application meets theorem assumptions, whether a separate implementation matches the formal model, or whether a claim is novel.
-
-## 4. AI relevance — a research question, not a result claim
-
-Some HPG topics may motivate questions about representation structure, information acquisition, adaptive decision-making, modular constraints, and guarantees in AI systems. The repository does **not** claim that HPG has already improved a language model, neural architecture, reasoning benchmark, or training efficiency. See [the research vision](VISION.md#why-ai-is-a-possible-application) for the boundary between mathematical results and possible applications.
+A successful Lean build verifies encoded declarations under their stated assumptions. It does not verify every expository claim, establish that an application satisfies the hypotheses, or demonstrate an AI performance improvement.

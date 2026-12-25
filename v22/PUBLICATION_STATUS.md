@@ -5,11 +5,11 @@
 
 ## Published
 
-- Curated HPG v22 public research dossier, limitations, attribution, and third-party notices.
+- Curated HPG v22 public research overview, comprehensive dossier, theorem catalogue, limitations register, attribution records, and third-party notices.
 - Runnable Lean source package under [lean/](lean/README.md), containing 18 registered core source roots and 8 independent import-check fixtures.
 - Eight GTC rank-transposition modules in lean/Scratch/, clearly separated from the registered core.
 - Lean 4.22.0 toolchain pin, Lake package configuration/manifest, strict source/import replay script, and 12 retained upstream dependency license/permission texts.
-- Root [PROVENANCE.md](../PROVENANCE.md), which explains owner-origin statements, supervised AI work, the limited MIT scope, third-party notices, and verification boundaries.
+- The earlier HPG v21 formal baseline under the repository-root [formal/](../formal/README.md) directory.
 
 ## Not included
 
@@ -17,14 +17,7 @@ The full historical master dossier, internal R20 candidate archive, private audi
 
 ## Verification
 
-The R20 clean-room reproduction record reports:
-
-- Fresh Lake build of HPGV22Core and HPGV22Tests under Lean 4.22.0.
-- Strict warning-as-error replay of 18/18 registered core roots and 8/8 import-check roots.
-- No explicit axiom, sorry, or admit declaration hits in the 26 registered source/import files.
-- Separate strict warning-as-error compilation of the 8 GTC Scratch modules.
-
-The public GitHub Actions workflow repeats the v21 and v22 builds and strict checks. Consult the live Actions page for the current hosted result; do not treat a newly added workflow as a completed passing run.
+Historical v22 build, strict-replay, and archive-integrity evidence is documented in the [reproduction guide](REPRODUCTION.md), with its scope and limitations stated there. The public GitHub Actions workflows repeat the version-specific checks on source changes. Consult the [live Actions page](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the current hosted result; a queued or in-progress run is not a passing run.
 
 ## Review and claim boundaries
 
