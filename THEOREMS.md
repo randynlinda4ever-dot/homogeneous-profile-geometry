@@ -19,9 +19,11 @@ This document presents five exact mathematical results in a common notation. Eac
 Let $H$ be a collection of possible worlds, let $T$ be a set of targets, and let $t:H\to T$ assign a target to each world.
 
 Fix a finite list of $m\ge 0$ probes. Each world $h\in H$ predicts an answer word
+
 $$
 w_h=(o(h,q_1),\ldots,o(h,q_m))
 $$
+
 over a common answer alphabet. Let $e_h\in\mathbb N$ be the maximum number of substitutions allowed when world $h$ explains an observed transcript. Insertions and deletions are not allowed.
 
 Write $D(u,v)$ for Hamming distance, the number of positions at which two equal-length words differ. A transcript is compatible with $h$ when its Hamming distance from $w_h$ is at most $e_h$.
@@ -29,28 +31,34 @@ Write $D(u,v)$ for Hamming distance, the number of positions at which two equal-
 ### Theorem 1 — Exact separation criterion
 
 The target is uniquely determined by every transcript compatible with at least one world if and only if
+
 $$
 \boxed{
 \forall h,k\in H,\quad
 t(h)\ne t(k)\ \Longrightarrow\ D(w_h,w_k)>e_h+e_k.
 }
 $$
+
 The number of possible worlds is unrestricted. The probe word is finite, and the error allowance may vary by world.
 
 ### Proof
 
 Suppose the displayed strict inequality holds. If one transcript $y$ were compatible with two worlds $h,k$ having different targets, the triangle inequality for Hamming distance would give
+
 $$
 D(w_h,w_k)
 \le D(w_h,y)+D(y,w_k)
 \le e_h+e_k,
 $$
+
 contradicting the assumed separation. Thus all worlds compatible with a legal transcript have the same target.
 
 Conversely, suppose there are worlds $h,k$ with different targets and
+
 $$
 D(w_h,w_k)=d\le e_h+e_k.
 $$
+
 At each of the $d$ positions where their words differ, construct a common transcript by choosing the symbol from $w_h$ at some positions and the symbol from $w_k$ at the rest. Partition the $d$ positions into two sets of sizes at most $e_k$ and $e_h$, respectively; such a partition exists because $d\le e_h+e_k$. At positions in the first set choose $w_h$'s symbol, and at positions in the second choose $w_k$'s symbol. At positions where the words already agree, use their common symbol.
 
 The resulting transcript differs from $w_h$ in at most $e_h$ positions and from $w_k$ in at most $e_k$ positions. It is compatible with both worlds, whose targets differ. Unique target recovery is therefore impossible. This proves necessity and sufficiency. $\square$
@@ -70,6 +78,7 @@ Let $H$ be a finite set of possible worlds, $T$ a target set, and $t:H\to T$ the
 A current state $V$ is a nonempty finite set of pairs $(h,r)$, where $r\in\mathbb N$ is that world's remaining substitution allowance. Each question has a positive integer cost $c(q)\ge1$. The remaining total budget is $B\in\mathbb N$.
 
 For a question $q$ and reply $a\in A$, define
+
 $$
 V_{q,a}=
 \left\{
@@ -77,6 +86,7 @@ V_{q,a}=
 (h,r)\in V,\quad r\ge\mathbf 1[o(h,q)\ne a]
 \right\}.
 $$
+
 A matching reply leaves a world's allowance unchanged; a substitution consumes one unit; worlds whose allowance would become negative are removed.
 
 Let $\operatorname{Agree}(V)$ mean that all worlds represented in the nonempty state $V$ have the same target. An empty reply branch imposes no requirement. An empty initial state is inconsistent input, not successful identification.
@@ -84,6 +94,7 @@ Let $\operatorname{Agree}(V)$ mean that all worlds represented in the nonempty s
 ### Theorem 2 — Exact adaptive feasibility recurrence
 
 Let $W(V,B)$ mean that an adaptive question strategy with total cost at most $B$ can guarantee the correct target for every reply transcript consistent with the remaining error allowances. Then
+
 $$
 \boxed{
 W(V,B)\iff
@@ -96,6 +107,7 @@ c(q)\le B
 \right].
 }
 $$
+
 The recurrence is exact for every finite candidate set, finite exhaustive question menu, finite reply alphabet, and nonnegative integer budget. No fixed upper bound on these finite sizes is assumed.
 
 ### Proof
@@ -123,52 +135,68 @@ The recurrence is an exact decision specification for finite adaptive experiment
 Let $S$ be a nonempty finite set of subjects and let $Q$ be a finite schedule of $N$ readings. Each reading is a pair $(s,x)$, with subject $s\in S$ and positive integer input $x\in\mathbb N_{>0}$.
 
 The unknown law has the form
+
 $$
 y=c_s x^d,
 $$
+
 where the shared exponent $d\in\mathbb N$ is nonnegative and each subject has its own unknown positive integer coefficient $c_s\in\mathbb N_{>0}$. Across the entire schedule, at most $e\in\mathbb N$ readings may be replaced by arbitrary incorrect values.
 
 Let $n_{s,x}$ be the number of readings at input $x$ for subject $s$. Define the effective separation of the schedule by
+
 $$
 I(Q)=N-\sum_{s\in S}\max_{x\in\mathbb N_{>0}}n_{s,x}.
 $$
+
 Only finitely many counts are nonzero, so each maximum is well-defined. Equivalently, $I(Q)$ is the minimum, over choices of one anchor input per subject, of the number of readings whose input differs from that subject's anchor.
 
 ### Theorem 3 — Sharp fixed-schedule threshold
 
 The schedule $Q$ identifies the common exponent $d$ for every admissible choice of positive integer coefficients and every transcript with at most $e$ arbitrary substitutions if and only if
+
 $$
 \boxed{I(Q)>2e.}
 $$
+
 This is an exact threshold for all finite schedules, all nonnegative integer error budgets, all nonempty finite subject sets, and all nonnegative integer exponents. There is no predetermined exponent cutoff.
 
 ### Proof
 
 **Sufficiency.** Consider any two admissible laws with distinct exponents $d\ne d'$:
+
 $$
 y_s=c_s x^d,\qquad y'_s=c'_s x^{d'}.
 $$
+
 For a fixed subject $s$, their predictions can agree only at inputs satisfying
+
 $$
 c_s x^d=c'_s x^{d'}.
 $$
+
 Since $d\ne d'$, this equation has at most one positive integer solution $x$. Thus, for each subject, the two laws can agree on at most the largest repeated-input block, of size $\max_x n_{s,x}$. Across all subjects, the number of agreeing readings is at most
+
 $$
 \sum_{s\in S}\max_x n_{s,x}.
 $$
+
 Their answer words therefore differ in at least
+
 $$
 N-\sum_{s\in S}\max_x n_{s,x}=I(Q)
 $$
+
 positions.
 
 If $I(Q)>2e$, the answer words of any two different-exponent laws have Hamming distance greater than $2e$. By the triangle inequality, no transcript can be within $e$ substitutions of both. Hence every legal transcript determines a unique exponent.
 
 **Necessity.** Suppose $I(Q)\le2e$. For each subject choose an anchor $u(s)$ attaining $\max_x n_{s,x}$. Consider two admissible laws:
+
 $$
 y_s=u(s)\quad(d=0,\ c_s=u(s)),\qquad
 y'_s=x\quad(d'=1,\ c'_s=1).
 $$
+
 They agree exactly at readings whose input is the selected anchor for that subject, and disagree at exactly $I(Q)$ readings. Since $I(Q)\le2e$, partition the disagreement positions into two sets, each of size at most $e$. Form a single transcript by taking the first law's answer on one set and the second law's answer on the other, using the shared answer on agreement positions. This transcript differs from each law in at most $e$ positions.
 
 The same transcript is therefore admissible under two different exponents. No procedure can identify the exponent correctly for every legal transcript. Thus the strict inequality is necessary. $\square$
@@ -192,9 +220,11 @@ A reserve of $r$ additional questions is chosen before seeing the replies. The q
 ### Theorem 4 — Exact minimum reserve
 
 For every nonempty finite schedule $Q$ and every whole-number error budget $e\ge0$, the minimum worst-case number of additional questions that must be reserved is
+
 $$
 \boxed{R(Q,e)=\max\{0,\ 2e+1-I(Q)\}.}
 $$
+
 There is no fixed upper bound on the number of subjects, readings, or allowed errors.
 
 ### Proof
@@ -202,9 +232,11 @@ There is no fixed upper bound on the number of subjects, readings, or allowed er
 **Upper bound.** Since $Q$ is nonempty, at least one subject already occurs in the schedule. Choose that subject and use fresh positive integer inputs that have not previously appeared for it. Each such new input increases $N$ by one while leaving the sum of the largest per-subject input counts unchanged. Thus each new question increases $I(Q)$ by exactly one.
 
 Reserve
+
 $$
 r=\max\{0,\ 2e+1-I(Q)\}
 $$
+
 such questions. The augmented schedule has effective separation at least $2e+1$, which is strictly greater than $2e$. By Theorem 3, its answer words for any two different exponents are separated by more than the combined error allowances. Therefore every legal transcript determines the exponent. This establishes sufficiency, even though the reserved questions need not be chosen adaptively.
 
 **Lower bound.** Suppose fewer than $R(Q,e)$ questions are reserved. Consider a common hypothetical reply path for any proposed adaptive strategy. For each subject already appearing in $Q$, choose an input attaining its largest initial count as the agreement anchor. For any subject first queried during the reserved phase, take its first reserved input on this path as its anchor.
@@ -226,21 +258,27 @@ The nonempty-schedule hypothesis is necessary. With no initial subject, the exac
 ### Setting
 
 Suppose the shared exponent $d\in\mathbb N$ in the power law
+
 $$
 y=c x^d
 $$
+
 is already known. A subject has an unknown positive integer coefficient $c\in\mathbb N_{>0}$. It has received $N$ readings $(x_i,y_i)$, where each input $x_i$ is a positive integer. Let $E\in\mathbb N$ be the error allowance still available for this subject after accounting for unavoidable errors elsewhere.
 
 For each candidate coefficient $c$, define its support count
+
 $$
 s(c)=\#\{i:y_i=cx_i^d\}.
 $$
+
 A reading that is invalid for every positive integer coefficient contributes to no candidate's support. Let $a$ be the largest support count and let $b$ be the largest support count among coefficients other than one selected maximizer of $s(c)$. Unseen coefficients are included with support zero. Thus $a\ge b$, and $b=a$ when the maximum is tied.
 
 Define
+
 $$
 r=E+a-N.
 $$
+
 A candidate is consistent exactly when its support is at least $N-E$.
 
 ### Theorem 5 — Exact calibration cost
@@ -248,22 +286,28 @@ A candidate is consistent exactly when its support is at least $N-E$.
 If $r<0$, the observations are inconsistent with the stated error allowance: no positive integer coefficient is possible.
 
 If $r\ge0$, a coefficient attaining support $a$ remains possible with residual error allowance $r$. Every distinct rival has residual allowance at most
+
 $$
 \rho=r-a+b.
 $$
+
 - If $\rho<0$, the leading coefficient is already uniquely identified, and no additional reading is required.
 - If $\rho\ge0$, the exact minimum number of additional readings needed to guarantee unique identification in the worst case is
+
 $$
 \boxed{C_{\mathrm{new}}=r+\rho+1=2r-a+b+1.}
 $$
+
 In particular, a completely unmeasured subject ($N=0$) requires exactly $2E+1$ readings in the worst case.
 
 ### Proof
 
 A candidate coefficient $c$ disagrees with exactly $N-s(c)$ of the existing readings. It is therefore consistent with the remaining allowance $E$ precisely when
+
 $$
 N-s(c)\le E,
 $$
+
 or equivalently $E-N+s(c)\ge0$. For a coefficient with support $s(c)$, its residual allowance is $E-N+s(c)$.
 
 A maximizer with support $a$ has residual allowance $r=E-N+a$. Every distinct rival has support at most $b$, so its residual allowance is at most $\rho=E-N+b=r-a+b$. If $\rho<0$, no rival is consistent and the leading coefficient is unique.
