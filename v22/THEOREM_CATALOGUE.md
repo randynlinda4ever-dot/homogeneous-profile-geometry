@@ -237,7 +237,18 @@ $$
 \ker\big(x\mapsto ((f_i\otimes g_i)(x))_i\big)
 =\bigcap_i\ker(f_i\otimes g_i).
 $$
-Under the stated surjectivity assumptions on each $f_i$ and $g_i$, each individual kernel is further identified with the sum of the two factor-kernel tensor images. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
+Under the stated surjectivity assumptions on each $f_i$ and $g_i$, the individual kernel is the sum of the two factor-kernel tensor images. In particular, the full common-kernel formula is
+$$
+\ker C
+=
+\bigcap_{i\in\iota}
+\left(
+\operatorname{im}(\operatorname{id}_M\otimes\iota_{\ker g_i})
++
+\operatorname{im}(\iota_{\ker f_i}\otimes\operatorname{id}_Q)
+\right),
+$$
+where $C(x)=((f_i\otimes g_i)(x))_{i\in\iota}$, $\iota_{\ker g_i}:\ker g_i\hookrightarrow Q$, and $\iota_{\ker f_i}:\ker f_i\hookrightarrow M$. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
 
 More explicitly, for a finite index type $\iota$, subspaces $U_i\le A$, and the sum map
 $$
@@ -383,9 +394,9 @@ $$
 w_i=1+\mathbf 1_{\{i=0\}}(n\bmod 2),\qquad W=n+(n\bmod 2).
 $$
 Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset $F$ with exactly half the total weight, namely
-$
+$$
 2\sum_{i\in F}w_i=W.
-$
+$$
 For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
 $$
 \frac{A(W-A)}2=\frac{W^2}{8}.
@@ -398,9 +409,17 @@ W^2/8\le r_+,qquad r_+\le r_{\rm exact},
 $$
 Under that certificate, the module deduces
 $$
-r_+=r_{\rm exact}=W^2/8,
+r_+=r_{\rm exact}=W^2/8.
 $$
-and hence the piecewise formula $n^2/8$ for even $n$ and $(n+1)^2/8$ for odd $n$. The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
+Using $W=n$ for even $n$ and $W=n+1$ for odd $n$, this is equivalently
+$$
+r_{\rm exact}=
+\begin{cases}
+n^2/8,& n\text{ even},\\
+(n+1)^2/8,& n\text{ odd}.
+\end{cases}
+$$
+The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
 
 ## L. GTC rank-transposition research — separate, non-core
 
