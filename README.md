@@ -76,6 +76,7 @@ python tools/audit_lean.py
 - [Public roadmap](ROADMAP.md)
 - [Research vision](VISION.md)
 - [Contribution and proof standards](CONTRIBUTING.md)
+- [Independent human review guide](REVIEW_GUIDE.md)
 
 ## Provenance and licensing
 
