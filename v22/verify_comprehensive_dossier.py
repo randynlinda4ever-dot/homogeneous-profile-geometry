@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent
 DOC = ROOT / "COMPREHENSIVE_RESEARCH_DOSSIER.md"
-SNAPSHOT = ROOT / "SOURCE_SNAPSHOT.md"
+SNAPSHOT = ROOT / "COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md"
 FIGURES = ROOT / "figures"
 
 text = DOC.read_text(encoding="utf-8")
