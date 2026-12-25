@@ -235,7 +235,7 @@ The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B,
 
 > ker(r ↦ ((pᵢ ⊗ πᵢ)(r))₍i ∈ ι₎) = ⋂₍i ∈ ι₎ (im(id₍ℛ(U)₎ ⊗ ι₍Vᵢ₎) + im(ι₍ker pᵢ₎ ⊗ id₍B₎)),
 
-where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪R(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
+where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪ℛ(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
 
 ## G. Finite group actions, descent, and orbit compression
 
@@ -263,7 +263,7 @@ Writing ρ:G→GL₍ℚ₎(V) for the representation and 𝒟₍g₎=(ρ(g)tᵢ)
 
 > 𝒪 = {𝒟₍g₎ : g ∈ G}, m = |𝒪|.
 
-Each averaged term is D̅ᵢ=m⁻¹Dᵢ for D∈O, and the reconstruction theorem is exactly
+Each averaged term is 𝒟̅ᵢ=m⁻¹𝒟ᵢ for 𝒟∈𝒪, and the reconstruction theorem is exactly
 
 > ∑₍𝒟 ∈ 𝒪₎ ∑₍i = 1₎ⁿ 𝒟̅ᵢ = v.
 
