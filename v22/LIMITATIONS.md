@@ -1,10 +1,10 @@
 # HPG v22 — Limitations, Open Questions, and Non-Claims
 
+This register is the source of truth for **mathematical status**. It distinguishes established formal statements from results that remain conditional, partial, research-only, or open. Release inventory, authorship, licensing, source attribution, and independent-review status are maintained separately in [publication status](PUBLICATION_STATUS.md), the repository [provenance record](../PROVENANCE.md), and [third-party notices](THIRD_PARTY_NOTICES.md).
+
 ## Formalization boundary
 
 The public registered v22 Lean package contains 18 core source roots and 8 independent import-check roots. A successful build checks those declarations under the pinned toolchain and dependencies; it does not verify every statement in the historical master dossier, unregistered candidate, or real-world application.
-
-The migration and research-integrity records distinguish proved results, conditional claims, written-only arguments, empirical observations, historical material, and open questions.
 
 ## Open-problem status
 
@@ -18,7 +18,8 @@ The migration and research-integrity records distinguish proved results, conditi
 | General heterogeneous two-sided finite-tree caps | OPEN | A general theorem with exact cap semantics and degeneracies remains outstanding. |
 | Full response-family characterization | OPEN | The general characterization remains unresolved. |
 | Integrated efficient top-n selector | PARTIAL | The ordered-support selector is opt-in and assumes an exact enumeration of queried-input support. The powerset-based default remains. Performance evidence is synthetic and interpreter-only. |
-| Full internal archive publication | NOT INCLUDED | The public repository includes the curated v22 Lean source package, but not the full historical master dossier, internal R20 archive, private workpapers, or full machine-readable audit registers. |
+| Graceful Tree Conjecture | OPEN | The Scratch research records local swap identities, selected repair families, and finite obstructions. They give neither a general repair theorem nor a nongraceful tree. |
+| Full internal archive publication | NOT INCLUDED | The public repository contains the curated release, not the full historical master dossier, internal R20 archive, private workpapers, or full machine-readable audit registers. |
 
 ## Ordered top-n selector
 
@@ -30,18 +31,13 @@ Five synthetic Lean-interpreter workloads, with five timed repetitions per metho
 
 Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`. HPG v22 is not globally axiom-free. A source-marker scan is not a complete characterization of theorem dependencies.
 
-## Origin and licensing
+## How to interpret this register
 
-The project owner states that original HPG ideas are the owner's contributions and that mathematical implementations/created structures were produced by supervised AI agents. The owner specifically confirms that `WeightedCutProfile.lean` came through the supervised Agent-2 workflow.
+- **FORMALIZED:** a named declaration exists in the registered Lean package; check the exact statement and the run for the commit being reviewed.
+- **CONDITIONAL:** the theorem is proved under an explicit hypothesis or certificate that may not yet be established by HPG.
+- **PARTIAL:** some components are formalized, but a required bridge or generalization remains incomplete.
+- **OPEN:** the stated problem or implication has not been established.
+- **RESEARCH-ONLY:** exploratory source outside the registered theorem package.
+- **NOT INCLUDED:** the material is not part of this public release.
 
-R20 contains a per-file origin/license register for 114 package paths and a 27-row AI-assisted/mechanical publication-document register. These are provenance classifications, not blanket human-authorship or copyright findings. The HPG MIT scope is limited to original HPG-owned human-authored expression to the extent the owner holds the relevant rights. No MIT coverage is asserted for wholly AI-generated expression.
-
-The source review records 710 master-block origins, 145 reference contexts, 108 direct URL checks, 37 context-only URLs, and 17 source-family attribution/change records. It did not identify verbatim external proof prose, copied external code, or external figures/assets in the checked HPG content. This is a bounded review, not a line-by-line comparison of every cited source. F-012's indexed exact-version metadata reports CC BY 4.0, but the official Hexagon page was not accessible; only a brief attributed result summary is retained.
-
-Twelve exact-pinned Lake dependency license/permission texts were preserved. The ProofWidgets npm subtree and generated assets remain excluded.
-
-## Independent review and non-claims
-
-The project owner waived seven planned external reviewer roles. No independent mathematical, technical, or dossier review was performed. The waiver is not peer review or external certification.
-
-The public mathematical claims are limited to the statements and qualifications in `HPG_v22_Public_Dossier.md`. The Graceful Tree Conjecture remains unresolved. The internal R20 archive's 114/114 byte comparisons and 113/113 checksum checks are package-integrity evidence, not a fresh clean-checkout build or blanket legal clearance.
+For exact source locations, use the [theorem catalogue](THEOREM_CATALOGUE.md), [mathematics/source guide](MATHEMATICS.md), and [declaration index](DECLARATION_INDEX.md). For release and external-review status, use [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md).
