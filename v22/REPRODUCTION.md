@@ -45,10 +45,6 @@ GitHub Actions is configured to build both public Lean projects and run their st
 
 Lean checks that a proposition follows from its encoded definitions, hypotheses, and dependencies. It does not establish that a real-world application satisfies the model assumptions, that every historical prose claim has been formalized, or that a separate software implementation correctly realizes the specification. Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; neither project is claimed to be globally axiom-free.
 
-## Independent review
+## Related release records
 
-The project owner waived seven planned external reviewer roles. No independent mathematical, technical, or dossier peer review is claimed. The public source and documentation are available for independent examination, but publication and automated compilation are not substitutes for external review.
-
-## Publication boundary
-
-The repository includes the curated v22 dossier and the public v22 Lean source package. It does not include the full historical master dossier, internal R20 candidate archive, private workpapers, or full machine-readable origin/rights registers. See [LIMITATIONS.md](LIMITATIONS.md), [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md), and the root [PROVENANCE.md](../PROVENANCE.md).
+The [publication status](PUBLICATION_STATUS.md) is the canonical record for included/excluded materials and external-review status. The repository [provenance record](../PROVENANCE.md) covers authorship statements, license scope, and source-origin boundaries. Mathematical open and conditional claims are listed in [LIMITATIONS.md](LIMITATIONS.md).
