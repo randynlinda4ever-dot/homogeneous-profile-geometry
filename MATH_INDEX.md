@@ -20,23 +20,28 @@ The [theorem catalogue](THEOREMS.md) gives assumptions, exact statements, proof 
 
 The v21 source project contains 15 Lean modules. Its [formalization guide](formal/README.md) maps public results to declarations and explains how to build and audit them.
 
-## 2. HPG v22 — navigate the mathematical source by topic
+## 2. HPG v22 — theorem catalogue and complete source map
 
-The [v22 mathematical dossier](v22/HPG_v22_Public_Dossier.md) summarizes research areas and their assumptions. For a full inventory of all 18 registered v22 source roots, the eight separate GTC Scratch modules, and their principal declarations, open the **[complete HPG v22 mathematics guide](v22/MATHEMATICS.md)**. The links below are a shorter topic index to selected source files.
+For the readable mathematics, open the **[HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md)**. It states the principal finite-n identification, robust decoding, weighted routing, Section 83 reduction, tensor-kernel, orbit-compression, algebraicity, weighted-cut, triangle-contraction, and conditional positive-error results with their assumptions and limitations.
 
-| Mathematical topic | What to look for | Public Lean source |
-|---|---|---|
-| Weighted routing and bounds | Weighted routing, half-tour and star-cap inequalities | [HPG_v21_Weighted_Routing_AllN.lean](v22/lean/src/HPG_v21_Weighted_Routing_AllN.lean), [HeterogeneousStarCaps.lean](v22/lean/src/HeterogeneousStarCaps.lean) |
-| Section 83 identities and normalization | Incidence identities, reductions, symmetric-pair normalization | [All-n results](v22/lean/src/HPG_v21_Section83_AllN.lean), [incidence identity](v22/lean/src/HPG_v21_Section83_IncidenceIdentity.lean), [reduction](v22/lean/src/HPG_v21_Section83_Reduction.lean), [symmetric-pair normalization](v22/lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean), [demand normalization](v22/lean/src/Section83SymmetricDemandNormalization.lean) |
-| Tensor, kernel, and syzygy structure | Relation-space/tensor-kernel results and multi-term syzygies | [MultiTermSyzygy.lean](v22/lean/src/MultiTermSyzygy.lean) |
-| Finite group actions and orbit compression | Galois descent and finite orbit-multiset compression | [HPGGaloisOrbitCompression.lean](v22/lean/src/HPGGaloisOrbitCompression.lean), [HPG_v21_Galois_Descent_All_n.lean](v22/lean/src/HPG_v21_Galois_Descent_All_n.lean) |
-| Polynomial systems and algebraicity | Algebraicity for the stated rational-coefficient polynomial systems | [HPGRationalSystemAlgebraicity_Agent3.lean](v22/lean/src/HPGRationalSystemAlgebraicity_Agent3.lean), [PolynomialFamily.lean](v22/lean/src/PolynomialFamily.lean) |
-| Weighted cut profiles | Finite weighted subset, pair-demand, and cut-deficit identities | [WeightedCutProfile.lean](v22/lean/src/WeightedCutProfile.lean) |
-| Triangle and positive-error inequalities | Weighted Cauchy and positive-error triangle results | [TriangleWeightedCauchy.lean](v22/lean/src/TriangleWeightedCauchy.lean), [TrianglePositiveError.lean](v22/lean/src/TrianglePositiveError.lean) |
-| Ordered top-n selector | Deterministic selector under the exact-support premise | [HPGOrderedTopN.lean](v22/lean/src/HPGOrderedTopN.lean) |
-| GTC rank-transposition research | Local edge-difference updates and exploratory repair constructions | [Scratch research modules](v22/lean/Scratch/) |
+For the complete inventory of all 18 registered v22 source roots and the eight separate GTC Scratch modules, use the [complete v22 mathematics/source guide](v22/MATHEMATICS.md). The [v22 research dossier](v22/HPG_v22_Public_Dossier.md) summarizes broader research scope; the [v22 limitations register](v22/LIMITATIONS.md) marks OPEN, PARTIAL, and excluded claims.
 
-This table is a navigation aid, not a claim that every topic is complete or independently reviewed. Consult the [v22 limitations and open questions](v22/LIMITATIONS.md) before relying on a result. The GTC Scratch modules are research-only; they do not prove or disprove the Graceful Tree Conjecture.
+| Mathematical topic | Public Lean source |
+|---|---|
+| Finite-n calibrated family and exact minimum distance | [General.lean](v22/lean/src/General.lean), [Main.lean](v22/lean/src/Main.lean) |
+| Polynomial realization of crossing/interpolation | [PolynomialFamily.lean](v22/lean/src/PolynomialFamily.lean) |
+| Deterministic ordered top-n optimizer | [HPGOrderedTopN.lean](v22/lean/src/HPGOrderedTopN.lean) |
+| Weighted routing and half-tour | [HPG_v21_Weighted_Routing_AllN.lean](v22/lean/src/HPG_v21_Weighted_Routing_AllN.lean) |
+| Section 83 reduction and normalization | [All-n](v22/lean/src/HPG_v21_Section83_AllN.lean), [reduction](v22/lean/src/HPG_v21_Section83_Reduction.lean), [incidence identities](v22/lean/src/HPG_v21_Section83_IncidenceIdentity.lean), [pair normalization](v22/lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean), [demand normalization](v22/lean/src/Section83SymmetricDemandNormalization.lean) |
+| Heterogeneous cap truncation | [HeterogeneousStarCaps.lean](v22/lean/src/HeterogeneousStarCaps.lean) |
+| Tensor kernels and multi-term syzygies | [MultiTermSyzygy.lean](v22/lean/src/MultiTermSyzygy.lean) |
+| Galois descent and orbit compression | [Descent](v22/lean/src/HPG_v21_Galois_Descent_All_n.lean), [orbit compression](v22/lean/src/HPGGaloisOrbitCompression.lean) |
+| Rational-system algebraicity | [HPGRationalSystemAlgebraicity_Agent3.lean](v22/lean/src/HPGRationalSystemAlgebraicity_Agent3.lean) |
+| Weighted cut profiles | [WeightedCutProfile.lean](v22/lean/src/WeightedCutProfile.lean) |
+| Triangle contraction and conditional positive-error rate | [TriangleWeightedCauchy.lean](v22/lean/src/TriangleWeightedCauchy.lean), [TrianglePositiveError.lean](v22/lean/src/TrianglePositiveError.lean) |
+| GTC rank-transposition research (non-core) | [Eight Scratch modules](v22/lean/Scratch/) |
+
+This is a navigation map, not a claim that every topic is complete or independently reviewed. The GTC Scratch modules are research-only; they do not prove or disprove the Graceful Tree Conjecture.
 
 ## 3. Build and check the formal source
 
