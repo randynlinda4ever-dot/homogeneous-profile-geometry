@@ -19,7 +19,7 @@ The ambition is not to collect unrelated tricks. It is to discover structural pr
 
 ## From identification to structure
 
-The public HPG v21 foundation studies robust identification, adaptive experiments, shared parameter laws, and exact calibration costs.
+The HPG v21 foundation studies robust identification, adaptive experiments, shared parameter laws, and exact calibration costs. The curated HPG v22 public release adds formalized work on weighted routing, tensor relations and kernels, finite group-orbit compression, algebraic systems, weighted cut profiles, and triangle inequalities. The v22 theorem catalogue and limitations register distinguish unconditional results from conditional statements and research-only material.
 
 These results illustrate a common method: define the admissible explanations, characterize when two explanations can produce the same observations, and derive an exact condition for guaranteed identification.
 
