@@ -6,6 +6,10 @@ HPG v22 extends the research programme beyond the earlier robust-identification 
 
 Start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)** for researcher-facing mathematical statements, definitions, hypotheses, conclusions, and conditionality. The [complete declaration index](DECLARATION_INDEX.md) lists all 220 named declarations across the 18 registered core roots with source-line links. Then use the [complete mathematics and source guide](MATHEMATICS.md) to navigate the full package and the eight separate GTC Scratch modules. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
 
+## Independent review
+
+See the repository's [human review guide](../REVIEW_GUIDE.md) for the recommended reading order, theorem-audit checklist, source map, and verification procedure.
+
 ## Read the research and status
 
 1. [Theorem catalogue — mathematical statements](THEOREM_CATALOGUE.md)
