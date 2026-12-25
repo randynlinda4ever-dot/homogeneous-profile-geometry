@@ -15,7 +15,7 @@ A proposed result should include:
 
 ## Generality
 
-A result involving a parameter \(n\) should hold for every admissible whole-number value of \(n\), unless a different range is explicitly part of the theorem. A proof for a fixed example, a finite search, or a bounded numerical range is useful evidence but is not a proof of an unrestricted statement.
+A result involving a parameter $n$ should hold for every admissible whole-number value of $n$, unless a different range is explicitly part of the theorem. A proof for a fixed example, a finite search, or a bounded numerical range is useful evidence but is not a proof of an unrestricted statement.
 
 ## Presentation
 
