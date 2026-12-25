@@ -223,17 +223,17 @@ More explicitly, for a finite index type ι, subspaces Uᵢ≤ A, and the sum ma
 
 the complete relation space is
 
-> R(U) = ker Σ₍U₎ = {(uᵢ)ᵢ : ∑ᵢ uᵢ = 0}.
+> ℛ(U) = ker Σ₍U₎ = {(uᵢ)ᵢ : ∑ᵢ uᵢ = 0}.
 
-For a vector space B, let ι₍R₎:R(U)↪∏ᵢUᵢ be the inclusion. Tensor exactness gives
+For a vector space B, let ι₍ℛ₎:ℛ(U)↪∏ᵢUᵢ be the inclusion. Tensor exactness gives
 
-> ker(Σ₍U₎ ⊗ id₍B₎) = im(ι₍R₎ ⊗ id₍B₎).
+> ker(Σ₍U₎ ⊗ id₍B₎) = im(ι₍ℛ₎ ⊗ id₍B₎).
 
 The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is the preimage of the relation-tensor image under that embedding.
 
 The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B, let pᵢ:R(U)→ Uᵢ be the ith relation-coordinate map, and let πᵢ:B→ B/Vᵢ be the quotient map. Then
 
-> ker(r ↦ ((pᵢ ⊗ πᵢ)(r))₍i ∈ ι₎) = ⋂₍i ∈ ι₎ (im(id₍R(U)₎ ⊗ ι₍Vᵢ₎) + im(ι₍ker pᵢ₎ ⊗ id₍B₎)),
+> ker(r ↦ ((pᵢ ⊗ πᵢ)(r))₍i ∈ ι₎) = ⋂₍i ∈ ι₎ (im(id₍ℛ(U)₎ ⊗ ι₍Vᵢ₎) + im(ι₍ker pᵢ₎ ⊗ id₍B₎)),
 
 where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪R(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
 
@@ -243,7 +243,7 @@ where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪R(U) are the canoni
 
 [HPG_v21_Galois_Descent_All_n.lean](lean/src/HPG_v21_Galois_Descent_All_n.lean) represents each summand as a tensor together with a discrete cap label. A coefficient action changes the tensor coordinate but preserves the cap label and list length. If an automorphism fixes the target, maps valid decompositions to valid decompositions, and the target decomposition is unique up to permutation, then the transformed decomposition is a permutation of the original:
 
-> map₍σ₎(D) ∼ D.
+> map₍σ₎(𝒟) ∼ 𝒟.
 
 This is an abstract finite-list uniqueness/descent lemma. The file does not formalize number fields, tree tensor contractions, or the field-trace construction needed for a concrete HPG application.
 
@@ -253,19 +253,19 @@ This is an abstract finite-list uniqueness/descent lemma. The file does not form
 
 > ∑₍i = 1₎ⁿ tᵢ = v and g · v = v (g ∈ G),
 
-form the set O of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|O| and proves exact reconstruction:
+form the set 𝒪 of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|O| and proves exact reconstruction:
 
-> ∑₍D ∈ O₎ ∑₍i = 1₎ⁿ (1/|O|)Dᵢ = v.
+> ∑₍D ∈ 𝒪₎ ∑₍i = 1₎ⁿ (1/|𝒪|)Dᵢ = v.
 
 The compressed number of terms is n|O|, and |O|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
 
 Writing ρ:G→GL₍ℚ₎(V) for the representation and D₍g₎=(ρ(g)tᵢ)₍i=1₎ⁿ, the distinct orbit is
 
-> O = {D₍g₎ : g ∈ G}, m = |O|.
+> 𝒪 = {D₍g₎ : g ∈ G}, m = |𝒪|.
 
-Each averaged term is D̅ᵢ=m⁻¹Dᵢ for D∈O, and the reconstruction theorem is exactly
+Each averaged term is D̅ᵢ=m⁻¹Dᵢ for D∈𝒪, and the reconstruction theorem is exactly
 
-> ∑₍D ∈ O₎ ∑₍i = 1₎ⁿ D̅ᵢ = v.
+> ∑₍D ∈ 𝒪₎ ∑₍i = 1₎ⁿ D̅ᵢ = v.
 
 The use of the *distinct orbit* is essential: repeated decompositions arising from different group elements are counted only once.
 
@@ -332,9 +332,9 @@ These are finite-array inequalities; they do not by themselves establish a spect
 
 [TrianglePositiveError.lean](lean/src/TrianglePositiveError.lean) constructs an explicit integer-weight profile. For n≥2, its leaf weights are
 
-> wᵢ = 1 + 1₍i = 0₎(n mod 2), W = n + (n mod 2).
+> wᵢ = 1 + 𝟙₍i = 0₎(n mod 2), W = n + (n mod 2).
 
-Thus for even n, all weights are one and W=n; for odd n, one leaf has weight two, the others weight one, and W=n+1. The file proves positivity, the individual bound 2wᵢ≤ W, and existence of a subset F with exactly half the total weight, namely
+Here 𝟙₍i = 0₎ equals 1 for the distinguished index i = 0 and 0 otherwise. Thus for even n, all weights are one and W = n; for odd n, one leaf has weight two, the others weight one, and W = n + 1. The file proves positivity, the individual bound 2wᵢ≤ W, and existence of a subset F with exactly half the total weight, namely
 
 > 2∑₍i ∈ F₎ wᵢ = W.
 
