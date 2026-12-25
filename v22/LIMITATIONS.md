@@ -18,7 +18,7 @@ The migration and research-integrity records distinguish proved results, conditi
 | General heterogeneous two-sided finite-tree caps | OPEN | A general theorem with exact cap semantics and degeneracies remains outstanding. |
 | Full response-family characterization | OPEN | The general characterization remains unresolved. |
 | Integrated efficient top-n selector | PARTIAL | The ordered-support selector is opt-in and assumes an exact enumeration of queried-input support. The powerset-based default remains. Performance evidence is synthetic and interpreter-only. |
-| Full archival package publication | NOT INCLUDED | R20 has detailed provenance and attribution records and passed archive integrity checks, but this documentation update does not publish the full archive or v22 Lean source tree. |
+| Full internal archive publication | NOT INCLUDED | The public repository includes the curated v22 Lean source package, but not the full historical master dossier, internal R20 archive, private workpapers, or full machine-readable audit registers. |
 
 ## Ordered top-n selector
 
