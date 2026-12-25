@@ -1,7 +1,7 @@
 # HPG v22 — Mathematical Research and Formalization
 
 **Documentation snapshot:** 24 December 2026  
-**Publication scope:** Curated documentation; not a source-code release
+**Publication scope:** Curated research dossier accompanied by a public, runnable Lean source package; not the full internal research archive
 
 ## Abstract
 
@@ -37,12 +37,12 @@ The internal research records rank transpositions, exact local edge-difference m
 
 ## Verification boundary
 
-The internal v22 project uses Lean 4.22.0. Its registered scope contains 18 core source roots and 8 independent import-check roots; eight additional GTC modules are research-only. Historical evidence includes an R13 clean Lake build of HPGV22Core and HPGV22Tests (7,110 jobs, exit code 0), R11 warning-as-error replay of 18/18 source roots and 8/8 import roots, and separate strict compilation of the eight GTC modules. The 26 registered R13 files were byte-identical to the R11 files.
+The public v22 Lean package is included under `v22/lean/` and uses Lean 4.22.0. Its registered scope contains 18 core source roots and 8 independent import-check roots; eight additional GTC modules are research-only and are not part of the registered core build. Historical evidence includes an R13 clean Lake build of HPGV22Core and HPGV22Tests (7,110 jobs, exit code 0), R11 warning-as-error replay of 18/18 source roots and 8/8 import roots, and separate strict compilation of the eight GTC modules. The 26 registered R13 files were byte-identical to the R11 files.
 
-The R20 candidate archive passed 114/114 package-to-extraction byte comparisons and 113/113 payload SHA-256/size checks. Those integrity checks are not a completed fresh clean-checkout build of the exact R20 archive. This public repository update does not include the internal v22 source tree; its root `formal/` directory remains the v21 formal baseline.
+The R20 candidate archive passed 114/114 package-to-extraction byte comparisons and 113/113 payload SHA-256/size checks. Those integrity checks are not a completed fresh clean-checkout build of the exact R20 archive. The public repository contains the curated v22 Lean source package, but not the full historical master dossier, internal R20 candidate archive, private workpapers, or full machine-readable audit registers. The root `formal/` directory remains the separate v21 formal baseline.
 
 Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`. HPG v22 is not globally axiom-free.
 
 ## Publication boundary
 
-This repository update publishes curated documentation only. It does not publish the complete historical master dossier, internal R20 archive, internal v22 Lean source tree, machine-readable internal source registers, or excluded ProofWidgets npm assets. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md), [LIMITATIONS.md](LIMITATIONS.md), and [REPRODUCTION.md](REPRODUCTION.md).
+This repository publishes the curated v22 research documentation and the runnable v22 Lean source package. It does not publish the complete historical master dossier, internal R20 archive, private workpapers, full machine-readable internal source registers, or excluded ProofWidgets npm assets. See [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md), [LIMITATIONS.md](LIMITATIONS.md), and [REPRODUCTION.md](REPRODUCTION.md).
