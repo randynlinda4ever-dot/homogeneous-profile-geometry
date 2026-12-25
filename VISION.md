@@ -103,7 +103,7 @@ A result should have:
 6. a Lean correspondence when formal verification is claimed;
 7. reproducible computational evidence when efficiency or application is claimed.
 
-The public HPG v21 package is the current reproducible foundation. The broader HPG v22 research programme is in development. New results belong in the established catalogue only after they meet the relevant mathematical and verification standards.
+The public repository now contains two reproducible Lean projects: the HPG v21 baseline under [formal/](formal/README.md) and the HPG v22 package under [v22/lean/](v22/lean/README.md). The v22 package includes 18 registered core source roots, 8 independent import-check fixtures, and 8 separately marked GTC research modules. The full historical master dossier and internal R20 audit archive remain private. New results belong in the established catalogue only after they meet the relevant mathematical and verification standards.
 
 ## The destination
 
