@@ -1,34 +1,58 @@
-# HPG v22 Comprehensive Research Dossier
+# HPG v22 — documentation and source
 
-This directory contains the expanded public-facing HPG v22 mathematical dossier and its deterministic code-generated SVG figures.
+This directory contains the curated HPG v22 public research dossier, concise theorem catalogue, source/declaration maps, formal Lean package, figures, and publication records. Use this page as the v22 landing page; the repository-wide [HPG mathematics index](../MATH_INDEX.md) is the cross-version entry point.
 
-## Contents
+## Choose the right document
 
-- `COMPREHENSIVE_RESEARCH_DOSSIER.md` — full foundations-to-frontier exposition.
-- `figures/` — SVG diagrams generated from mathematical examples.
-- `figures/generate_figures.py` — pure-Python standard-library generator for all included SVGs.
-- `SOURCE_SNAPSHOT.md` — version baseline and source reconciliation notes.
+| Your goal | Canonical document | What it contains |
+|---|---|---|
+| Read the principal formalized results | [Theorem catalogue](THEOREM_CATALOGUE.md) | Concise statements, hypotheses, conclusions, limitations, and links to authoritative Lean declarations |
+| Read the full mathematical narrative | [Comprehensive research dossier](COMPREHENSIVE_RESEARCH_DOSSIER.md) | Foundations-to-frontier exposition across projective/profile theory, identification, weighted methods, tensor kernels, symmetry, and open research |
+| Find a named formal declaration | [Declaration index](DECLARATION_INDEX.md) | 220 named declarations in the 18 registered core roots, with source-line links |
+| Navigate mathematics by source module | [Mathematics and source guide](MATHEMATICS.md) | Topic-to-file map, source inventory, and module boundaries |
+| Check what is proved, conditional, partial, or open | [Limitations register](LIMITATIONS.md) | Explicit claim boundaries and unresolved questions |
+| Reproduce formal verification | [Reproduction guide](REPRODUCTION.md) | Pinned Lean/Mathlib versions, build commands, CI guidance, and verification limits |
+| Understand publication scope and review status | [Publication status](PUBLICATION_STATUS.md) | Included/excluded materials, release disposition, and external-review boundary |
+| Check attribution and dependency terms | [Attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md) · [third-party notices](THIRD_PARTY_NOTICES.md) | Source attribution and dependency-license records |
 
-## Rebuild the figures
+## Recommended reading paths
+
+**Mathematics-first:** start with the [theorem catalogue](THEOREM_CATALOGUE.md), read the [limitations register](LIMITATIONS.md), then inspect the corresponding Lean declarations.
+
+**Foundations-to-frontier:** read the [comprehensive research dossier](COMPREHENSIVE_RESEARCH_DOSSIER.md) in its numbered order. It contains 29 sections and nine linked SVG figures. The [dossier source snapshot](COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md) records the historical source baseline used when the dossier was assembled.
+
+**Formalization-first:** use the [declaration index](DECLARATION_INDEX.md), then the [Lean source guide](lean/README.md), and reproduce the checks using [REPRODUCTION.md](REPRODUCTION.md).
+
+## Formal source layout
+
+- `lean/src/` — 18 registered core source roots.
+- `lean/tests/` — 8 independent import-check fixtures.
+- `lean/Scratch/` — 8 GTC rank-transposition research modules, explicitly outside the registered core build.
+- `lean/ThirdPartyLicenses/` — retained upstream dependency license and permission texts.
+
+Build from the repository root:
+
+```sh
+cd v22/lean
+lake build HPGV22Core HPGV22Tests
+bash scripts/strict-replay.sh
+```
+
+The package pins Lean 4.22.0 and Mathlib 4.22.0. A successful build verifies registered declarations under their encoded assumptions; it does not prove every prose statement in the research dossier or close the open problems.
+
+## Rebuild and verify the dossier figures
 
 From this directory, with Python 3:
 
-~~~sh
+```sh
 python figures/generate_figures.py
 python verify_comprehensive_dossier.py
-~~~
+```
 
-The generator uses only the Python standard library and deterministic SVG output. The diagrams are not diffusion-generated and use no external image assets.
+The generator uses only the Python standard library and deterministic SVG output. The verifier checks dossier integrity, embedded figures, source-link inventory, and selected worked-example arithmetic. It is a documentation-integrity check, not a mathematical peer review.
 
-## Mathematical authority
+## Publication and review boundary
 
-The latest public v22 source baseline is the repository main commit recorded in the dossier. Exact theorem hypotheses and proofs are in the linked v22 Lean source; the theorem catalogue and declaration index are the primary public maps. The historical projective/profile foundation is included as research context, with its status separated from the registered v22 Lean theorem package.
+The [dossier source snapshot](COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md) is a dated historical baseline, not a live pointer to the current `main` head. Check the [live Actions runs](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the exact commit under review.
 
-## Suggested reading order
-
-1. Sections 1–4: foundations and homogeneous/projective arithmetic.
-2. Sections 5–10: admissible domains, graph closure, stability, and historical profile geometry.
-3. Sections 11–15: information, robust identification, and calibration.
-4. Sections 16–21: weighted routing, cuts, tensor kernels, and algebraic symmetry.
-5. Sections 22–24: GTC and the broader research frontier.
-6. Sections 25–29: verification, source map, glossary, formula table, and references.
+The project distinguishes registered Lean theorems, conditional results, research-only material, empirical observations, and open problems. The GTC Scratch modules are not part of the core build. The project does not claim independent external mathematical peer review or global axiom-freedom.

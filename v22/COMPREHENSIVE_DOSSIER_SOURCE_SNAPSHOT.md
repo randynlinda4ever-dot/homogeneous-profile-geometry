@@ -3,13 +3,13 @@
 **Snapshot date:** 24 December 2026, America/Chicago  
 **Repository:** https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry  
 **Branch:** main  
-**Head:** 2d1c97269c318ca47a9d16b17d0140802a4d651b  
-**Head commit message:** Correct public roadmap to reflect v22 release  
+**Source baseline commit:** `2d1c97269c318ca47a9d16b17d0140802a4d651b`  
+**Source baseline commit message:** Correct public roadmap to reflect v22 release  
 **Release disposition:** Project owner confirms HPG v22 is release-ready for its stated public scope. This statement supersedes older local candidate status notes. It does not imply external peer review occurred.
 
 ## Authoritative v22 public source
 
-The comprehensive dossier is keyed to the latest public main branch, not to a stale pre-release candidate. The public v22 package has:
+This snapshot records the exact public `main` baseline used while assembling the comprehensive dossier on 24 December 2026. The commit SHA above is an immutable historical baseline, not a live pointer to the repository's current `main` branch. Later documentation commits may advance `main` without changing the source baseline that this dossier describes. The public v22 package at that baseline had:
 
 - 18 registered Lean core roots;
 - 8 independent import-check fixtures;
@@ -39,7 +39,7 @@ The paired workstation's HPG v22 working tree was reconciled with public main. T
 - HPGOrderedTopN.lean
 - TrianglePositiveError.lean
 
-This is a six-file source-consistency check, not a claim that every local research, scratch, or archival file is byte-identical to every public repository file. The public main branch and its linked source files are authoritative for the released v22 package.
+This is a six-file source-consistency check, not a claim that every local research, scratch, or archival file is byte-identical to every public repository file. The recorded source baseline and its linked files are the reference used for this dossier. For the current repository state, use the live `main` branch and check CI for the exact commit under review.
 
 ## Scope reconciliation
 

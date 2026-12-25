@@ -5,12 +5,16 @@ on:
     paths:
       - "**/*.md"
       - "tools/check_markdown.py"
+      - "v22/verify_comprehensive_dossier.py"
+      - "v22/figures/**"
       - ".github/workflows/docs.yml"
   pull_request:
     branches: [main]
     paths:
       - "**/*.md"
       - "tools/check_markdown.py"
+      - "v22/verify_comprehensive_dossier.py"
+      - "v22/figures/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
@@ -24,5 +28,7 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-      - name: Validate UTF-8, Unicode math, Markdown fences, and local links
+      - name: Validate Unicode-first Markdown and navigation
         run: python3 tools/check_markdown.py
+      - name: Verify the comprehensive v22 dossier, figures, and worked examples
+        run: python3 v22/verify_comprehensive_dossier.py

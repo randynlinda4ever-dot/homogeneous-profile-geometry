@@ -66,9 +66,9 @@ A current state V is a nonempty finite set of pairs (h,r), where r∈ℕ is that
 
 For a question q and reply a∈ A, define
 
-> V₍q,a₎ = {(h, r − 1[o(h, q) ≠ a]) : (h, r) ∈ V, r ≥ 1[o(h, q) ≠ a]}.
+> V₍q,a₎ = {(h, r − 𝟙[o(h, q) ≠ a]) : (h, r) ∈ V, r ≥ 𝟙[o(h, q) ≠ a]}.
 
-A matching reply leaves a world's allowance unchanged; a substitution consumes one unit; worlds whose allowance would become negative are removed.
+Here 𝟙[P] is the indicator: it equals 1 when P is true and 0 otherwise. A matching reply leaves a world's allowance unchanged; a substitution consumes one unit; worlds whose allowance would become negative are removed.
 
 Let Agree(V) mean that all worlds represented in the nonempty state V have the same target. An empty reply branch imposes no requirement. An empty initial state is inconsistent input, not successful identification.
 
