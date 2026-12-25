@@ -3,13 +3,13 @@
 **Snapshot:** 24 December 2026  
 **Project:** Homogeneous Profile Geometry (HPG)
 
-This file records how the public HPG materials were produced, what the project license covers, which third-party notices are preserved, and what the verification records do—and do not—establish.
+This is the repository's canonical provenance and license-scope record. Release inventory belongs in [the v22 publication record](v22/PUBLICATION_STATUS.md); source-family attributions are listed in [the v22 external-source notices](v22/EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md); exact dependency notices are retained under [v22/lean/ThirdPartyLicenses/](v22/lean/ThirdPartyLicenses/README.md).
 
 ## Human contribution and supervised AI work
 
 The project owner, Levi Haidar, states that he is the sole human contributor to HPG and that AI agents assisted under his supervision with research, drafting, mathematical implementation, formalization, and release preparation. Agent-1, Agent-2, and Agent-3 are project workstream labels for supervised AI-agent activity; they are not additional human co-authors.
 
-The v22 origin register classifies the registered Lean modules as supervised-agent mathematical implementations and the import-check files as AI-assisted verification fixtures. The eight GTC modules under v22/lean/Scratch/ are separately classified as supervised-agent research sources. These classifications document the recorded workflow; they do not claim that an AI system is a human author or that every generated expression is copyrightable.
+The v22 origin register classifies the registered Lean modules as supervised-agent mathematical implementations and the import-check files as AI-assisted verification fixtures. The eight GTC modules under v22/lean/Scratch/ are separately classified as supervised-agent research sources. The associated publication-preparation register contains 27 AI-assisted or mechanically generated records. These classifications document the recorded workflow; they do not claim that an AI system is a human author or that every generated expression is copyrightable.
 
 The project owner specifically confirms that WeightedCutProfile.lean came through the supervised Agent-2 workflow. Its source-lineage evidence is less complete than for the other registered modules; the workflow label is not a claim of human authorship or copyright ownership.
 
@@ -44,7 +44,7 @@ The full historical master dossier, internal R20 candidate archive, private work
 
 The R20 clean-room reproduction record reports a successful Lean 4.22.0 Lake build of HPGV22Core and HPGV22Tests, strict warning-as-error replay of 18/18 core roots and 8/8 import roots, and a proof-escape scan with no explicit axiom, sorry, or admit hits in the registered source/test set. The eight GTC Scratch modules were separately reported as passing strict warning-as-error compilation. These are project-internal reproduction results.
 
-The repository’s GitHub Actions workflow repeats the v21 build/audit and v22 build/strict replay on source changes. A workflow configuration is not itself proof of a passing run; the live Actions result is authoritative.
+The repository's GitHub Actions workflow repeats the v21 build/audit and v22 build/strict replay on source changes. A workflow configuration is not itself proof of a passing run; the live [Actions results](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) are authoritative.
 
 ## Review status and mathematical limits
 
