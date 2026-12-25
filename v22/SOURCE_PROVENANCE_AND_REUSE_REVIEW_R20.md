@@ -42,4 +42,4 @@ R20's per-file origin/license register covers all 114 internal package payload p
 
 The R20 package passed 114/114 archive/package/fresh-extraction byte comparisons and 113/113 payload SHA-256/size checks. These checks establish package integrity, not a fresh clean-checkout build or blanket rights clearance.
 
-This review is targeted and evidence-bounded. It is not a legal opinion, independent mathematical review, or guarantee that every possible rights issue has been resolved. The full internal master, source registers, and workpapers are not included in this documentation-only repository publication.
+This review is targeted and evidence-bounded. It is not a legal opinion, independent mathematical review, or guarantee that every possible rights issue has been resolved. The public repository includes the curated v22 Lean source package under `lean/`. The full internal master, machine-readable source registers, and private workpapers remain excluded from the public release.
