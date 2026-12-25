@@ -10,7 +10,7 @@ HPG studies how complex systems are structured, what can be inferred from partia
 
 ## Go straight to the mathematics
 
-**[Open the HPG mathematics index](MATH_INDEX.md)** — direct links to the five stated v21 theorems, v22 research topics, individual Lean source files, and proof-build instructions. If you want the actual mathematics rather than a project overview, start there. You can also jump directly to the [theorem statements and proof arguments](THEOREMS.md), [v21 Lean formalization](formal/README.md), or [v22 Lean source](v22/lean/README.md).
+**[Open the HPG mathematics index](MATH_INDEX.md)** — direct links to the v21 theorem catalogue, the new [HPG v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) with readable mathematical statements and hypotheses, all registered v22 Lean source roots, and proof-build instructions. If you want the actual mathematics rather than a project overview, start there. You can also jump directly to the [v21 theorem statements and proof arguments](THEOREMS.md), [v22 complete mathematical/source guide](v22/MATHEMATICS.md), [v21 Lean formalization](formal/README.md), or [v22 Lean source](v22/lean/README.md).
 
 ## A flagship theorem: the sharp threshold for target recovery
 
