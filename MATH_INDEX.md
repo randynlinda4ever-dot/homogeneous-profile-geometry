@@ -22,7 +22,7 @@ The v21 source project contains 15 Lean modules. Its [formalization guide](forma
 
 ## 2. HPG v22 — navigate the mathematical source by topic
 
-The [v22 mathematical dossier](v22/HPG_v22_Public_Dossier.md) summarizes research areas and their assumptions. These links go directly to relevant public Lean source files.
+The [v22 mathematical dossier](v22/HPG_v22_Public_Dossier.md) summarizes research areas and their assumptions. For a full inventory of all 18 registered v22 source roots, the eight separate GTC Scratch modules, and their principal declarations, open the **[complete HPG v22 mathematics guide](v22/MATHEMATICS.md)**. The links below are a shorter topic index to selected source files.
 
 | Mathematical topic | What to look for | Public Lean source |
 |---|---|---|
