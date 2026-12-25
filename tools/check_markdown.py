@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Check GitHub-rendered Markdown, math delimiters, and local links.
+"""Validate Unicode-first Markdown documentation and local links.
 
-This is deliberately dependency-free so documentation checks run on a
-standard GitHub Actions runner without installing a Markdown toolchain.
+Published mathematics is plain UTF-8 Unicode text. LaTeX math delimiters and
+commands are intentionally rejected so GitHub file views never depend on a
+math-rendering extension.
 """
 
 from __future__ import annotations
@@ -12,11 +13,11 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-FENCE_OPEN_RE = re.compile(r"^\s*(`{3,}|~{3,})")
-INLINE_CODE_RE = re.compile(r"(?<!`)(`+)(?!`)(.*?)\1(?!`)")
-INLINE_MATH_RE = re.compile(r"(?<!\\)\$(?!\$)")
-NONSTANDARD_MATH_RE = re.compile(r"\\[()[\]]")
+FENCE_OPEN_RE = re.compile(r"^\s*(\x60{3,}|~{3,})")
+INLINE_CODE_RE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)\1(?!\x60)")
+LATEX_COMMAND_RE = re.compile(r"\\[A-Za-z]+")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
+MOJIBAKE_RE = re.compile(r"(?:Ã.|Â.|â€™|â€œ|â€�|â€“|â€”|â€¦|ðŸ)")
 
 
 def markdown_files() -> list[Path]:
@@ -45,10 +46,10 @@ def check_file(path: Path) -> list[str]:
         errors.append(f"{relative}: is missing a final newline")
     if "\ufffd" in source:
         errors.append(f"{relative}: contains the Unicode replacement character U+FFFD")
+    if MOJIBAKE_RE.search(source):
+        errors.append(f"{relative}: contains text that looks like mojibake")
 
     active_fence: tuple[str, int, int] | None = None
-    display_math_open = False
-    display_math_line = 0
     outside_fence_lines: list[tuple[int, str]] = []
 
     for line_number, line in enumerate(source.splitlines(), start=1):
@@ -69,40 +70,25 @@ def check_file(path: Path) -> list[str]:
             continue
 
         outside_fence_lines.append((line_number, line))
+        plain_line = INLINE_CODE_RE.sub("", line)
 
-        if line.strip() == "$$":
-            display_math_open = not display_math_open
-            display_math_line = line_number if display_math_open else 0
-            continue
-
-        # Inline code is literal text; math-looking characters inside it do not
-        # participate in delimiter checks.
-        without_code = INLINE_CODE_RE.sub("", line)
-
-        if "$$" in without_code:
+        if "$" in plain_line:
             errors.append(
-                f"{relative}:{line_number}: put display-math $$ delimiters on their own lines"
+                f"{relative}:{line_number}: use Unicode math characters, not dollar-delimited LaTeX"
             )
 
-        if NONSTANDARD_MATH_RE.search(without_code):
+        if LATEX_COMMAND_RE.search(plain_line):
             errors.append(
-                f"{relative}:{line_number}: use GitHub math delimiters $...$ or $$...$$, "
-                r"not \( \) or \[ \]"
+                f"{relative}:{line_number}: replace LaTeX commands with their Unicode symbols"
             )
-
-        if len(INLINE_MATH_RE.findall(without_code)) % 2:
-            errors.append(f"{relative}:{line_number}: unmatched inline math $ delimiter")
 
     if active_fence is not None:
         _, _, opening_line = active_fence
         errors.append(f"{relative}:{opening_line}: unclosed fenced code block")
-    if display_math_open:
-        errors.append(
-            f"{relative}:{display_math_line}: display-math block opened here has no closing $$"
-        )
 
     # Validate relative Markdown links and images. Anchors are left to GitHub's
     # heading renderer; absolute web/mail links are outside this local check.
+    root = ROOT.resolve()
     for line_number, line in outside_fence_lines:
         markdown_line = INLINE_CODE_RE.sub("", line)
         for match in LINK_RE.finditer(markdown_line):
@@ -118,7 +104,7 @@ def check_file(path: Path) -> list[str]:
             target = (path.parent / target_text).resolve() if target_text else path.resolve()
 
             try:
-                target.relative_to(ROOT.resolve())
+                target.relative_to(root)
             except ValueError:
                 errors.append(
                     f"{relative}:{line_number}: link escapes repository: {destination}"
@@ -141,16 +127,16 @@ def main() -> int:
         errors.extend(check_file(path))
 
     if errors:
-        print("Markdown validation failed:")
+        print("Documentation validation failed:")
         for error in errors:
             print(f" - {error}")
         print(f"\n{len(errors)} issue(s) across {len(files)} Markdown file(s).")
         return 1
 
     print(
-        f"Markdown validation passed: {len(files)} files checked for UTF-8, "
-        "LF endings, final newlines, code fences, GitHub math delimiters, "
-        "and local links."
+        f"Documentation validation passed: {len(files)} Markdown files checked "
+        "for UTF-8, Unicode-first math, line endings, final newlines, code fences, "
+        "mojibake, and local links."
     )
     return 0
 
