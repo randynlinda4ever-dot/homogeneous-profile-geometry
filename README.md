@@ -3,6 +3,7 @@
 **A proof-first mathematical research programme for structure, information, and computation.**
 
 [![Lean verification](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/lean.yml/badge.svg)](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/lean.yml)
+[![Documentation checks](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/docs.yml/badge.svg)](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions/workflows/docs.yml)
 [![Lean 4.22.0](https://img.shields.io/badge/Lean-4.22.0-6f4f9b.svg)](formal/lean-toolchain)
 [![HPG v22 source](https://img.shields.io/badge/HPG-v22%20Lean%20source-blue.svg)](v22/lean/README.md)
 
@@ -19,6 +20,7 @@ For the broader foundations-to-frontier treatment—including homogeneous/projec
 | Goal | Best starting point |
 |---|---|
 | Navigate all mathematics across versions | [Mathematics index](MATH_INDEX.md) |
+| Explore the complete v22 release | [v22 documentation hub](v22/README.md) |
 | Read concise theorem statements | [v21 theorems](THEOREMS.md) · [v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) |
 | Read the full research narrative | [Comprehensive v22 dossier](v22/COMPREHENSIVE_RESEARCH_DOSSIER.md) |
 | Find a formal declaration | [v22 declaration index](v22/DECLARATION_INDEX.md) |
