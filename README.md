@@ -18,7 +18,7 @@ Suppose each possible world h predicts a finite answer word wₕ, and a transcri
 
 The target is uniquely determined by every transcript compatible with at least one world **if and only if**
 
-> t(h) ≠ t(k) ⇒ D₍H₎(wₕ,wₖ) > eₕ + eₖ
+> t(h) ≠ t(k) ⇒ D₍H₎(wₕ, wₖ) > eₕ + eₖ
 
 for every pair of worlds h,k.
 
