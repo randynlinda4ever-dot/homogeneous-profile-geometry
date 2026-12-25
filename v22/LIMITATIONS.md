@@ -2,7 +2,7 @@
 
 ## Formalization boundary
 
-The internal registered Lean package contains 18 source roots and 8 independent import roots. A successful build checks those declarations under the pinned toolchain and dependencies; it does not verify every statement in the historical master dossier, unregistered candidate, or real-world application.
+The public registered v22 Lean package contains 18 core source roots and 8 independent import-check roots. A successful build checks those declarations under the pinned toolchain and dependencies; it does not verify every statement in the historical master dossier, unregistered candidate, or real-world application.
 
 The migration and research-integrity records distinguish proved results, conditional claims, written-only arguments, empirical observations, historical material, and open questions.
 
