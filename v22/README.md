@@ -2,6 +2,10 @@
 
 HPG v22 extends the research programme beyond the earlier robust-identification baseline into finite-parameter calibration, weighted inequalities and routing, tensor/kernel structure, algebraic symmetry, weighted cut profiles, and exploratory rank-transposition work related to the Graceful Tree Conjecture.
 
+## Find the actual mathematics
+
+Use the repository-wide [HPG mathematics index](../MATH_INDEX.md) for direct links to theorem statements and individual Lean source files. The [v22 mathematical dossier](HPG_v22_Public_Dossier.md) is the research overview; the source files are linked by topic in the index.
+
 ## Read the research
 
 1. [Mathematical dossier](HPG_v22_Public_Dossier.md)
