@@ -2,19 +2,7 @@
 
 This roadmap describes the intended direction of Homogeneous Profile Geometry (HPG). It is a research plan, not a promise that every milestone will be achieved or a claim that in-progress work is complete.
 
-## Public status at a glance
-
-| Area | Public status |
-|---|---|
-| HPG v21 headline mathematics | Published in [THEOREMS.md](THEOREMS.md). |
-| HPG v21 Lean foundation | Published and reproducibly buildable; see [VERIFICATION.md](VERIFICATION.md). |
-| HPG v22 formal research package | Published as a curated release: 18 registered Lean core roots, 8 import-check fixtures, and separately labeled research-only GTC Scratch modules. See [the v22 theorem catalogue](v22/THEOREM_CATALOGUE.md) and [mathematics guide](v22/MATHEMATICS.md). |
-| HPG v22 theorem and application extensions | Active research; consult the [limitations register](v22/LIMITATIONS.md) for conditional and open claims. |
-| Generalized structural and tensor theory | Partly formalized in v22; further generalizations remain active research. |
-| Symmetry and algebraic methods | Selected orbit-compression and algebraic-system results are formalized; broader applications remain active research. |
-| Spectral, positivity, and optimization results | Selected identities and conditional bounds are formalized; open hypotheses and application bridges remain explicit. |
-| Algorithmic efficiency claims | Require separate complexity analysis and benchmarks. |
-| AI applications | Exploratory research direction; no performance claim is established by this repository. |
+The current public release inventory and verification boundary are maintained in [HPG v22 publication status](v22/PUBLICATION_STATUS.md). Mathematical claims that remain conditional, partial, or open are tracked in the [limitations register](v22/LIMITATIONS.md).
 
 ## Stage 1 — Preserve a reproducible mathematical foundation
 
