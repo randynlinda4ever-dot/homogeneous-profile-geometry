@@ -22,7 +22,24 @@ HPG studies how complex systems are structured, what can be inferred from partia
 | Check release scope and open claims | [v22 publication status](v22/PUBLICATION_STATUS.md) · [limitations register](v22/LIMITATIONS.md) |
 | Review or contribute | [Human review guide](REVIEW_GUIDE.md) · [contribution standards](CONTRIBUTING.md) |
 
-## A flagship theorem: the sharp threshold for target recovery
+## HPG v22 flagship theorem: exact finite-n schedule separation
+
+The flagship result in the public v22 Lean package is the **all-finite-`n` exact schedule-distance theorem**. Let `S` be a finite set of subjects, `I` a finite set of query slots, and `q : S × I → X` a fixed schedule. The response family must satisfy two explicit properties:
+
+- **n-crossing:** worlds with different targets agree on at most `n` distinct input values for each subject.
+- **n-interpolation:** any chosen set of at most `n` anchor inputs per subject can be matched by some pair of worlds with different targets.
+
+For each subject, choose at most `n` anchor inputs that capture the maximum possible number of scheduled observations. The theorem proves that the **minimum Hamming distance between the response words of different-target worlds is exactly the number of observations outside those anchors**:
+
+> `Iₙ(q) = |S|·|I| − Σₛ max₍A⊆X, |A|≤n₎ #{i ∈ I : q(s,i) ∈ A}`.
+
+Equivalently, every different-target pair is separated by at least `Iₙ(q)` positions, and some different-target pair attains that distance. The optimal anchors are proved to exist for every finite schedule; they are not an extra assumption. If `Iₙ(q) > 2e`, the formal corollary `robust_unique_target_for_schedule` guarantees that two different-target worlds cannot both explain the same transcript within `e` substitutions each.
+
+This is a theorem schema for **every finite `n`**, not a collection of isolated small-`n` cases. [`PolynomialFamily.lean`](v22/lean/src/PolynomialFamily.lean) supplies a concrete polynomial-response family satisfying the two hypotheses for every finite `n`. The result remains conditional on n-crossing and n-interpolation for the response family being studied; it is not asserted for arbitrary response systems.
+
+Read the [full v22 theorem statement](v22/THEOREM_CATALOGUE.md#hpg-v22-flagship-theorem-exact-finite-n-schedule-separation), the authoritative [Lean declarations in `General.lean`](v22/lean/src/General.lean), the [polynomial-family realization](v22/lean/src/PolynomialFamily.lean), and the [reproduction guide](v22/REPRODUCTION.md).
+
+## Earlier HPG v21 baseline theorem: target recovery under bounded substitutions
 
 Suppose each possible world h predicts a finite answer word wₕ, and a transcript may contain at most eₕ substitutions when explained by that world. Let t(h) be the target associated with h, and let D₍H₎ denote Hamming distance.
 
