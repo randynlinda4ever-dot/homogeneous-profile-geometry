@@ -72,7 +72,7 @@ The automatically chosen optimizer is `optimalAnchors`; `exact_minimum_distance_
 
 ### A3. Robust decoding threshold
 
-The theorem `robust_unique_target` formalizes the usual unique-decoding separation argument. If a received transcript lies within at most $e$ substitutions of each of two candidate worlds, then the Hamming triangle inequality gives distance at most (2e) between those worlds. Thus the strict separation condition
+The theorem `robust_unique_target` formalizes the usual unique-decoding separation argument. If a received transcript lies within at most $e$ substitutions of each of two candidate worlds, then the Hamming triangle inequality gives distance at most $2e$ between those worlds. Thus the strict separation condition
 $$
 2e<I_{\rm eff}(q,A)
 $$
@@ -99,7 +99,7 @@ Tie-breaking is determined by the supplied order. This selector is opt-in; the p
 $$
 P_A(x)=\left(\prod_{a\in A}(x-a)\right)x^{n-|A|}.
 $$
-The formal lemmas show that $P_A$ is monic of degree $n$, has leading coefficient (1), and vanishes at every $a\in A$. A nonzero degree-$n$ difference polynomial has at most $n$ distinct real roots, giving n-crossing; the anchor polynomial paired with the zero polynomial gives n-interpolation. Therefore `polynomialFamily n` instantiates `CalibratedFamily n` for every finite $n$.
+The formal lemmas show that $P_A$ is monic of degree $n$, has leading coefficient $1$, and vanishes at every $a\in A$. A nonzero degree-$n$ difference polynomial has at most $n$ distinct real roots, giving n-crossing; the anchor polynomial paired with the zero polynomial gives n-interpolation. Therefore `polynomialFamily n` instantiates `CalibratedFamily n` for every finite $n$.
 
 Sources: [General.lean](lean/src/General.lean), [Main.lean](lean/src/Main.lean), [PolynomialFamily.lean](lean/src/PolynomialFamily.lean), [HPGOrderedTopN.lean](lean/src/HPGOrderedTopN.lean).
 
@@ -188,20 +188,6 @@ $$
 D\le w(W-w)T.
 $$
 These are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
-
-The two scalar specializations are:
-$$
-4D\le W^2T
-\quad\Longrightarrow\quad
-D\le\frac{W^2}{4}T,
-$$
-and, for a distinguished weight $w$,
-$$
-4D\le4w(W-w)T
-\quad\Longrightarrow\quad
-D\le w(W-w)T.
-$$
-They are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
 
 The same reduction file contains a four-site abstract toy obstruction: its pseudometric and local half-tour constraints hold, but the proposed mass inequality fails (the toy shared price is $5/4$, while the stated uniform-mass value is $4/3$). This is a counterexample to the implication from those local constraints alone; it is explicitly not claimed to be a spectral point.
 
