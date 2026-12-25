@@ -6,4 +6,4 @@ They are intentionally outside the registered Lake roots HPGV22Core and HPGV22Te
 
 The recorded R20 reproduction run separately compiled all eight modules with warnings treated as errors. They establish results about the stated families, local swap identities, and finite examples only. No general repair theorem for arbitrary trees is claimed; the Graceful Tree Conjecture remains unresolved.
 
-See [the public v22 limitations](../LIMITATIONS.md) and [the project provenance record](../../../PROVENANCE.md).
+See [the public v22 limitations](../../LIMITATIONS.md) and [the project provenance record](../../../PROVENANCE.md).
