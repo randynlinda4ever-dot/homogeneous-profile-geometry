@@ -21,6 +21,10 @@ A result involving a parameter $n$ should hold for every admissible whole-number
 
 Use consistent notation, define symbols before use, and make the proof independently readable. Separate mathematical guarantees from implementation details and empirical measurements. Cite relevant prior work and distinguish an extension of an existing result from a new theorem.
 
+## Independent review workflow
+
+For a complete repository map, recommended reading order, Lean reproduction commands, mathematical audit checklist, and review-report format, see the [independent human review guide](REVIEW_GUIDE.md).
+
 ## Review standard
 
 Before publication, check the statement, proof, notation, examples, Lean correspondence, and rendered Markdown. Corrections should be made transparently, with the affected theorem and verification status updated together.
