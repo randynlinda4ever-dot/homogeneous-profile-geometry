@@ -112,7 +112,19 @@ $$
 $$
 A world consists of a target $\theta$ and nonzero subject scales $c_s$, and its observation is $c_sV(\theta,q(s,i))$.
 
-The file proves that agreement and disagreement partition all scheduled slots, that pairwise Hamming disagreement is bounded by the sum of the two worlds' mismatches against a common received transcript, and that the schedule distance is exactly the disagreement count. It also proves the modal-input agreement bound and a calibrated witness attaining that bound. The resulting exact distance is the total schedule length minus the sum of the per-subject maximum input frequencies. Its robust uniqueness corollary uses the strict $2e$ separation rule. Exponential-tilt response models are supplied as a concrete single-crossing instance.
+The file proves that agreement and disagreement partition all scheduled slots, that pairwise Hamming disagreement is bounded by the sum of the two worlds' mismatches against a common received transcript, and that the schedule distance is exactly the disagreement count. It also proves the modal-input agreement bound and a calibrated witness attaining that bound. The resulting exact distance is the total schedule length minus the sum of the per-subject maximum input frequencies.
+
+In symbols, with $N=|S||I|$ and
+$
+f_s(x)=\#\{i\in I:q(s,i)=x\},
+\qquad
+m_s=\max_{x\in X}f_s(x),
+$
+the modal-anchor theorem gives
+$
+d_{\min}=N-\sum_{s\in S}m_s.
+$
+The theorem's hypotheses include a pair of distinct target values and the nonzero calibration/single-crossing conditions in `ResponseModel`. Its robust uniqueness corollary uses the strict $2e$ separation rule. Exponential-tilt response models are supplied as a concrete single-crossing instance.
 
 This is a separate formal route from the general n-crossing/n-interpolation abstraction in section A. Read the exact declaration hypotheses in the file before identifying the two frameworks as interchangeable.
 
@@ -162,6 +174,20 @@ T-(1-\alpha)S\le\alpha C U.
 $$
 The last implication is conditional on the mass cap. **The spectral mass inequality itself is not proved by these modules.** The balanced and dominant mass-cap lemmas are algebraic consequences once the corresponding mass hypothesis is given.
 
+The two scalar specializations are:
+$
+4D\le W^2T
+\quad\Longrightarrow\quad
+D\le\frac{W^2}{4}T,
+$
+and, for a distinguished weight $w$,
+$
+4D\le4w(W-w)T
+\quad\Longrightarrow\quad
+D\le w(W-w)T.
+$
+They are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
+
 The same reduction file contains a four-site abstract toy obstruction: its pseudometric and local half-tour constraints hold, but the proposed mass inequality fails (the toy shared price is $5/4$, while the stated uniform-mass value is $4/3$). This is a counterexample to the implication from those local constraints alone; it is explicitly not claimed to be a spectral point.
 
 ### D1. Incidence and normalization identities
@@ -204,6 +230,37 @@ $$
 $$
 Under the stated surjectivity assumptions on each $f_i$ and $g_i$, each individual kernel is further identified with the sum of the two factor-kernel tensor images. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
 
+More explicitly, for a finite index type $\iota$, subspaces $U_i\le A$, and the sum map
+$
+\Sigma_U:\prod_{i\in\iota}U_i\longrightarrow A,
+\qquad
+\Sigma_U((u_i)_i)=\sum_{i\in\iota}u_i,
+$
+the complete relation space is
+$
+\mathcal R(U)=\ker\Sigma_U
+=\left\{(u_i)_i:\sum_i u_i=0\right\}.
+$
+For a vector space $B$, the tensorized sum map has the exact kernel
+$
+\ker(\Sigma_U\otimes\operatorname{id}_B)
+=\operatorname{im}\bigl(\mathcal R(U)\hookrightarrow
+\prod_i U_i\;\otimes B\bigr).
+$
+The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is therefore the preimage of the relation-tensor image under that embedding. The module also proves a full-family quotient-constraint formula: if $V_i\le B$ and $p_i:\mathcal R(U)\to U_i$ is the $i$th relation-coordinate map, then
+$
+\ker\!\left(r\mapsto
+\bigl((p_i\otimes\pi_i)(r)\bigr)_{i\in\iota}\right)
+=
+\bigcap_{i\in\iota}
+\left(
+\operatorname{im}(\operatorname{id}\otimes V_i\hookrightarrow B)
++
+\operatorname{im}(\ker p_i\hookrightarrow\mathcal R(U)\;\otimes B)
+\right),
+$
+where $\pi_i:B\to B/V_i$ is the quotient map. This is a compact mathematical rendering of the formal kernel identity; see `ker_relationConstraintsMap` for the exact Lean type and all coercions.
+
 ## G. Finite group actions, descent, and orbit compression
 
 ### G1. Uniqueness implies invariance
@@ -228,6 +285,17 @@ $$
 \frac{1}{|\mathcal O|}D_i=v.
 $$
 The compressed number of terms is $n|\mathcal O|$, and $|\mathcal O|\le|G|$. Cap labels are preserved and the averaged terms are equivariant under the group action.
+
+Writing $\rho:G\to\operatorname{GL}_{\mathbb Q}(V)$ for the representation and $D_g=(\rho(g)t_i)_{i=1}^n$, the distinct orbit is
+$
+\mathcal O=\{D_g:g\in G\},
+\qquad m=|\mathcal O|.
+$
+Each averaged term is $\bar D_{i}=m^{-1}D_i$ for $D\in\mathcal O$, and the reconstruction theorem is exactly
+$
+\sum_{D\in\mathcal O}\sum_{i=1}^n\bar D_i=v.
+$
+The use of the *distinct orbit* is essential: repeated decompositions arising from different group elements are counted only once.
 
 This is an abstract orbit/averaging theorem. The concrete HPG application must still supply a finite Galois extension, the coefficientwise action on local arrays, equivariance of the contraction, and closure of cap classes under nonzero rational scaling. The abstract theorem alone does not prove a fixed point for a concrete HPG fibre.
 
@@ -288,7 +356,7 @@ and let $E_{AB}=\sum_{a,b}x_{ab}^2$, $E_{BC}=\sum_{b,c}y_{bc}^2$, $E_{AC}=\sum_{
 $$
 \boxed{T^2\le E_{AB}E_{BC}E_{AC}.}
 $$
-If every coefficient lies in ([0,1]), then each squared energy is bounded by the corresponding total mass. If all three total masses are at most $M$, the formal corollary is
+If every coefficient lies in $[0,1]$, then each squared energy is bounded by the corresponding total mass. If all three total masses are at most $M$, the formal corollary is
 $$
 0\le T,\qquad T^2\le M^3.
 $$
@@ -302,7 +370,7 @@ These are finite-array inequalities; they do not by themselves establish a spect
 
 [TrianglePositiveError.lean](lean/src/TrianglePositiveError.lean) constructs an explicit integer-weight profile. For $n\ge2$, its leaf weights are
 $$
-w_i=1+\mathbf 1_{i=0}(n\bmod2),\qquad W=n+(n\bmod2).
+w_i=1+\mathbf 1_{\{i=0\}}(n\bmod 2),\qquad W=n+(n\bmod 2).
 $$
 Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset with exactly half the total weight. For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
 $$
@@ -318,7 +386,7 @@ Under that certificate, the module deduces
 $$
 r_+=r_{\rm exact}=W^2/8,
 $$
-and hence the piecewise formula $n^2/8$ for even $n$ and ($n+1$^2/8) for odd $n$. The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
+and hence the piecewise formula $n^2/8$ for even $n$ and $(n+1)^2/8$ for odd $n$. The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
 
 ## L. GTC rank-transposition research — separate, non-core
 
