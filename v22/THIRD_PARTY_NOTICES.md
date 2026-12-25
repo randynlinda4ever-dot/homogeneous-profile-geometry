@@ -1,27 +1,23 @@
 # HPG v22 — Third-Party Notices and Attribution Boundaries
 
-## HPG license scope
+This page summarizes how external mathematical sources and dependency materials are distinguished from HPG-owned materials. It is not a substitute for the exact upstream license texts.
 
-The root MIT notice applies only to original HPG-owned human-authored expression, to the extent the project owner holds the relevant rights. It does not override third-party licenses and does not claim copyright in expression generated wholly by AI without qualifying human authorship.
+## HPG license boundary
+
+The HPG MIT scope is limited to eligible HPG-owned human-authored expression, to the extent the project owner holds the relevant rights. It does not cover wholly AI-generated expression without qualifying human authorship and does not relicense third-party works. The canonical explanation is in the repository [provenance record](../PROVENANCE.md).
 
 ## External mathematical sources
 
-The R20 source review identifies external theorem/result/formula summaries and proof-method inputs used in the HPG dossier. See [attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md) for source versions, authors, source links, license links, changes, and no-endorsement notices for identified CC BY 4.0 adaptations.
+The identified external theorem/result/formula summaries and proof-method inputs, with their source versions, authors, links, license links, and change qualifications, are listed in [external-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md).
 
-Paper/manuscript licenses are distinct from licenses for separate companion software or repositories. A repository-level license is not treated as blanket permission for every manuscript or embedded work associated with that repository. Use of a library API is not treated as copying its implementation.
+Paper or manuscript licenses remain distinct from licenses for companion software or repositories. A repository-level license is not blanket permission for every associated manuscript or embedded work. Use of a library API is not treated as copying its implementation.
 
 ## Lean/Lake dependencies
 
-The internal R20 package retains twelve exact-pinned upstream license/permission texts: nine direct or inherited Lake dependency root notices and three nested importGraph notices. The nine root licenses comprise eight Apache-2.0 and one MIT license. Upstream works remain governed by their own terms; they are not relicensed under HPG's MIT notice.
+The exact pinned upstream root and nested license/permission texts retained with the package are listed in [ThirdPartyLicenses/README.md](lean/ThirdPartyLicenses/README.md). Those works remain governed by their upstream terms and are not relicensed under the HPG MIT notice.
 
-## ProofWidgets npm boundary
+ProofWidgets' npm lockfile, npm-installed dependencies, generated widget bundle, fonts, and widget assets are excluded from this HPG package. The retained dependency notices do not imply that excluded npm assets are redistributed.
 
-The ProofWidgets npm subtree is excluded from the public documentation update and R20 candidate payload. The inspected lockfile inventory contains 384 paths representing 379 unique package/version pairs. Registry integrity and license metadata were inventoried, including nested D3 notices, but the npm lockfile, `node_modules`, generated widget bundle, fonts, and widget assets are not distributed here.
+## Limits of the source review
 
-## F-012 qualification
-
-Exact-version indexed metadata for Rumiantsev / Hexagon 2612.05268v1 reports CC BY 4.0. The official Hexagon page itself was not accessible to the page reader during R20 review. The internal candidate retains only a brief attributed mathematical result summary and no substantial source prose, proof, code, or figure.
-
-## Limits
-
-The R20 source-to-expression review is targeted, not a line-by-line audit of every word of every cited external source. All 145 reference contexts were captured; 108 URL rows received direct page/repository/API/dataset checks and 37 remain context-only. No legal opinion or guarantee of zero rights risk is claimed.
+The R20 source-to-expression review is targeted, not a line-by-line audit of every word of every cited external source. The scope, counts, access caveats, and limitations are recorded in [the source-provenance review](SOURCE_PROVENANCE_AND_REUSE_REVIEW_R20.md). This is not a legal opinion or a guarantee of zero rights risk.
