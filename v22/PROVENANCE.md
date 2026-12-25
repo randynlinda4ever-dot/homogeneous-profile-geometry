@@ -22,4 +22,4 @@ The review did not identify verbatim external proof prose, copied external code,
 
 Internal evidence includes an R13 clean registered Lake build, R11 strict replay of 18 source roots and 8 import roots with byte-identity checks to R13, and separate R13 strict compilation of eight GTC research-only modules. R20 archive integrity passed 114/114 byte comparisons and 113/113 checksum/size checks. These records are not a fresh clean-checkout build of R20.
 
-The full internal master, machine-readable registers, and v22 source tree are not included in this public documentation update. The repository's root `formal/` remains the v21 baseline.
+The public repository includes the curated v22 Lean source package under `lean/` as well as the separate v21 baseline under the root `formal/` directory. The full internal master, R20 candidate archive, private workpapers, and full machine-readable origin/rights registers are not included.
