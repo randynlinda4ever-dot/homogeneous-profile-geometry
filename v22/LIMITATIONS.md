@@ -4,7 +4,7 @@ This register is the source of truth for **mathematical status**. It distinguish
 
 ## Formalization boundary
 
-The public registered v22 Lean package contains 18 core source roots and 8 independent import-check roots. A successful build checks those declarations under the pinned toolchain and dependencies; it does not verify every statement in the historical master dossier, unregistered candidate, or real-world application.
+The registered v22 Lean package contains formal declarations checked under its pinned toolchain and dependencies. A successful build does not verify every statement in the historical master dossier, unregistered candidate, or real-world application.
 
 ## Open-problem status
 
@@ -19,7 +19,6 @@ The public registered v22 Lean package contains 18 core source roots and 8 indep
 | Full response-family characterization | OPEN | The general characterization remains unresolved. |
 | Integrated efficient top-n selector | PARTIAL | The ordered-support selector is opt-in and assumes an exact enumeration of queried-input support. The powerset-based default remains. Performance evidence is synthetic and interpreter-only. |
 | Graceful Tree Conjecture | OPEN | The Scratch research records local swap identities, selected repair families, and finite obstructions. They give neither a general repair theorem nor a nongraceful tree. |
-| Full internal archive publication | NOT INCLUDED | The public repository contains the curated release, not the full historical master dossier, internal R20 archive, private workpapers, or full machine-readable audit registers. |
 
 ## Ordered top-n selector
 
