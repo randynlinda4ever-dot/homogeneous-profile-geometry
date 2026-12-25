@@ -1,27 +1,8 @@
 # HPG v22 mathematics — complete public source guide
 
-This page is the full navigation and source-inventory guide to the **public HPG v22 Lean package**. For a researcher-facing presentation of the principal results—with mathematical notation, definitions, hypotheses, conclusions, and explicit conditionality—start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)**. This guide inventories all 18 registered source roots and the separate eight-module Graceful Tree Conjecture (GTC) research set, linking directly to the actual Lean definitions and proof terms.
+This is the detailed **source inventory** for the public HPG v22 Lean package. It maps mathematical topics to the exact modules and describes the scope of each registered source root. It is not a second theorem catalogue or a general reading guide.
 
-The guide and catalogue describe the complete *published source package*, not every historical HPG statement or every internal research direction. The exact hypotheses in Lean are authoritative. Status qualifications are collected in [Limitations and open questions](LIMITATIONS.md).
-
-## How to read the mathematics
-
-- [Theorem catalogue](THEOREM_CATALOGUE.md) — readable principal results and hypotheses.
-- [Complete declaration index](DECLARATION_INDEX.md) — all 220 named declarations in the 18 registered core roots, linked to source lines.
-
-1. Read the [theorem catalogue](THEOREM_CATALOGUE.md) for the mathematical statements and principal results.
-2. Read the [v22 research dossier](HPG_v22_Public_Dossier.md) for research questions and scope.
-3. Use the source map below to open definitions, theorem declarations, and proof terms.
-4. Check the [limitations register](LIMITATIONS.md) and [publication status](PUBLICATION_STATUS.md).
-5. Reproduce the registered package with the [build and strict replay instructions](REPRODUCTION.md).
-
-The package pins Lean 4.22.0 and Mathlib 4.22.0. From the repository root:
-
-```sh
-cd v22/lean
-lake build HPGV22Core HPGV22Tests
-bash scripts/strict-replay.sh
-```
+For the recommended reading order, use the [v22 documentation hub](README.md). For readable theorem statements, use the [theorem catalogue](THEOREM_CATALOGUE.md); for exact declaration names and source-line links, use the [declaration index](DECLARATION_INDEX.md). The exact hypotheses in Lean are authoritative, and the [limitations register](LIMITATIONS.md) records conditional and open claims.
 
 ## I. Registered HPG v22 core — all 18 source roots
 
@@ -133,11 +114,9 @@ The eight independent import-check fixtures in `lean/tests/` are build/import ch
 
 Likewise, the public v22 source package is not the complete historical master dossier or internal R20 archive. No independent mathematical peer review or external certification is claimed. Some declarations use standard Lean axioms such as `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free.
 
-## Status and source boundaries
+## Related release records
 
-- [Theorem catalogue — readable mathematical statements](THEOREM_CATALOGUE.md)
-- [Research dossier](HPG_v22_Public_Dossier.md)
-- [Limitations, open questions, and non-claims](LIMITATIONS.md)
-- [Publication status](PUBLICATION_STATUS.md)
-- [Reproduction and verification](REPRODUCTION.md)
-- [Lean package layout and build](lean/README.md)
+- [Publication status](PUBLICATION_STATUS.md) — included and excluded release materials.
+- [Reproduction and verification](REPRODUCTION.md) — exact build commands and verification evidence.
+- [Lean package layout](lean/README.md) — project requirements and directory structure.
+- [Third-party notices](THIRD_PARTY_NOTICES.md) — attribution and dependency-license boundaries.
