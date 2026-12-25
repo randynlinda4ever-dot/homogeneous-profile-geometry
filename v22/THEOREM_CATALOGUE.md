@@ -176,17 +176,17 @@ T-(1-\alpha)S\le\alpha C U.
 $$
 The last implication is conditional on the mass cap. **The spectral mass inequality itself is not proved by these modules.** The balanced and dominant mass-cap lemmas are algebraic consequences once the corresponding mass hypothesis is given.
 The two scalar specializations are
-$
+$$
 4D\le W^2T
 \quad\Longrightarrow\quad
 D\le\frac{W^2}{4}T,
-$
+$$
 and, for a distinguished leaf of weight $w$,
-$
+$$
 4D\le4w(W-w)T
 \quad\Longrightarrow\quad
 D\le w(W-w)T.
-$
+$$
 These are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
 
 The two scalar specializations are:
@@ -218,11 +218,11 @@ S=\sum_i w_i(W-w_i)d_i.
 $$
 [HPG_v21_Section83_SymmetricPairNormalization.lean](lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean) proves that, for symmetric pair prices, the half-ordered pair sum equals the usual sum over $i<j$. [Section83SymmetricDemandNormalization.lean](lean/src/Section83SymmetricDemandNormalization.lean) proves the analogous identity for symmetric demand prices. These normalize conventions; they do not supply the missing spectral mass theorem.
 For symmetric prices, the two normalizations can be written
-$
+$$
 P=\sum_{i<j}w_iw_je_{ij},
 \qquad
 T=\sum_{i<j}w_iw_j\tau_{ij}.
-$
+$$
 
 ## E. Heterogeneous star-cap truncation
 
