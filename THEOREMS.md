@@ -66,7 +66,7 @@ A current state V is a nonempty finite set of pairs (h,r), where r∈ℕ is that
 
 For a question q and reply a∈ A, define
 
-> V₍q,a₎ = {(h, r − 𝟙[o(h, q) ≠ a]) : (h, r) ∈ V, r ≥ 𝟙[o(h, q) ≠ a]}. 
+> V₍q,a₎ = {(h, r − 𝟙[o(h, q) ≠ a]) : (h, r) ∈ V, r ≥ 𝟙[o(h, q) ≠ a]}.
 
 Here 𝟙[P] is the indicator: it equals 1 when P is true and 0 otherwise. A matching reply leaves a world's allowance unchanged; a substitution consumes one unit; worlds whose allowance would become negative are removed.
 
