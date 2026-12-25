@@ -13,6 +13,8 @@ on:
     paths:
       - "**/*.md"
       - "tools/check_markdown.py"
+      - "v22/verify_comprehensive_dossier.py"
+      - "v22/figures/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
 
