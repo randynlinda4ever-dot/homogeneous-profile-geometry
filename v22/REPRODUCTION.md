@@ -1,8 +1,29 @@
-# HPG v22 — Reproduction and Verification Boundaries
+# HPG v22 — Reproduction and Verification
 
-## What this repository reproduces
+This repository contains two separate Lean projects. Use the project-specific instructions below; a successful build verifies the encoded declarations in that project, not every statement in the historical research archive.
 
-The root `formal/` directory is the published HPG v21 Lean project. Reproduce that formal baseline from the repository root:
+## HPG v22 — public Lean source package
+
+The runnable v22 package is published under [lean/](lean/README.md).
+
+Requirements:
+- Lean 4.22.0, pinned in `lean-toolchain`.
+- Lake, included with Lean.
+- Network access on the first build to fetch the exact pinned dependencies and Mathlib cache.
+
+From the repository root:
+
+```sh
+cd v22/lean
+lake build HPGV22Core HPGV22Tests
+bash scripts/strict-replay.sh
+```
+
+The registered Lake build covers 18 core source roots and 8 independent import-check fixtures. The strict replay script recompiles those 26 registered files with warnings treated as errors and scans the registered source/test files for explicit `axiom`, `sorry`, `admit`, and `sorryAx` markers. Eight additional GTC rank-transposition modules are in `Scratch/`; they are deliberately outside the registered core and are not included in the normal build.
+
+## HPG v21 — public formal baseline
+
+The earlier v21 Lean project remains available under [../formal/](../formal/README.md). From the repository root:
 
 ```sh
 cd formal
@@ -10,28 +31,24 @@ lake build
 python tools/audit_lean.py
 ```
 
-Use the pinned Lean 4.22.0 toolchain. The audit runner compiles the v21 source modules, audits declaration axiom dependencies, and runs its negative control. See [the root verification guide](../VERIFICATION.md).
+This compiles the 15 v21 source modules and runs the theorem/axiom audit described in [the root verification guide](../VERIFICATION.md).
 
-## HPG v22 source availability
+## Recorded verification evidence and current CI
 
-This release publishes HPG v22 documentation only. It does not include the internal HPG v22 Lean source tree, Lake manifest, complete historical master dossier, or internal R20 candidate archive. The v22 mathematical summaries are therefore not a runnable v22 checkout in this public repository.
+The internal R13 reproduction record reports a clean Lake build of HPGV22Core and HPGV22Tests under Lean 4.22.0 (7,110 jobs, exit code 0). The R11 record reports warning-as-error replay of 18/18 registered source roots and 8/8 import-check roots; the 26 registered source/import files were byte-identical between R11 and R13. The eight GTC Scratch modules were separately reported as passing warning-as-error compilation in R13.
 
-## Internal v22 verification evidence and limits
+The R20 archive-integrity checks passed 114/114 archive/package/fresh-extraction byte comparisons and 113/113 payload SHA-256/size checks. These checks establish archive integrity; they are not a fresh clean-checkout build of the exact R20 archive.
 
-The internal project records:
-- **R13 clean Lake build:** HPGV22Core and HPGV22Tests completed 7,110 jobs with exit code 0 using Lean 4.22.0, nine pinned dependencies, and 7,067 unpacked Mathlib cache files.
-- **R11 strict replay:** warning-as-error compilation passed 18/18 registered source roots and 8/8 independent import roots. The 26 registered source/import files were byte-identical between R11 and R13 (26/26 SHA-256 matches).
-- **GTC Scratch:** all eight research-only modules separately passed warning-as-error compilation in the R13 record. They are outside the registered core and do not prove or disprove the Graceful Tree Conjecture.
-- **R20 archive integrity:** 114/114 archive/package/fresh-extraction byte comparisons and 113/113 payload SHA-256/size checks passed. The 35 Lean files and three Lean configuration/toolchain files were unchanged from R18.
+GitHub Actions is configured to build both public Lean projects and run their strict checks. Check the [live Actions page](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the status of the latest hosted run. A run that is queued or in progress must not be described as passing.
 
-A duplicate R13 manual per-file strict replay was stopped after eight roots; do not describe it as a direct R13 18/8 strict replay. The evidence is R13's fresh registered Lake build plus byte-identical source equivalence to R11's strict replay.
+## Mathematical and axiom boundaries
 
-R20 archive-integrity checks do not establish a completed fresh clean-checkout reproduction of the exact R20 archive. No new v22 build is claimed by this documentation-only publication.
-
-## Mathematical and axiom boundary
-
-Lean validates encoded propositions under their definitions, hypotheses, and dependencies. It does not establish that every real-world application satisfies the model assumptions or that every archival prose claim has been formalized. Some declarations rely on standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free.
+Lean checks that a proposition follows from its encoded definitions, hypotheses, and dependencies. It does not establish that a real-world application satisfies the model assumptions, that every historical prose claim has been formalized, or that a separate software implementation correctly realizes the specification. Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; neither project is claimed to be globally axiom-free.
 
 ## Independent review
 
-The project owner waived seven planned external reviewer roles. No independent mathematical, technical, or dossier peer review is claimed.
+The project owner waived seven planned external reviewer roles. No independent mathematical, technical, or dossier peer review is claimed. The public source and documentation are available for independent examination, but publication and automated compilation are not substitutes for external review.
+
+## Publication boundary
+
+The repository includes the curated v22 dossier and the public v22 Lean source package. It does not include the full historical master dossier, internal R20 candidate archive, private workpapers, or full machine-readable origin/rights registers. See [LIMITATIONS.md](LIMITATIONS.md), [PUBLICATION_STATUS.md](PUBLICATION_STATUS.md), and the root [PROVENANCE.md](../PROVENANCE.md).
