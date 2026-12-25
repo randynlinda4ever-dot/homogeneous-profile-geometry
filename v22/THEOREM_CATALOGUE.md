@@ -2,6 +2,8 @@
 
 **Purpose.** This page presents the principal mathematical results in the public HPG v22 Lean package in readable mathematical language. It is designed as a companion to, not a replacement for, the formal source. Each result is linked to its Lean module; the Lean declaration is authoritative for types, implicit parameters, hypotheses, and proof terms.
 
+**Complete declaration index.** The companion [declaration index](DECLARATION_INDEX.md) enumerates all 220 named definitions, structures, theorems, and lemmas found in the 18 registered core roots, with direct source-line links. The catalogue below explains the principal mathematical results; the Lean files remain authoritative for every exact type and proof term.
+
 **Scope.** The catalogue covers the 18 registered core source roots. It does not claim that every historical HPG dossier statement is formalized. The eight GTC Scratch modules are listed separately as research artifacts, not registered core theorems. The [limitations register](LIMITATIONS.md) is part of the mathematical statement: conditional and open bridges must not be silently omitted.
 
 ## Reading and reproducing the results
