@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate Unicode-first Markdown documentation and local links.
+"""Validate Unicode-first Markdown documentation, navigation, and local links.
 
 Published mathematics is plain UTF-8 Unicode text. LaTeX math delimiters and
 commands are intentionally rejected so GitHub file views never depend on a
@@ -8,6 +8,7 @@ math-rendering extension.
 
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -18,6 +19,8 @@ INLINE_CODE_RE = re.compile(r"(?<!\x60)(\x60+)(?!\x60)(.*?)\1(?!\x60)")
 LATEX_COMMAND_RE = re.compile(r"\\[A-Za-z]+")
 LINK_RE = re.compile(r"!?\[[^\]]*\]\((<[^>]+>|[^)\s]+)(?:\s+[^)]*)?\)")
 MOJIBAKE_RE = re.compile(r"(?:Ã.|Â.|â€™|â€œ|â€�|â€“|â€”|â€¦|ðŸ)")
+HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$")
+EXPLICIT_ANCHOR_RE = re.compile(r"""<a\s+(?:id|name)=["']([^"']+)["']""", re.I)
 
 
 def markdown_files() -> list[Path]:
@@ -28,6 +31,34 @@ def markdown_files() -> list[Path]:
         for path in ROOT.rglob("*.md")
         if not any(part in ignored for part in path.relative_to(ROOT).parts)
     )
+
+
+def heading_slugs(source: str) -> set[str]:
+    """Approximate GitHub heading slugs, including duplicate-heading suffixes."""
+    slugs: set[str] = set()
+    counts: dict[str, int] = {}
+
+    for line in source.splitlines():
+        match = HEADING_RE.match(line)
+        if not match:
+            continue
+
+        heading = html.unescape(match.group(1))
+        heading = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", heading)
+        heading = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", heading)
+        heading = re.sub(r"<[^>]+>", "", heading)
+        heading = re.sub(r"[*_~\x60]", "", heading)
+        base = re.sub(r"[^\w\- ]", "", heading.lower(), flags=re.UNICODE)
+        base = re.sub(r"\s+", "-", base).strip("-")
+        if not base:
+            continue
+
+        occurrence = counts.get(base, 0)
+        counts[base] = occurrence + 1
+        slugs.add(base if occurrence == 0 else f"{base}-{occurrence}")
+
+    slugs.update(EXPLICIT_ANCHOR_RE.findall(source))
+    return slugs
 
 
 def check_file(path: Path) -> list[str]:
@@ -86,9 +117,10 @@ def check_file(path: Path) -> list[str]:
         _, _, opening_line = active_fence
         errors.append(f"{relative}:{opening_line}: unclosed fenced code block")
 
-    # Validate relative Markdown links and images. Anchors are left to GitHub's
-    # heading renderer; absolute web/mail links are outside this local check.
+    # Validate relative Markdown links, image paths, and in-page heading anchors.
     root = ROOT.resolve()
+    source_slugs: set[str] | None = None
+
     for line_number, line in outside_fence_lines:
         markdown_line = INLINE_CODE_RE.sub("", line)
         for match in LINK_RE.finditer(markdown_line):
@@ -97,7 +129,7 @@ def check_file(path: Path) -> list[str]:
                 destination = destination[1:-1]
 
             parsed = urlsplit(destination)
-            if parsed.scheme or parsed.netloc or destination.startswith("#"):
+            if parsed.scheme or parsed.netloc:
                 continue
 
             target_text = unquote(parsed.path)
@@ -115,6 +147,30 @@ def check_file(path: Path) -> list[str]:
                 errors.append(
                     f"{relative}:{line_number}: broken local link: {destination}"
                 )
+                continue
+
+            fragment = unquote(parsed.fragment)
+            if fragment and target.is_file() and target.suffix.lower() == ".md":
+                try:
+                    target_source = (
+                        source if target == path.resolve()
+                        else target.read_text(encoding="utf-8")
+                    )
+                except (OSError, UnicodeDecodeError) as exc:
+                    errors.append(
+                        f"{relative}:{line_number}: cannot inspect anchor target "
+                        f"{destination}: {exc}"
+                    )
+                    continue
+
+                if target == path.resolve() and source_slugs is None:
+                    source_slugs = heading_slugs(source)
+                slugs = source_slugs if target == path.resolve() else heading_slugs(target_source)
+                if fragment not in slugs:
+                    errors.append(
+                        f"{relative}:{line_number}: missing Markdown heading anchor "
+                        f"'{fragment}' in {target.relative_to(root).as_posix()}"
+                    )
 
     return errors
 
@@ -136,7 +192,7 @@ def main() -> int:
     print(
         f"Documentation validation passed: {len(files)} Markdown files checked "
         "for UTF-8, Unicode-first math, line endings, final newlines, code fences, "
-        "mojibake, and local links."
+        "mojibake, local links, and Markdown heading anchors."
     )
     return 0
 
