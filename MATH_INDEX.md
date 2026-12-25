@@ -4,6 +4,16 @@ This page is the shortest route to the actual mathematical content in the reposi
 
 > **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
 
+## Mathematical notation and GitHub rendering
+
+Published Markdown uses GitHub's native math renderer: `$...# HPG mathematics — start here
+
+This page is the shortest route to the actual mathematical content in the repository. It links readable theorem statements, corresponding Lean source, and build instructions. Start with theorem statements; use source links to inspect the machine-checked formalizations.
+
+> **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
+
+ for inline expressions and `$` on separate lines around display equations. Keep formulas in UTF-8, put display delimiters on their own lines, and avoid `\\(...\\)` / `\\[...\\]` wrappers in repository Markdown. The documentation check validates delimiter balance, code fences, UTF-8 text, and relative links on every documentation change.
+
 ## Human review
 
 Use the [independent human review guide](REVIEW_GUIDE.md) for the recommended reading order, repository map, mathematical audit checklist, and reproducible review-report format.
