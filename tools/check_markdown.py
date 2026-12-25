@@ -49,7 +49,7 @@ def heading_slugs(source: str) -> set[str]:
         heading = re.sub(r"<[^>]+>", "", heading)
         heading = re.sub(r"[*_~\x60]", "", heading)
         base = re.sub(r"[^\w\- ]", "", heading.lower(), flags=re.UNICODE)
-        base = re.sub(r"\s+", "-", base).strip("-")
+        base = base.replace(" ", "-").strip("-")
         if not base:
             continue
 
