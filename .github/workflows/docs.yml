@@ -19,10 +19,10 @@ permissions:
 
 jobs:
   markdown:
-    name: Markdown and math rendering integrity
+    name: Markdown and Unicode math integrity
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v7
-      - name: Validate UTF-8, Markdown fences, GitHub math delimiters, and local links
+      - name: Validate UTF-8, Unicode math, Markdown fences, and local links
         run: python3 tools/check_markdown.py
