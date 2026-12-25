@@ -6,25 +6,9 @@
 
 **Scope.** The catalogue covers the 18 registered core source roots. It does not claim that every historical HPG dossier statement is formalized. The eight GTC Scratch modules are listed separately as research artifacts, not registered core theorems. The [limitations register](LIMITATIONS.md) is part of the mathematical statement: conditional and open bridges must not be silently omitted.
 
-## Reading and reproducing the results
+## How to use this catalogue
 
-- [Complete source inventory and topic guide](MATHEMATICS.md)
-- [Research dossier](HPG_v22_Public_Dossier.md)
-- [Limitations and open questions](LIMITATIONS.md)
-- [Publication and verification status](PUBLICATION_STATUS.md)
-- [Lean package and reproduction instructions](lean/README.md)
-
-From the repository root:
-
-```sh
-cd v22/lean
-lake build HPGV22Core HPGV22Tests
-bash scripts/strict-replay.sh
-```
-
-The package pins Lean 4.22.0 and Mathlib 4.22.0. A successful build verifies the registered declarations, not every prose statement in this catalogue or every historical research claim.
-
----
+This page explains the principal mathematical results; it is not the full source inventory. Use the [mathematics guide](MATHEMATICS.md) for the 18 registered source roots, the [declaration index](DECLARATION_INDEX.md) for all named declarations, and the [limitations register](LIMITATIONS.md) for unresolved and conditional claims. Build instructions are maintained in [REPRODUCTION.md](REPRODUCTION.md).
 
 ## A. Finite-n calibration and exact schedule separation
 
@@ -358,46 +342,14 @@ The three comparisons are hypotheses, not proved by this file. In particular, th
 
 ## L. GTC rank-transposition research — separate, non-core
 
-The following eight files are published under `lean/Scratch/` and are **not** registered in `HPGV22Core` or `HPGV22Tests`:
+Eight rank-transposition research modules are published under [lean/Scratch/](lean/Scratch/README.md). They are not registered in `HPGV22Core` or `HPGV22Tests`, and they do not prove or disprove the Graceful Tree Conjecture. The conjecture remains unresolved; see the [GTC research status note](lean/Scratch/GTC_RESEARCH_STATUS.md).
 
-- [GracefulSwapLocalEffect.lean](lean/Scratch/GracefulSwapLocalEffect.lean) — local edge-difference effects of a vertex transposition.
-- [GracefulSwapMultisetUpdate.lean](lean/Scratch/GracefulSwapMultisetUpdate.lean) — exact multiset update bookkeeping for swaps.
-- [GracefulVertexSwap.lean](lean/Scratch/GracefulVertexSwap.lean) — vertex-swap constructions and local consequences.
-- [GracefulRankSwapRepair.lean](lean/Scratch/GracefulRankSwapRepair.lean) — exploratory rank-swap repair constructions.
-- [GracefulStarPadding.lean](lean/Scratch/GracefulStarPadding.lean) — star-padding constructions.
-- [GracefulSwapReachability.lean](lean/Scratch/GracefulSwapReachability.lean) — reachability under allowed swaps.
-- [GracefulRankRepairObstruction.lean](lean/Scratch/GracefulRankRepairObstruction.lean) — finite obstruction results for proposed repair rules.
-- [GracefulPlateauRepairObstruction.lean](lean/Scratch/GracefulPlateauRepairObstruction.lean) — plateau-preserving repair obstructions.
+## M. Source inventory and declaration index
 
-These are research artifacts, not a proof or disproof of the Graceful Tree Conjecture. No general repair theorem for arbitrary trees has been proved, and no nongraceful tree has been found. See [GTC_RESEARCH_STATUS.md](lean/Scratch/GTC_RESEARCH_STATUS.md).
+This catalogue intentionally does not duplicate the module-by-module inventory. Use the [complete mathematics and source guide](MATHEMATICS.md) for all 18 registered roots and the separate Scratch modules, and the [declaration index](DECLARATION_INDEX.md) for all 220 named declarations with direct source-line links.
 
-## M. Complete registered source-root cross-reference
+## N. Verification and publication boundaries
 
-| Registered source root | Main mathematical role |
-|---|---|
-| [General.lean](lean/src/General.lean) | General finite-n calibrated-family theorem and robust uniqueness |
-| [Main.lean](lean/src/Main.lean) | Multiplicatively calibrated single-crossing response model |
-| [HPGOrderedTopN.lean](lean/src/HPGOrderedTopN.lean) | Deterministic ordered top-n optimizer and exact schedule theorem |
-| [PolynomialFamily.lean](lean/src/PolynomialFamily.lean) | Concrete polynomial realization of finite-n crossing/interpolation |
-| [HPG_v21_Weighted_Routing_AllN.lean](lean/src/HPG_v21_Weighted_Routing_AllN.lean) | Weighted route and half-tour inequalities |
-| [HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean) | Arbitrary-finite assembly; conditional spectral cap |
-| [HPG_v21_Section83_IncidenceIdentity.lean](lean/src/HPG_v21_Section83_IncidenceIdentity.lean) | Total/other-weight and spoke-cost identities |
-| [HPG_v21_Section83_Reduction.lean](lean/src/HPG_v21_Section83_Reduction.lean) | Scalar reduction, mass-cap consequences, toy obstruction |
-| [HPG_v21_Section83_SymmetricPairNormalization.lean](lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean) | Symmetric pair-cost normalization |
-| [Section83SymmetricDemandNormalization.lean](lean/src/Section83SymmetricDemandNormalization.lean) | Symmetric demand-cost normalization |
-| [HeterogeneousStarCaps.lean](lean/src/HeterogeneousStarCaps.lean) | Finite heterogeneous cap truncation arithmetic |
-| [MultiTermSyzygy.lean](lean/src/MultiTermSyzygy.lean) | Tensor kernels, coordinate constraints, relation spaces, multi-term syzygies |
-| [HPG_v21_Galois_Descent_All_n.lean](lean/src/HPG_v21_Galois_Descent_All_n.lean) | Uniqueness-implies-invariance for cap-labelled decompositions |
-| [HPGGaloisOrbitCompression.lean](lean/src/HPGGaloisOrbitCompression.lean) | Distinct-orbit averaging and exact reconstruction |
-| [HPGRationalSystemAlgebraicity_Agent3.lean](lean/src/HPGRationalSystemAlgebraicity_Agent3.lean) | Algebraic witness for finite rational polynomial systems |
-| [WeightedCutProfile.lean](lean/src/WeightedCutProfile.lean) | Exact rational weighted cut-deficit formula |
-| [TriangleWeightedCauchy.lean](lean/src/TriangleWeightedCauchy.lean) | Finite triangle contraction Cauchy–Schwarz bounds |
-| [TrianglePositiveError.lean](lean/src/TrianglePositiveError.lean) | Balanced integer-weight construction and conditional rate equality |
+The [reproduction guide](REPRODUCTION.md) records the build commands and historical verification evidence. Check the live [GitHub Actions runs](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the exact commit under review.
 
-The eight import-check fixtures under `lean/tests/` are build checks, not additional mathematical results.
-
-## N. Verification, provenance, and review limits
-
-The public dossier reports a historical clean Lake build of `HPGV22Core` and `HPGV22Tests`, strict warning-as-error replay of all 18 registered source roots and 8 import-check roots, and separate strict compilation of the eight Scratch modules. The R20 archive-integrity checks are not a fresh clean-checkout build of that excluded archive. Consult [REPRODUCTION.md](REPRODUCTION.md) and the live [GitHub Actions runs](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for current evidence.
-
-Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free. No independent mathematical peer review or external certification is claimed. The public package is a curated release, not the complete historical master dossier, internal R20 archive, or private workpapers. The [MIT license scope](../PROVENANCE.md) applies only to eligible HPG-owned materials; third-party dependency terms remain separate.
+Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free. The [limitations register](LIMITATIONS.md) records mathematical claim boundaries, while [publication status](PUBLICATION_STATUS.md) records release scope and independent-review status. For source attribution and license scope, see the repository [provenance record](../PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
