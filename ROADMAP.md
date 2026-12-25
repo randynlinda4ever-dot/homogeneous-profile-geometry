@@ -8,7 +8,7 @@ This roadmap describes the intended direction of Homogeneous Profile Geometry (H
 |---|---|
 | HPG v21 headline mathematics | Published in [THEOREMS.md](THEOREMS.md). |
 | HPG v21 Lean foundation | Published and reproducibly buildable; see [VERIFICATION.md](VERIFICATION.md). |
-| HPG v22 curated public documentation | Published under [v22/](v22/); documentation-only. The full research archive and v22 Lean source package are not included in this release. |
+| HPG v22 research and Lean source | Curated research documentation and the runnable Lean package are published under [v22/](v22/lean/README.md). The full historical master dossier, internal R20 archive, private workpapers, and machine-readable audit registers are not included. |
 | Generalized structural and tensor theory | Active research direction. |
 | Symmetry and algebraic methods | Active research direction. |
 | Spectral, positivity, and optimization results | Active research direction. |
