@@ -30,7 +30,7 @@ Write D(u,v) for Hamming distance, the number of positions at which two equal-le
 
 The target is uniquely determined by every transcript compatible with at least one world if and only if
 
-> ∀ h,k∈ H, t(h)≠ t(k) ⇒ D(wₕ,wₖ)>eₕ+eₖ.
+> ∀ h, k ∈ H, t(h) ≠ t(k) ⇒ D(wₕ, wₖ) > eₕ + eₖ.
 
 The number of possible worlds is unrestricted. The probe word is finite, and the error allowance may vary by world.
 
@@ -38,13 +38,13 @@ The number of possible worlds is unrestricted. The probe word is finite, and the
 
 Suppose the displayed strict inequality holds. If one transcript y were compatible with two worlds h,k having different targets, the triangle inequality for Hamming distance would give
 
-> D(wₕ,wₖ) ≤ D(wₕ,y)+D(y,wₖ) ≤ eₕ+eₖ,
+> D(wₕ, wₖ) ≤ D(wₕ, y) + D(y, wₖ) ≤ eₕ + eₖ,
 
 contradicting the assumed separation. Thus all worlds compatible with a legal transcript have the same target.
 
 Conversely, suppose there are worlds h,k with different targets and
 
-> D(wₕ,wₖ)=d≤ eₕ+eₖ.
+> D(wₕ, wₖ) = d ≤ eₕ + eₖ.
 
 At each of the d positions where their words differ, construct a common transcript by choosing the symbol from wₕ at some positions and the symbol from wₖ at the rest. Partition the d positions into two sets of sizes at most eₖ and eₕ, respectively; such a partition exists because d≤ eₕ+eₖ. At positions in the first set choose wₕ's symbol, and at positions in the second choose wₖ's symbol. At positions where the words already agree, use their common symbol.
 
@@ -66,7 +66,7 @@ A current state V is a nonempty finite set of pairs (h,r), where r∈ℕ is that
 
 For a question q and reply a∈ A, define
 
-> V₍q,a₎= {(h,r-1[o(h,q)≠ a]): (h,r)∈ V, r≥1[o(h,q)≠ a]}.
+> V₍q,a₎ = {(h, r − 1[o(h, q) ≠ a]) : (h, r) ∈ V, r ≥ 1[o(h, q) ≠ a]}.
 
 A matching reply leaves a world's allowance unchanged; a substitution consumes one unit; worlds whose allowance would become negative are removed.
 
@@ -76,7 +76,7 @@ Let Agree(V) mean that all worlds represented in the nonempty state V have the s
 
 Let W(V,B) mean that an adaptive question strategy with total cost at most B can guarantee the correct target for every reply transcript consistent with the remaining error allowances. Then
 
-> W(V,B)⇔ Agree(V) ∨ ∃ q∈ Q[c(q)≤ B ∧ ∀ a∈ A, W(V₍q,a₎,B-c(q))].
+> W(V, B) ⇔ Agree(V) ∨ ∃ q ∈ Q [c(q) ≤ B ∧ ∀ a ∈ A, W(V₍q,a₎, B − c(q))].
 
 The recurrence is exact for every finite candidate set, finite exhaustive question menu, finite reply alphabet, and nonnegative integer budget. No fixed upper bound on these finite sizes is assumed.
 
@@ -112,7 +112,7 @@ where the shared exponent d∈ℕ is nonnegative and each subject has its own un
 
 Let n₍s,x₎ be the number of readings at input x for subject s. Define the effective separation of the schedule by
 
-> I(Q)=N-∑₍s∈ S₎max₍x∈ℕ₊₎n₍s,x₎.
+> I(Q) = N − ∑₍s ∈ S₎ max₍x ∈ ℕ₊₎ n₍s,x₎.
 
 Only finitely many counts are nonzero, so each maximum is well-defined. Equivalently, I(Q) is the minimum, over choices of one anchor input per subject, of the number of readings whose input differs from that subject's anchor.
 
@@ -120,7 +120,7 @@ Only finitely many counts are nonzero, so each maximum is well-defined. Equivale
 
 The schedule Q identifies the common exponent d for every admissible choice of positive integer coefficients and every transcript with at most e arbitrary substitutions if and only if
 
-> I(Q)>2e.
+> I(Q) > 2e.
 
 This is an exact threshold for all finite schedules, all nonnegative integer error budgets, all nonempty finite subject sets, and all nonnegative integer exponents. There is no predetermined exponent cutoff.
 
@@ -128,19 +128,19 @@ This is an exact threshold for all finite schedules, all nonnegative integer err
 
 **Sufficiency.** Consider any two admissible laws with distinct exponents d≠ d':
 
-> yₛ=cₛ xᵈ, y'ₛ=c'ₛ x⁽d'⁾.
+> yₛ = cₛ xᵈ, y′ₛ = c′ₛ xᵈ′.
 
 For a fixed subject s, their predictions can agree only at inputs satisfying
 
-> cₛ xᵈ=c'ₛ x⁽d'⁾.
+> cₛ xᵈ = c′ₛ xᵈ′.
 
 Since d≠ d', this equation has at most one positive integer solution x. Thus, for each subject, the two laws can agree on at most the largest repeated-input block, of size maxₓ n₍s,x₎. Across all subjects, the number of agreeing readings is at most
 
-> ∑₍s∈ S₎maxₓ n₍s,x₎.
+> ∑₍s ∈ S₎ maxₓ n₍s,x₎.
 
 Their answer words therefore differ in at least
 
-> N-∑₍s∈ S₎maxₓ n₍s,x₎=I(Q)
+> N − ∑₍s ∈ S₎ maxₓ n₍s,x₎ = I(Q)
 
 positions.
 
@@ -148,7 +148,7 @@ If I(Q)>2e, the answer words of any two different-exponent laws have Hamming dis
 
 **Necessity.** Suppose I(Q)≤2e. For each subject choose an anchor u(s) attaining maxₓ n₍s,x₎. Consider two admissible laws:
 
-> yₛ=u(s) (d=0, cₛ=u(s)), y'ₛ=x (d'=1, c'ₛ=1).
+> yₛ = u(s) (d = 0, cₛ = u(s)), y′ₛ = x (d′ = 1, c′ₛ = 1).
 
 They agree exactly at readings whose input is the selected anchor for that subject, and disagree at exactly I(Q) readings. Since I(Q)≤2e, partition the disagreement positions into two sets, each of size at most e. Form a single transcript by taking the first law's answer on one set and the second law's answer on the other, using the shared answer on agreement positions. This transcript differs from each law in at most e positions.
 
@@ -174,7 +174,7 @@ A reserve of r additional questions is chosen before seeing the replies. The que
 
 For every nonempty finite schedule Q and every whole-number error budget e≥0, the minimum worst-case number of additional questions that must be reserved is
 
-> R(Q,e)=max{0, 2e+1-I(Q)}.
+> R(Q, e) = max{0, 2e + 1 − I(Q)}.
 
 There is no fixed upper bound on the number of subjects, readings, or allowed errors.
 
@@ -184,7 +184,7 @@ There is no fixed upper bound on the number of subjects, readings, or allowed er
 
 Reserve
 
-> r=max{0, 2e+1-I(Q)}
+> r = max{0, 2e + 1 − I(Q)}
 
 such questions. The augmented schedule has effective separation at least 2e+1, which is strictly greater than 2e. By Theorem 3, its answer words for any two different exponents are separated by more than the combined error allowances. Therefore every legal transcript determines the exponent. This establishes sufficiency, even though the reserved questions need not be chosen adaptively.
 
@@ -208,19 +208,19 @@ The nonempty-schedule hypothesis is necessary. With no initial subject, the exac
 
 Suppose the shared exponent d∈ℕ in the power law
 
-> y=c xᵈ
+> y = c xᵈ
 
 is already known. A subject has an unknown positive integer coefficient c∈ℕ₊. It has received N readings (xᵢ,yᵢ), where each input xᵢ is a positive integer. Let E∈ℕ be the error allowance still available for this subject after accounting for unavoidable errors elsewhere.
 
 For each candidate coefficient c, define its support count
 
-> s(c)=#{i:yᵢ=cxᵢᵈ}.
+> s(c) = #{i : yᵢ = c xᵢᵈ}.
 
 A reading that is invalid for every positive integer coefficient contributes to no candidate's support. Let a be the largest support count and let b be the largest support count among coefficients other than one selected maximizer of s(c). Unseen coefficients are included with support zero. Thus a≥ b, and b=a when the maximum is tied.
 
 Define
 
-> r=E+a-N.
+> r = E + a − N.
 
 A candidate is consistent exactly when its support is at least N-E.
 
@@ -230,12 +230,12 @@ If r<0, the observations are inconsistent with the stated error allowance: no po
 
 If r≥0, a coefficient attaining support a remains possible with residual error allowance r. Every distinct rival has residual allowance at most
 
-> ρ=r-a+b.
+> ρ = r − a + b.
 
 - If ρ<0, the leading coefficient is already uniquely identified, and no additional reading is required.
 - If ρ≥0, the exact minimum number of additional readings needed to guarantee unique identification in the worst case is
 
-> C₍new₎=r+ρ+1=2r-a+b+1.
+> C₍new₎ = r + ρ + 1 = 2r − a + b + 1.
 
 In particular, a completely unmeasured subject (N=0) requires exactly 2E+1 readings in the worst case.
 
@@ -243,7 +243,7 @@ In particular, a completely unmeasured subject (N=0) requires exactly 2E+1 readi
 
 A candidate coefficient c disagrees with exactly N-s(c) of the existing readings. It is therefore consistent with the remaining allowance E precisely when
 
-> N-s(c)≤ E,
+> N − s(c) ≤ E,
 
 or equivalently E-N+s(c)≥0. For a coefficient with support s(c), its residual allowance is E-N+s(c).
 
