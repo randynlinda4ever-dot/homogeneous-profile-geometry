@@ -2,17 +2,19 @@
 
 HPG v22 extends the research programme beyond the earlier robust-identification baseline into finite-parameter calibration, weighted inequalities and routing, tensor/kernel structure, algebraic symmetry, weighted cut profiles, and exploratory rank-transposition work related to the Graceful Tree Conjecture.
 
-## Find the actual mathematics
+## Find the mathematics
 
-Start with the **[complete HPG v22 mathematics guide](MATHEMATICS.md)**. It inventories all 18 registered Lean source roots and all eight separate GTC Scratch research modules, summarizes their mathematical contributions, and links directly to the declarations and proof source. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
+Start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)** for researcher-facing mathematical statements, definitions, hypotheses, conclusions, and conditionality. Then use the [complete mathematics and source guide](MATHEMATICS.md) to navigate all 18 registered Lean source roots and the eight separate GTC Scratch modules. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
 
-## Read the research
+## Read the research and status
 
-1. [Mathematical dossier](HPG_v22_Public_Dossier.md)
-2. [Limitations and open questions](LIMITATIONS.md)
-3. [Publication status](PUBLICATION_STATUS.md)
-4. [External-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
-5. [Third-party notices](THIRD_PARTY_NOTICES.md)
+1. [Theorem catalogue — mathematical statements](THEOREM_CATALOGUE.md)
+2. [Complete mathematics/source guide](MATHEMATICS.md)
+3. [Mathematical research dossier](HPG_v22_Public_Dossier.md)
+4. [Limitations and open questions](LIMITATIONS.md)
+5. [Publication status](PUBLICATION_STATUS.md)
+6. [External-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
+7. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Inspect and build the Lean source
 
@@ -30,6 +32,6 @@ The Scratch modules are research-only and are not registered as part of HPGV22Co
 
 ## Release boundaries
 
-The full historical master dossier, internal R20 archive, private workpapers, and full machine-readable audit registers are not included. The root [PROVENANCE.md](../PROVENANCE.md) explains the human/AI contribution record, MIT scope, third-party dependency boundaries, and verification/review limits.
+The full historical master dossier, internal R20 candidate archive, private workpapers, and full machine-readable audit registers are not included. The root [PROVENANCE.md](../PROVENANCE.md) explains the human/AI contribution record, MIT scope, third-party dependency boundaries, and verification/review limits.
 
 No external peer review or independent certification is claimed. The OPEN/PARTIAL status of mathematical dependencies is preserved in [LIMITATIONS.md](LIMITATIONS.md).
