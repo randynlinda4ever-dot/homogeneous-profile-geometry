@@ -8,6 +8,10 @@
 
 HPG studies how complex systems are structured, what can be inferred from partial or imperfect information, which constraints govern their possible states, and how those conclusions can be proved exactly.
 
+## Go straight to the mathematics
+
+**[Open the HPG mathematics index](MATH_INDEX.md)** — direct links to the five stated v21 theorems, v22 research topics, individual Lean source files, and proof-build instructions. If you want the actual mathematics rather than a project overview, start there. You can also jump directly to the [theorem statements and proof arguments](THEOREMS.md), [v21 Lean formalization](formal/README.md), or [v22 Lean source](v22/lean/README.md).
+
 ## A flagship theorem: the sharp threshold for target recovery
 
 Suppose each possible world $h$ predicts a finite answer word $w_h$, and a transcript may contain at most $e_h$ substitutions when explained by that world. Let $t(h)$ be the target associated with $h$, and let $D_H$ denote Hamming distance.
