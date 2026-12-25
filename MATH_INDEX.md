@@ -6,13 +6,7 @@ This page is the shortest route to the actual mathematical content in the reposi
 
 ## Mathematical notation and GitHub rendering
 
-Published Markdown uses GitHub's native math renderer: `$...# HPG mathematics — start here
-
-This page is the shortest route to the actual mathematical content in the repository. It links readable theorem statements, corresponding Lean source, and build instructions. Start with theorem statements; use source links to inspect the machine-checked formalizations.
-
-> **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
-
- for inline expressions and `$` on separate lines around display equations. Keep formulas in UTF-8, put display delimiters on their own lines, and avoid `\\(...\\)` / `\\[...\\]` wrappers in repository Markdown. The documentation check validates delimiter balance, code fences, UTF-8 text, and relative links on every documentation change.
+Published Markdown uses GitHub's native math renderer: `$...$` for inline expressions and display blocks delimited by `$$` on separate lines. Keep source files UTF-8 and leave Unicode symbols intact. The documentation check rejects unbalanced delimiters, malformed code fences, and broken relative links. Use dollar delimiters for repository math rather than LaTeX's backslash-parenthesis or backslash-bracket forms.
 
 ## Human review
 
