@@ -653,7 +653,7 @@ and
 
 For μ ≠ 0, the compactified parameter profile consists of four pieces:
 
-> S₁₀ = {} ([0,∞]×{0}×{0}); ∪({0}×{0}×[0,∞]); ∪({0}×[0,∞]×{∞}); ∪({∞}×{0}×[0,∞]).
+> S₁₀ = ([0,∞]×{0}×{0}); ∪({0}×{0}×[0,∞]); ∪({0}×[0,∞]×{∞}); ∪({∞}×{0}×[0,∞]).
 
 The historical dossier gives explicit witnesses using y = u⁶, x = auᵖ, with z and w determined by the constraints. A representative witness table is:
 
@@ -1019,7 +1019,7 @@ Under these three hypotheses it deduces
 
 The all-n formula is therefore conditional:
 
-> r₍exact₎ = {n²/8, if n even,; (n + 1)²/8, if n odd.}
+> r₍exact₎ = {n²/8 if n even; (n + 1)²/8 if n odd.}
 
 The inequalities in the certificate are assumptions, not hidden axioms and not proved by TrianglePositiveError.lean. In particular, the equal-weight three-leaf positive-error rate remains OPEN, with current interval [1,9/8].
 
