@@ -4,7 +4,7 @@ This page is the shortest route to the actual mathematical content in the reposi
 
 > **Scope note:** A file being present does not mean every claim in it is a completed theorem. The v22 dossier and [limitations register](v22/LIMITATIONS.md) distinguish established, conditional, partial, open, and research-only work. Lean verifies declarations encoded in source under their stated assumptions; it does not certify every surrounding prose claim or an AI performance benefit.
 
-## Mathematical notation and GitHub rendering
+## Mathematical notation (Unicode-first)
 
 All published equations use ordinary Unicode text rather than LaTeX or a math-rendering extension. Mathematical symbols such as ∀, ∈, ≠, ≤, ⇒, ℕ, ℝ, ∑, ∏, ∩, and tensor products are stored directly in UTF-8, with Unicode subscripts and superscripts where available. This keeps equations readable in GitHub file views, previews, and plain-text copies without requiring special Markdown math handling.
 
