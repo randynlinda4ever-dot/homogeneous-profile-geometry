@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="640" viewBox="0 0 1180 640" role="img" aria-label="Finite relation spaces control tensor-sum kernels">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8190a5"/></marker>
+<marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6baf"/></marker>
+</defs>
+<rect x="0" y="0" width="1180" height="640" fill="#ffffff"/>
+<text x="38" y="42" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" fill="#15263f">Finite relation spaces control tensor-sum kernels</text>
+<text x="38" y="72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#66758a">The complete relation space embeds into the term-coordinate space; its tensor image is exactly the kernel.</text>
+<rect x="45" y="155" width="320" height="116" rx="14" fill="#f2f7ff" stroke="#2f6baf" stroke-width="2"/>
+<text x="70" y="195" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#2f6baf">Term-coordinate space</text>
+<text x="70" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" fill="#15263f">⊕ᵢ (Uᵢ ⊗ B)</text>
+<rect x="815" y="155" width="320" height="116" rx="14" fill="#f1f8f7" stroke="#1d8a83" stroke-width="2"/>
+<text x="840" y="195" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#1d8a83">Ambient tensor space</text>
+<text x="840" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" fill="#15263f">A ⊗ B</text>
+<line x1="365" y1="213" x2="806" y2="213" stroke="#2f6baf" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="585" y="194" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#2f6baf">Σᵤ ⊗ idᴮ</text>
+<rect x="45" y="390" width="320" height="112" rx="14" fill="#faf7ff" stroke="#7561a8" stroke-width="2"/>
+<text x="70" y="430" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="700" fill="#7561a8">Relation tensor</text>
+<text x="70" y="468" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="21" font-weight="600" fill="#15263f">R(U) ⊗ B</text>
+<line x1="205" y1="385" x2="205" y2="279" stroke="#7561a8" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="222" y="335" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#7561a8">ιᵣ ⊗ idᴮ</text>
+<rect x="445" y="335" width="640" height="188" rx="18" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="765" y="378" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="18" font-weight="700" fill="#15263f">Exact kernel identity</text>
+<text x="765" y="423" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#1d8a83">ker(Σᵤ ⊗ idᴮ)</text>
+<text x="765" y="458" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="17" font-weight="600" fill="#66758a">=</text>
+<text x="765" y="493" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#7561a8">im(ιᵣ ⊗ idᴮ)</text>
+<text x="765" y="560" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="500" fill="#66758a">The finite-family tensor-sum kernel is the preimage of this relation image.</text>
+<text x="38" y="622" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#66758a">The quotient-coordinate intersection formula adds the exact coordinate maps and surjectivity hypotheses.</text>
+</svg>
