@@ -6,6 +6,18 @@ HPG v22 extends the research programme beyond the earlier robust-identification 
 
 Start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)** for researcher-facing mathematical statements, definitions, hypotheses, conclusions, and conditionality. The [complete declaration index](DECLARATION_INDEX.md) lists all 220 named declarations across the 18 registered core roots with source-line links. Then use the [complete mathematics and source guide](MATHEMATICS.md) to navigate the full package and the eight separate GTC Scratch modules. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
 
+## Comprehensive foundations-to-frontier dossier
+
+The new **[HPG v22 Comprehensive Research Dossier](COMPREHENSIVE_RESEARCH_DOSSIER.md)** brings together the original homogeneous/projective foundations, synchronized observation profiles, finite-n robust identification, the five exact v21 identification results, and the current v22 weighted, tensor, algebraic-symmetry, and GTC research. It marks formalized, conditional, analytical, partial, and open results separately.
+
+The dossier includes nine reproducible SVG diagrams. They are generated from explicit mathematical examples using only Python's standard library—no diffusion imagery or external assets. Rebuild them from this directory with:
+
+~~~sh
+python figures/generate_figures.py
+~~~
+
+The [source snapshot and reconciliation note](COMPREHENSIVE_DOSSIER_SOURCE_SNAPSHOT.md) records the exact public main baseline used for the dossier.
+
 ## Independent review
 
 See the repository's [human review guide](../REVIEW_GUIDE.md) for the recommended reading order, theorem-audit checklist, source map, and verification procedure.
@@ -14,12 +26,13 @@ See the repository's [human review guide](../REVIEW_GUIDE.md) for the recommende
 
 1. [Theorem catalogue — mathematical statements](THEOREM_CATALOGUE.md)
 2. [Complete declaration index — all 220 named declarations](DECLARATION_INDEX.md)
-2. [Complete mathematics/source guide](MATHEMATICS.md)
-3. [Mathematical research dossier](HPG_v22_Public_Dossier.md)
-4. [Limitations and open questions](LIMITATIONS.md)
-5. [Publication status](PUBLICATION_STATUS.md)
-6. [External-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
-7. [Third-party notices](THIRD_PARTY_NOTICES.md)
+3. [Complete mathematics/source guide](MATHEMATICS.md)
+4. [Comprehensive foundations-to-frontier dossier](COMPREHENSIVE_RESEARCH_DOSSIER.md)
+5. [Concise mathematical research dossier](HPG_v22_Public_Dossier.md)
+6. [Limitations and open questions](LIMITATIONS.md)
+7. [Publication status](PUBLICATION_STATUS.md)
+8. [External-source attribution and change notices](EXTERNAL_SOURCE_ATTRIBUTION_AND_CHANGE_NOTICES_R20.md)
+9. [Third-party notices](THIRD_PARTY_NOTICES.md)
 
 ## Inspect and build the Lean source
 
