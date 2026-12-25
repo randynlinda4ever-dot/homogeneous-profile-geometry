@@ -231,11 +231,11 @@ For a vector space B, let ι₍ℛ₎:ℛ(U)↪∏ᵢUᵢ be the inclusion. Tens
 
 The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is the preimage of the relation-tensor image under that embedding.
 
-The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B, let pᵢ:R(U)→ Uᵢ be the ith relation-coordinate map, and let πᵢ:B→ B/Vᵢ be the quotient map. Then
+The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B, let pᵢ:ℛ(U)→ Uᵢ be the ith relation-coordinate map, and let πᵢ:B→ B/Vᵢ be the quotient map. Then
 
 > ker(r ↦ ((pᵢ ⊗ πᵢ)(r))₍i ∈ ι₎) = ⋂₍i ∈ ι₎ (im(id₍ℛ(U)₎ ⊗ ι₍Vᵢ₎) + im(ι₍ker pᵢ₎ ⊗ id₍B₎)),
 
-where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪R(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
+where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪ℛ(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
 
 ## G. Finite group actions, descent, and orbit compression
 
@@ -253,11 +253,11 @@ This is an abstract finite-list uniqueness/descent lemma. The file does not form
 
 > ∑₍i = 1₎ⁿ tᵢ = v and g · v = v (g ∈ G),
 
-form the set 𝒪 of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|O| and proves exact reconstruction:
+form the set 𝒪 of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|𝒪| and proves exact reconstruction:
 
 > ∑₍D ∈ 𝒪₎ ∑₍i = 1₎ⁿ (1/|𝒪|)Dᵢ = v.
 
-The compressed number of terms is n|O|, and |O|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
+The compressed number of terms is n|𝒪|, and |𝒪|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
 
 Writing ρ:G→GL₍ℚ₎(V) for the representation and D₍g₎=(ρ(g)tᵢ)₍i=1₎ⁿ, the distinct orbit is
 
