@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="620" viewBox="0 0 1120 620" role="img" aria-label="Finite-n anchor mass: an exact information calculation">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8190a5"/></marker>
+<marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6baf"/></marker>
+</defs>
+<rect x="0" y="0" width="1120" height="620" fill="#ffffff"/>
+<text x="38" y="42" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" fill="#15263f">Finite-n anchor mass: an exact information calculation</text>
+<text x="38" y="72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#66758a">Illustrative schedule with one subject, five distinct inputs, and n=2 admissible anchor values.</text>
+<rect x="120" y="165" width="110" height="225" rx="8" fill="#1d8a83" stroke="#1d8a83" stroke-width="1"/>
+<text x="175.0" y="148" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1d8a83">5</text>
+<text x="175.0" y="418" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">x₁</text>
+<text x="175.0" y="442" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="600" fill="#1d8a83">anchor</text>
+<rect x="262" y="255" width="110" height="135" rx="8" fill="#1d8a83" stroke="#1d8a83" stroke-width="1"/>
+<text x="317.0" y="238" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1d8a83">3</text>
+<text x="317.0" y="418" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">x₂</text>
+<text x="317.0" y="442" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" font-weight="600" fill="#1d8a83">anchor</text>
+<rect x="404" y="255" width="110" height="135" rx="8" fill="#2f6baf" stroke="#2f6baf" stroke-width="1"/>
+<text x="459.0" y="238" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#2f6baf">3</text>
+<text x="459.0" y="418" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">x₃</text>
+<rect x="546" y="345" width="110" height="45" rx="8" fill="#2f6baf" stroke="#2f6baf" stroke-width="1"/>
+<text x="601.0" y="328" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#2f6baf">1</text>
+<text x="601.0" y="418" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">x₄</text>
+<rect x="688" y="345" width="110" height="45" rx="8" fill="#2f6baf" stroke="#2f6baf" stroke-width="1"/>
+<text x="743.0" y="328" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#2f6baf">1</text>
+<text x="743.0" y="418" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#243248">x₅</text>
+<line x1="100" y1="390" x2="920" y2="390" stroke="#15263f" stroke-width="1.6"/>
+<text x="120" y="130" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#66758a">Input frequencies</text>
+<rect x="770" y="135" width="280" height="255" rx="16" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="798" y="175" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#66758a">Total scheduled slots</text>
+<text x="798" y="210" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="24" font-weight="700" fill="#15263f">N = 13</text>
+<text x="798" y="258" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#66758a">Top-2 anchor mass</text>
+<text x="798" y="292" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" fill="#1d8a83">M = 5 + 3 = 8</text>
+<text x="798" y="340" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="500" fill="#66758a">Effective information</text>
+<text x="798" y="374" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#7561a8">Ieff = 13 − 8 = 5</text>
+<rect x="140" y="480" width="850" height="72" rx="14" fill="#f0f8f4" stroke="#3c8d65" stroke-width="1.6"/>
+<text x="565" y="509" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="15" font-weight="700" fill="#3c8d65">For e = 2 substitutions:  2e = 4 &lt; 5 = Ieff  →  unique target</text>
+<text x="38" y="602" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#66758a">This example illustrates the calibrated-family theorem; the model must still satisfy n-crossing and n-interpolation.</text>
+</svg>

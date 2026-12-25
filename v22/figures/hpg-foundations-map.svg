@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="600" viewBox="0 0 1240 600" role="img" aria-label="HPG: from exact values to structural guarantees">
+<defs>
+<marker id="arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#8190a5"/></marker>
+<marker id="arrowBlue" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6baf"/></marker>
+</defs>
+<rect x="0" y="0" width="1240" height="600" fill="#ffffff"/>
+<text x="38" y="42" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25" font-weight="700" fill="#15263f">HPG: from exact values to structural guarantees</text>
+<text x="38" y="72" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" fill="#66758a">A conceptual map of the major mathematical strands; arrows indicate research connections, not automatic implications.</text>
+<rect x="40" y="130" width="250" height="132" rx="14" fill="#ffffff" stroke="#2f6baf" stroke-width="2.2"/>
+<text x="56" y="160" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#2f6baf">1  Homogeneous values</text>
+<text x="56" y="193" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Pairs modulo nonzero scale</text>
+<text x="56" y="214" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Finite values, infinity, bottom</text>
+<text x="56" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Exact exceptional arithmetic</text>
+<rect x="350" y="130" width="250" height="132" rx="14" fill="#ffffff" stroke="#1d8a83" stroke-width="2.2"/>
+<text x="366" y="160" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#1d8a83">2  Observation profiles</text>
+<text x="366" y="193" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Admissible graph closure</text>
+<text x="366" y="214" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Synchronized limit fibers</text>
+<text x="366" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Stability and realizability</text>
+<rect x="660" y="130" width="250" height="132" rx="14" fill="#ffffff" stroke="#7561a8" stroke-width="2.2"/>
+<text x="676" y="160" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#7561a8">3  Finite information</text>
+<text x="676" y="193" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Schedules and anchor mass</text>
+<text x="676" y="214" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Hamming separation</text>
+<text x="676" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Robust target recovery</text>
+<rect x="970" y="130" width="230" height="132" rx="14" fill="#ffffff" stroke="#d59b2d" stroke-width="2.2"/>
+<text x="986" y="160" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="16" font-weight="700" fill="#d59b2d">4  Weighted structure</text>
+<text x="986" y="193" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Routing and cut prices</text>
+<text x="986" y="214" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Tensor kernels and relations</text>
+<text x="986" y="235" text-anchor="start" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="12" font-weight="400" fill="#66758a">Algebraic symmetry</text>
+<line x1="292" y1="196" x2="344" y2="196" stroke="#66758a" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="602" y1="196" x2="654" y2="196" stroke="#66758a" stroke-width="2" marker-end="url(#arrow)"/>
+<line x1="912" y1="196" x2="964" y2="196" stroke="#66758a" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="180" y="342" width="880" height="144" rx="18" fill="#f4f7fb" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="620" y="378" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="19" font-weight="700" fill="#15263f">Shared proof discipline</text>
+<rect x="280" y="406" width="180" height="42" rx="10" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="370" y="432" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#243248">retain domains</text>
+<rect x="500" y="406" width="180" height="42" rx="10" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="590" y="432" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#243248">synchronize witnesses</text>
+<rect x="720" y="406" width="180" height="42" rx="10" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="810" y="432" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#243248">state exact hypotheses</text>
+<rect x="940" y="406" width="180" height="42" rx="10" fill="#ffffff" stroke="#d9e1ec" stroke-width="1.5"/>
+<text x="1030" y="432" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" font-weight="600" fill="#243248">separate theorem from application</text>
+<line x1="165" y1="265" x2="620" y2="337" stroke="#a9b5c5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="475" y1="265" x2="620" y2="337" stroke="#a9b5c5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="785" y1="265" x2="620" y2="337" stroke="#a9b5c5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<line x1="1085" y1="265" x2="620" y2="337" stroke="#a9b5c5" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="620" y="540" text-anchor="middle" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="14" font-weight="600" fill="#1d8a83">Formal core  •  conditional results  •  analytical research  •  open frontier</text>
+<text x="38" y="582" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10" fill="#66758a">Illustrative overview; consult the theorem catalogue and limitations register for exact logical dependencies.</text>
+</svg>
