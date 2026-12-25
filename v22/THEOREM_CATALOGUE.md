@@ -105,7 +105,7 @@ Sources: [General.lean](lean/src/General.lean), [Main.lean](lean/src/Main.lean),
 
 ## B. Calibrated single-crossing response model
 
-[Main.lean](lean/src/Main.lean) formalizes a related model with an independent nonzero multiplicative calibration for each subject. A response law (V(\theta,x)\) is required to be nonzero and to satisfy the single-crossing condition:
+[Main.lean](lean/src/Main.lean) formalizes a related model with an independent nonzero multiplicative calibration for each subject. A response law $V(\theta,x)$ is required to be nonzero and to satisfy the single-crossing condition:
 $$
 \theta\ne\phi\ \land\ V(\theta,x)V(\phi,y)
 =V(\theta,y)V(\phi,x)\quad\Longrightarrow\quad x=y.
@@ -114,23 +114,25 @@ A world consists of a target $\theta$ and nonzero subject scales $c_s$, and its 
 
 The file proves that agreement and disagreement partition all scheduled slots, that pairwise Hamming disagreement is bounded by the sum of the two worlds' mismatches against a common received transcript, and that the schedule distance is exactly the disagreement count. It also proves the modal-input agreement bound and a calibrated witness attaining that bound. The resulting exact distance is the total schedule length minus the sum of the per-subject maximum input frequencies.
 
-In symbols, with $N=|S||I|$ and
-$
-f_s(x)=\#\{i\in I:q(s,i)=x\},
-\qquad
-m_s=\max_{x\in X}f_s(x),
-$
-the modal-anchor theorem gives
-$
-d_{\min}=N-\sum_{s\in S}m_s.
-$
-The theorem's hypotheses include a pair of distinct target values and the nonzero calibration/single-crossing conditions in `ResponseModel`. Its robust uniqueness corollary uses the strict $2e$ separation rule. Exponential-tilt response models are supplied as a concrete single-crossing instance.
+In symbols, with $N=|S||I|$, define
+$$
+f_s(x)=\#\{i\in I:q(s,i)=x\}.
+$$
+For each subject choose an anchor $a_s\in X$ satisfying the explicit modal condition
+$$
+\forall x\in X,\qquad f_s(x)\le f_s(a_s).
+$$
+Then the exact distance is
+$$
+d_{\min}=N-\sum_{s\in S}f_s(a_s).
+$$
+The theorem assumes these modal anchors are supplied, that the target space contains two distinct target values, and that the nonzero calibration/single-crossing conditions in \`ResponseModel\` hold.
 
 This is a separate formal route from the general n-crossing/n-interpolation abstraction in section A. Read the exact declaration hypotheses in the file before identifying the two frameworks as interchangeable.
 
 ## C. Weighted routing and half-tour inequalities
 
-[HPG_v21_Weighted_Routing_AllN.lean](lean/src/HPG_v21_Weighted_Routing_AllN.lean) works over an arbitrary finite leaf type $I$, with nonnegative weights $w_i\$, spoke lengths/prices $d_i\$, pair prices $e_{ij}\$, and three-site demand prices $\tau_{ij}\$. Define
+[HPG_v21_Weighted_Routing_AllN.lean](lean/src/HPG_v21_Weighted_Routing_AllN.lean) works over an arbitrary finite leaf type $I$, with nonnegative weights $w_i$, spoke lengths/prices $d_i$, pair prices $e_{ij}$, and three-site demand prices $\tau_{ij}$. Define
 $$
 c_{ij}=\begin{cases}0&i=j,\\w_iw_j&i\ne j,\end{cases}
 \quad
@@ -173,19 +175,32 @@ $$
 T-(1-\alpha)S\le\alpha C U.
 $$
 The last implication is conditional on the mass cap. **The spectral mass inequality itself is not proved by these modules.** The balanced and dominant mass-cap lemmas are algebraic consequences once the corresponding mass hypothesis is given.
-
-The two scalar specializations are:
+The two scalar specializations are
 $
 4D\le W^2T
 \quad\Longrightarrow\quad
 D\le\frac{W^2}{4}T,
 $
-and, for a distinguished weight $w$,
+and, for a distinguished leaf of weight $w$,
 $
 4D\le4w(W-w)T
 \quad\Longrightarrow\quad
 D\le w(W-w)T.
 $
+These are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
+
+The two scalar specializations are:
+$$
+4D\le W^2T
+\quad\Longrightarrow\quad
+D\le\frac{W^2}{4}T,
+$$
+and, for a distinguished weight $w$,
+$$
+4D\le4w(W-w)T
+\quad\Longrightarrow\quad
+D\le w(W-w)T.
+$$
 They are consequences of the displayed mass hypotheses; they do not prove those hypotheses.
 
 The same reduction file contains a four-site abstract toy obstruction: its pseudometric and local half-tour constraints hold, but the proposed mass inequality fails (the toy shared price is $5/4$, while the stated uniform-mass value is $4/3$). This is a counterexample to the implication from those local constraints alone; it is explicitly not claimed to be a spectral point.
@@ -202,6 +217,12 @@ $$
 S=\sum_i w_i(W-w_i)d_i.
 $$
 [HPG_v21_Section83_SymmetricPairNormalization.lean](lean/src/HPG_v21_Section83_SymmetricPairNormalization.lean) proves that, for symmetric pair prices, the half-ordered pair sum equals the usual sum over $i<j$. [Section83SymmetricDemandNormalization.lean](lean/src/Section83SymmetricDemandNormalization.lean) proves the analogous identity for symmetric demand prices. These normalize conventions; they do not supply the missing spectral mass theorem.
+For symmetric prices, the two normalizations can be written
+$
+P=\sum_{i<j}w_iw_je_{ij},
+\qquad
+T=\sum_{i<j}w_iw_j\tau_{ij}.
+$
 
 ## E. Heterogeneous star-cap truncation
 
@@ -231,36 +252,36 @@ $$
 Under the stated surjectivity assumptions on each $f_i$ and $g_i$, each individual kernel is further identified with the sum of the two factor-kernel tensor images. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
 
 More explicitly, for a finite index type $\iota$, subspaces $U_i\le A$, and the sum map
-$
+$$
 \Sigma_U:\prod_{i\in\iota}U_i\longrightarrow A,
 \qquad
 \Sigma_U((u_i)_i)=\sum_{i\in\iota}u_i,
-$
+$$
 the complete relation space is
-$
+$$
 \mathcal R(U)=\ker\Sigma_U
 =\left\{(u_i)_i:\sum_i u_i=0\right\}.
-$
-For a vector space $B$, the tensorized sum map has the exact kernel
-$
+$$
+For a vector space $B$, let $\iota_{\mathcal R}:\mathcal R(U)\hookrightarrow\prod_iU_i$ be the inclusion. Tensor exactness gives
+$$
 \ker(\Sigma_U\otimes\operatorname{id}_B)
-=\operatorname{im}(\iota_{\mathcal R}\otimes\operatorname{id}_B),
-\qquad
-\iota_{\mathcal R}:\mathcal R(U)\hookrightarrow\prod_i U_i.
-$
-The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is therefore the preimage of the relation-tensor image under that embedding. The module also proves a full-family quotient-constraint formula: if $V_i\le B$ and $p_i:\mathcal R(U)\to U_i$ is the $i$th relation-coordinate map, then
-$
+=\operatorname{im}(\iota_{\mathcal R}\otimes\operatorname{id}_B).
+$$
+The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is the preimage of the relation-tensor image under that embedding.
+
+The module also proves a full-family quotient-constraint formula. Let $V_i\le B$, let $p_i:\mathcal R(U)\to U_i$ be the $i$th relation-coordinate map, and let $\pi_i:B\to B/V_i$ be the quotient map. Then
+$$
 \ker\!\left(r\mapsto
 \bigl((p_i\otimes\pi_i)(r)\bigr)_{i\in\iota}\right)
 =
 \bigcap_{i\in\iota}
 \left(
-\operatorname{im}(\operatorname{id}\otimes V_i\hookrightarrow B)
+\operatorname{im}(\operatorname{id}_{\mathcal R(U)}\otimes\iota_{V_i})
 +
-\operatorname{im}(\ker p_i\hookrightarrow\mathcal R(U)\;\otimes B)
+\operatorname{im}(\iota_{\ker p_i}\otimes\operatorname{id}_B)
 \right),
-$
-where $\pi_i:B\to B/V_i$ is the quotient map. This is a compact mathematical rendering of the formal kernel identity; see `ker_relationConstraintsMap` for the exact Lean type and all coercions.
+$$
+where $\iota_{V_i}:V_i\hookrightarrow B$ and $\iota_{\ker p_i}:\ker p_i\hookrightarrow\mathcal R(U)$ are the canonical inclusions. This is the mathematical content of \`ker_relationConstraintsMap\`; the Lean declaration specifies the precise range submodules and coercions.
 
 ## G. Finite group actions, descent, and orbit compression
 
@@ -288,14 +309,14 @@ $$
 The compressed number of terms is $n|\mathcal O|$, and $|\mathcal O|\le|G|$. Cap labels are preserved and the averaged terms are equivariant under the group action.
 
 Writing $\rho:G\to\operatorname{GL}_{\mathbb Q}(V)$ for the representation and $D_g=(\rho(g)t_i)_{i=1}^n$, the distinct orbit is
-$
+$$
 \mathcal O=\{D_g:g\in G\},
 \qquad m=|\mathcal O|.
-$
+$$
 Each averaged term is $\bar D_{i}=m^{-1}D_i$ for $D\in\mathcal O$, and the reconstruction theorem is exactly
-$
+$$
 \sum_{D\in\mathcal O}\sum_{i=1}^n\bar D_i=v.
-$
+$$
 The use of the *distinct orbit* is essential: repeated decompositions arising from different group elements are counted only once.
 
 This is an abstract orbit/averaging theorem. The concrete HPG application must still supply a finite Galois extension, the coefficientwise action on local arrays, equivariance of the contraction, and closure of cap classes under nonzero rational scaling. The abstract theorem alone does not prove a fixed point for a concrete HPG fibre.
