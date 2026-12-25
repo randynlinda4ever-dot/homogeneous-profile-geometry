@@ -75,19 +75,21 @@ def check_file(path: Path) -> list[str]:
             display_math_line = line_number if display_math_open else 0
             continue
 
-        if "$$" in line:
+        # Inline code is literal text; math-looking characters inside it do not
+        # participate in delimiter checks.
+        without_code = INLINE_CODE_RE.sub("", line)
+
+        if "$$" in without_code:
             errors.append(
                 f"{relative}:{line_number}: put display-math $$ delimiters on their own lines"
             )
 
-        if NONSTANDARD_MATH_RE.search(line):
+        if NONSTANDARD_MATH_RE.search(without_code):
             errors.append(
                 f"{relative}:{line_number}: use GitHub math delimiters $...$ or $$...$$, "
                 r"not \( \) or \[ \]"
             )
 
-        # Inline code is literal text; dollar signs inside it are not math.
-        without_code = INLINE_CODE_RE.sub("", line)
         if len(INLINE_MATH_RE.findall(without_code)) % 2:
             errors.append(f"{relative}:{line_number}: unmatched inline math $ delimiter")
 
@@ -102,7 +104,8 @@ def check_file(path: Path) -> list[str]:
     # Validate relative Markdown links and images. Anchors are left to GitHub's
     # heading renderer; absolute web/mail links are outside this local check.
     for line_number, line in outside_fence_lines:
-        for match in LINK_RE.finditer(line):
+        markdown_line = INLINE_CODE_RE.sub("", line)
+        for match in LINK_RE.finditer(markdown_line):
             destination = match.group(1)
             if destination.startswith("<") and destination.endswith(">"):
                 destination = destination[1:-1]
