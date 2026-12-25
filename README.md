@@ -26,6 +26,12 @@ The strict inequality is sharp. For example, if one explanation permits one inco
 
 The theorem distinguishes **targets**, not necessarily hidden worlds: two different worlds with the same target do not need to be distinguished. Read the full proof in [THEOREMS.md, Theorem 1](THEOREMS.md#1-exact-target-identification-under-bounded-substitutions), and inspect its Lean declarations in [Identification.lean](formal/HPG21/Identification.lean).
 
+## For AI and machine-learning researchers
+
+HPG is a mathematical research programme, not an AI model or a demonstrated improvement to an existing model. Its possible relevance to AI is exploratory: the work studies structure, dependencies, invariants, information, optimization, and formal guarantees that may help frame questions about model representations and systems of interacting components. No AI accuracy, reasoning, or efficiency gain is claimed. See [Why AI is a possible application](VISION.md#why-ai-is-a-possible-application) and the [v22 research dossier](v22/HPG_v22_Public_Dossier.md).
+
+A useful reading order for a first-time reviewer is: this overview, [the published theorem catalogue](THEOREMS.md), [the v22 research dossier](v22/HPG_v22_Public_Dossier.md), [the limitations and open questions](v22/LIMITATIONS.md), then the relevant Lean source and [verification instructions](VERIFICATION.md) or [v22 reproduction guide](v22/REPRODUCTION.md).
+
 ## Open the proofs in your browser
 
 [**Open HPG in GitHub Codespaces**](https://codespaces.new/randynlinda4ever-dot/homogeneous-profile-geometry)
