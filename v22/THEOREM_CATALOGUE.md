@@ -348,7 +348,7 @@ Eight rank-transposition research modules are published under [lean/Scratch/](le
 
 This catalogue intentionally does not duplicate the module-by-module inventory. Use the [complete mathematics and source guide](MATHEMATICS.md) for all 18 registered roots and the separate Scratch modules, and the [declaration index](DECLARATION_INDEX.md) for all 220 named declarations with direct source-line links.
 
-## N. Verification and publication boundaries
+## M. Verification and publication boundaries
 
 The [reproduction guide](REPRODUCTION.md) records the build commands and historical verification evidence. Check the live [GitHub Actions runs](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the exact commit under review.
 
