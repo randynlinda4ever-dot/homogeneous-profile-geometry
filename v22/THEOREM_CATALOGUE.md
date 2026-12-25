@@ -75,7 +75,7 @@ precludes two different targets from both explaining that transcript within the 
 
 [HPGOrderedTopN.lean](lean/src/HPGOrderedTopN.lean) supplies a deterministic executable alternative to the powerset-based optimizer. Given a caller-supplied ordered list Lₛ, it repeatedly selects a maximum-frequency input and removes it. Theorems `topNOrdered_subset`, `topNOrdered_card_le`, and `topNOrdered_optimal` establish:
 
-> |Tₙ(Lₛ)|≤ n, ∑₍x∈ B₎fₛ(x)≤∑₍x∈ Tₙ(Lₛ)₎fₛ(x)
+> |Tₙ(Lₛ)|≤ n,qquad ∑₍x∈ B₎fₛ(x)≤∑₍x∈ Tₙ(Lₛ)₎fₛ(x)
 
 for every B⊆ Lₛ with |B|≤ n. Here fₛ(x) is the number of scheduled slots querying x.
 
@@ -178,7 +178,7 @@ The same reduction file contains a four-site abstract toy obstruction: its pseud
 
 [HPG_v21_Section83_IncidenceIdentity.lean](lean/src/HPG_v21_Section83_IncidenceIdentity.lean) proves
 
-> W=wᵢ+∑₍j≠ i₎wⱼ, ∑₍j≠ i₎wⱼ=W-wᵢ,
+> W=wᵢ+∑₍j≠ i₎wⱼ,qquad ∑₍j≠ i₎wⱼ=W-wᵢ,
 
 and rewrites the spoke cost as
 
@@ -203,39 +203,39 @@ With B=A· D, the resulting total is bounded by both ambient dimension AD and su
 
 The central tensor exactness statement is: for a linear map f:M→ N and a K-vector space Q, the kernel of the tensor map f⊗id₍Q₎ is exactly the image of the tensor of the original kernel inclusion:
 
-> ker(f⊗id₍Q₎) =im(iota₍f₎⊗id₍Q₎), iota₍f₎:ker f↪ M.
+> ker(f⊗id₍Q₎) =im(ι₍f₎⊗id₍Q₎), ι₍f₎:ker f↪ M.
 
 The file proves tensoring an injective map remains injective, then handles an arbitrary f by factoring it through its range. It also proves the left-tensor analogue.
 
 For an indexed family of coordinate maps fᵢ:M→ Wᵢ and gᵢ:Q→ Xᵢ, the common kernel of the coordinatewise tensor constraints is the intersection of the individual kernels:
 
-> ker(x↦ ((fᵢ⊗ gᵢ)(x))ᵢ) =bigcapᵢker(fᵢ⊗ gᵢ).
+> ker(x↦ ((fᵢ⊗ gᵢ)(x))ᵢ) =⋂ᵢker(fᵢ⊗ gᵢ).
 
 Under the stated surjectivity assumptions on each fᵢ and gᵢ, the individual kernel is the sum of the two factor-kernel tensor images. In particular, the full common-kernel formula is
 
-> ker C = bigcap₍i∈iota₎ (im(id₍M₎⊗iota₍ker gᵢ₎) + im(iota₍ker fᵢ₎⊗id₍Q₎)),
+> ker C = ⋂₍i∈ι₎ (im(id₍M₎⊗ι₍ker gᵢ₎) + im(ι₍ker fᵢ₎⊗id₍Q₎)),
 
-where C(x)=((fᵢ⊗ gᵢ)(x))₍i∈iota₎, iota₍ker gᵢ₎:ker gᵢ↪ Q, and iota₍ker fᵢ₎:ker fᵢ↪ M. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
+where C(x)=((fᵢ⊗ gᵢ)(x))₍i∈ι₎, ι₍ker gᵢ₎:ker gᵢ↪ Q, and ι₍ker fᵢ₎:ker fᵢ↪ M. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
 
-More explicitly, for a finite index type iota, subspaces Uᵢ≤ A, and the sum map
+More explicitly, for a finite index type ι, subspaces Uᵢ≤ A, and the sum map
 
-> Σ₍U₎:∏₍i∈iota₎Uᵢ⟶ A, Σ₍U₎((uᵢ)ᵢ)=∑₍i∈iota₎uᵢ,
+> Σ₍U₎:∏₍i∈ι₎Uᵢ⟶ A, Σ₍U₎((uᵢ)ᵢ)=∑₍i∈ι₎uᵢ,
 
 the complete relation space is
 
-> mathcal R(U)=kerΣ₍U₎ ={(uᵢ)ᵢ:∑ᵢ uᵢ=0}.
+> R(U)=kerΣ₍U₎ ={(uᵢ)ᵢ:∑ᵢ uᵢ=0}.
 
-For a vector space B, let iota₍mathcal R₎:mathcal R(U)↪∏ᵢUᵢ be the inclusion. Tensor exactness gives
+For a vector space B, let ι₍R₎:R(U)↪∏ᵢUᵢ be the inclusion. Tensor exactness gives
 
-> ker(Σ₍U₎⊗id₍B₎) =im(iota₍mathcal R₎⊗id₍B₎).
+> ker(Σ₍U₎⊗id₍B₎) =im(ι₍R₎⊗id₍B₎).
 
 The finite tensor-sum map from the coordinate term tensors is the composition of the injective term-coordinate embedding with this tensorized sum map. Its kernel is the preimage of the relation-tensor image under that embedding.
 
-The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B, let pᵢ:mathcal R(U)→ Uᵢ be the ith relation-coordinate map, and let piᵢ:B→ B/Vᵢ be the quotient map. Then
+The module also proves a full-family quotient-constraint formula. Let Vᵢ≤ B, let pᵢ:R(U)→ Uᵢ be the ith relation-coordinate map, and let πᵢ:B→ B/Vᵢ be the quotient map. Then
 
-> ker!(r↦ ((pᵢ⊗piᵢ)(r))₍i∈iota₎) = bigcap₍i∈iota₎ (im(id₍mathcal R(U)₎⊗iota₍Vᵢ₎) + im(iota₍ker pᵢ₎⊗id₍B₎)),
+> ker!(r↦ ((pᵢ⊗πᵢ)(r))₍i∈ι₎) = ⋂₍i∈ι₎ (im(id₍R(U)₎⊗ι₍Vᵢ₎) + im(ι₍ker pᵢ₎⊗id₍B₎)),
 
-where iota₍Vᵢ₎:Vᵢ↪ B and iota₍ker pᵢ₎:ker pᵢ↪mathcal R(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
+where ι₍Vᵢ₎:Vᵢ↪ B and ι₍ker pᵢ₎:ker pᵢ↪R(U) are the canonical inclusions. This is the mathematical content of `ker_relationConstraintsMap`; the Lean declaration specifies the precise range submodules and coercions.
 
 ## G. Finite group actions, descent, and orbit compression
 
@@ -243,7 +243,7 @@ where iota₍Vᵢ₎:Vᵢ↪ B and iota₍ker pᵢ₎:ker pᵢ↪mathcal R(U) ar
 
 [HPG_v21_Galois_Descent_All_n.lean](lean/src/HPG_v21_Galois_Descent_All_n.lean) represents each summand as a tensor together with a discrete cap label. A coefficient action changes the tensor coordinate but preserves the cap label and list length. If an automorphism fixes the target, maps valid decompositions to valid decompositions, and the target decomposition is unique up to permutation, then the transformed decomposition is a permutation of the original:
 
-> map₍undefined₎sigma(mathcal D)∼mathcal D.
+> map₍σ₎(D)∼D.
 
 This is an abstract finite-list uniqueness/descent lemma. The file does not formalize number fields, tree tensor contractions, or the field-trace construction needed for a concrete HPG application.
 
@@ -253,19 +253,19 @@ This is an abstract finite-list uniqueness/descent lemma. The file does not form
 
 > ∑₍i=1₎ⁿ tᵢ=v and g· v=v (g∈ G),
 
-form the set mathcal O of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|mathcal O| and proves exact reconstruction:
+form the set O of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient 1/|O| and proves exact reconstruction:
 
-> ∑₍D∈mathcal O₎∑₍i=1₎ⁿ 1/|mathcal O|Dᵢ=v.
+> ∑₍D∈O₎∑₍i=1₎ⁿ 1/|O|Dᵢ=v.
 
-The compressed number of terms is n|mathcal O|, and |mathcal O|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
+The compressed number of terms is n|O|, and |O|≤|G|. Cap labels are preserved and the averaged terms are equivariant under the group action.
 
 Writing ρ:G→GL₍ℚ₎(V) for the representation and D₍g₎=(ρ(g)tᵢ)₍i=1₎ⁿ, the distinct orbit is
 
-> mathcal O={D₍g₎:g∈ G}, m=|mathcal O|.
+> O={D₍g₎:g∈ G}, m=|O|.
 
-Each averaged term is bar Dᵢ=m⁻¹Dᵢ for D∈mathcal O, and the reconstruction theorem is exactly
+Each averaged term is D̅ᵢ=m⁻¹Dᵢ for D∈O, and the reconstruction theorem is exactly
 
-> ∑₍D∈mathcal O₎∑₍i=1₎ⁿbar Dᵢ=v.
+> ∑₍D∈O₎∑₍i=1₎ⁿD̅ᵢ=v.
 
 The use of the *distinct orbit* is essential: repeated decompositions arising from different group elements are counted only once.
 
@@ -277,11 +277,11 @@ This is an abstract orbit/averaging theorem. The concrete HPG application must s
 
 > f₁,…,fₘ∈ℚ[x₁,…,xₙ]
 
-and suppose there is a complex common zero x∈mathbb Cⁿ:
+and suppose there is a complex common zero x∈ℂⁿ:
 
 > fⱼ(x)=0 (1≤ j≤ m).
 
-Then there is a common zero y∈ℚ̅ⁿ, where the algebraic closure is represented inside mathbb C, satisfying the same polynomial equations after extending coefficients from ℚ:
+Then there is a common zero y∈ℚ̅ⁿ, where the algebraic closure is represented inside ℂ, satisfying the same polynomial equations after extending coefficients from ℚ:
 
 > fⱼ(y)=0 (1≤ j≤ m).
 
@@ -297,11 +297,11 @@ The cross-pair demand, internal ordered-pair demand, pair-cut demand, and privat
 
 > cross(F)=A(W-A), internal(F)=A²-Q,
 
-> private₍undefined₎alpha(F) =(1-α)(WA-Q).
+> private₍α₎(F) =(1-α)(WA-Q).
 
 Consequently, the exact cut-deficit identity is
 
-> deficit₍undefined₎alpha(F) =α WA-A²/2 +(½-α)Q.
+> deficit₍α₎(F) =α WA-A²/2 +(½-α)Q.
 
 This is a finite rational algebraic identity. Positivity, tensor-cut, or asymptotic conclusions do not follow without additional hypotheses and bridges.
 
@@ -324,7 +324,7 @@ If every coefficient lies in [0,1], then each squared energy is bounded by the c
 
 The normalized corollary, for d>0 and T²≤(md)³, is
 
-> (T/d³)²≤(frac md)³.
+> (T/d³)²≤(m/d)³.
 
 These are finite-array inequalities; they do not by themselves establish a spectral correspondence or close the positive-error rate problem.
 
@@ -332,7 +332,7 @@ These are finite-array inequalities; they do not by themselves establish a spect
 
 [TrianglePositiveError.lean](lean/src/TrianglePositiveError.lean) constructs an explicit integer-weight profile. For n≥2, its leaf weights are
 
-> wᵢ=1+mathbf 1₍{i=0}₎(n mod 2), W=n+(n mod 2).
+> wᵢ=1+1₍{i=0}₎(n mod 2), W=n+(n mod 2).
 
 Thus for even n, all weights are one and W=n; for odd n, one leaf has weight two, the others weight one, and W=n+1. The file proves positivity, the individual bound 2wᵢ≤ W, and existence of a subset F with exactly half the total weight, namely
 
@@ -340,11 +340,11 @@ Thus for even n, all weights are one and W=n; for odd n, one leaf has weight two
 
 For a balanced cut with side weight A=W/2, the defined cut value satisfies
 
-> frac{A(W-A)}2=W²/8.
+> A(W-A)/2=W²/8.
 
 The rate equality is not unconditional. A `RateCertificate n` explicitly assumes the three inequalities
 
-> W²/8≤ r₊, r₊≤ r₍exact₎, r₍exact₎≤ W²/8.
+> W²/8≤ r₊,qquad r₊≤ r₍exact₎, r₍exact₎≤ W²/8.
 
 Under that certificate, the module deduces
 
@@ -352,7 +352,7 @@ Under that certificate, the module deduces
 
 Using W=n for even n and W=n+1 for odd n, this is equivalently
 
-> r₍exact₎= {n²/8, if neven; (n+1)²/8, if nodd.}
+> r₍exact₎= {n²/8, if n even; (n+1)²/8, if n odd.}
 
 The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
 
