@@ -350,6 +350,4 @@ This catalogue intentionally does not duplicate the module-by-module inventory. 
 
 ## M. Verification and publication boundaries
 
-The [reproduction guide](REPRODUCTION.md) records the build commands and historical verification evidence. Check the live [GitHub Actions runs](https://github.com/randynlinda4ever-dot/homogeneous-profile-geometry/actions) for the exact commit under review.
-
-Some declarations use standard Lean axioms, including `propext`, `Quot.sound`, and `Classical.choice`; HPG v22 is not globally axiom-free. The [limitations register](LIMITATIONS.md) records mathematical claim boundaries, while [publication status](PUBLICATION_STATUS.md) records release scope and independent-review status. For source attribution and license scope, see the repository [provenance record](../PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+For build commands and historical verification evidence, use the [reproduction guide](REPRODUCTION.md); for mathematical and axiom boundaries, use the [limitations register](LIMITATIONS.md). Release scope and independent-review status are in [publication status](PUBLICATION_STATUS.md). Source attribution and license scope are covered by the repository [provenance record](../PROVENANCE.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
