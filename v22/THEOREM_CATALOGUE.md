@@ -34,7 +34,7 @@ Let $S$ be a finite set of subjects, $I$ a finite set of scheduled query slots, 
 $$
 q:S\times I\to X.
 $$
-A response world $w$ produces a real-valued response (R(w,s,x)). For a fixed subject $s$, the design mass captured by a finite anchor set $A\subseteq X$ is
+A response world $w$ produces a real-valued response $R(w,s,x)$. For a fixed subject $s$, the design mass captured by a finite anchor set $A\subseteq X$ is
 $$
 m_s(A)=\#\{i\in I:q(s,i)\in A\}.
 $$
@@ -58,8 +58,8 @@ The structure `CalibratedFamily n` in [General.lean](lean/src/General.lean) has 
 Choose $A_s$ with $|A_s|\le n$ and with maximum possible design mass among all sets of at most $n$ inputs for that subject. The formal theorem `exact_minimum_distance` proves both directions:
 $$
 \boxed{
-\min_{\substack{w_1,w_2\\\operatorname{target}$w_1$\ne
-\operatorname{target}$w_2$}}d_q(w_1,w_2)
+\min_{\substack{w_1,w_2\\\operatorname{target}(w_1)\ne
+\operatorname{target}(w_2)}}d_q(w_1,w_2)
 =
 |S||I|-\sum_{s\in S}m_s(A_s)
 }
@@ -89,7 +89,7 @@ for every $B\subseteq L_s$ with $|B|\le n$. Here (f_s(x)) is the number of sched
 
 The exact schedule theorem `exact_minimum_distance_for_ordered_schedule` requires the explicit premise that the supplied list enumerates exactly the queried-input support:
 $$
-\operatorname{toFinset}$L_s$=\{q(s,i):i\in I\}.
+\operatorname{toFinset}(L_s)=\{q(s,i):i\in I\}.
 $$
 Tie-breaking is determined by the supplied order. This selector is opt-in; the powerset-based selector remains the default. The recorded performance observations are synthetic Lean-interpreter measurements, not native-code or production benchmarks.
 
@@ -148,17 +148,17 @@ $$
 $$
 then
 $$
-\boxed{v-$1-\alpha$a\le\alpha D.}
+\boxed{v-(1-\alpha)a\le\alpha D.}
 $$
 The proof is elementary: combine the half-tour upper bound on $v$ with the routing bound and use the sign of $\alpha-1/2\$.
 
 The arbitrary-finite all-$n$ assembly in [HPG_v21_Section83_AllN.lean](lean/src/HPG_v21_Section83_AllN.lean) instantiates $v=T$, $a=S$, and $D=P$, obtaining
 $$
-T-$1-\alpha$S\le\alpha P.
+T-(1-\alpha)S\le\alpha P.
 $$
 If, in addition, $0\le\alpha$ and a spectral pair-mass cap $P\le C\,U$ is supplied, then
 $$
-T-$1-\alpha$S\le\alpha C U.
+T-(1-\alpha)S\le\alpha C U.
 $$
 The last implication is conditional on the mass cap. **The spectral mass inequality itself is not proved by these modules.** The balanced and dominant mass-cap lemmas are algebraic consequences once the corresponding mass hypothesis is given.
 
@@ -193,13 +193,13 @@ With $B=A\cdot D$, the resulting total is bounded by both ambient dimension (AD)
 The central tensor exactness statement is: for a linear map $f:M\to N$ and a $K$-vector space $Q$, the kernel of the tensor map $f\otimes\mathrm{id}_Q$ is exactly the image of the tensor of the original kernel inclusion:
 $$
 \ker(f\otimes\mathrm{id}_Q)
-=\operatorname{im}\big($\ker f$\hookrightarrow M\;\otimes\;Q\big).
+=\operatorname{im}\big((\ker f)\hookrightarrow M\;\otimes\;Q\big).
 $$
 The file proves tensoring an injective map remains injective, then handles an arbitrary $f$ by factoring it through its range. It also proves the left-tensor analogue.
 
 For an indexed family of coordinate maps $f_i:M\to W_i$ and $g_i:Q\to X_i$, the common kernel of the coordinatewise tensor constraints is the intersection of the individual kernels:
 $$
-\ker\big(x\mapsto ($f_i\otimes g_i$$x$)_i\big)
+\ker\big(x\mapsto ((f_i\otimes g_i)(x))_i\big)
 =\bigcap_i\ker(f_i\otimes g_i).
 $$
 Under the stated surjectivity assumptions on each $f_i$ and $g_i$, each individual kernel is further identified with the sum of the two factor-kernel tensor images. The remainder of the module builds the finite-family sum-of-subspaces map, its relation space (tuples whose sum is zero), tensor-product identifications for finite products, the tensor-sum map and its kernel/preimage description, and quotient-coordinate constraints. These latter results have additional finite-family and map hypotheses encoded in their individual declarations; consult the linked source rather than applying the displayed general pattern without those premises.
@@ -220,7 +220,7 @@ This is an abstract finite-list uniqueness/descent lemma. The file does not form
 $$
 \sum_{i=1}^n t_i=v
 \quad\text{and}\quad
-g\cdot v=v\ \ $g\in G$,
+g\cdot v=v\ \ (g\in G),
 $$
 form the set $\mathcal O$ of distinct conjugate ordered decompositions, not the multiset indexed by all group elements. The theorem averages each orbit decomposition with coefficient $1/|\mathcal O|$ and proves exact reconstruction:
 $$
@@ -256,13 +256,13 @@ Q=\sum_{i\in F}w_i^2.
 $$
 The cross-pair demand, internal ordered-pair demand, pair-cut demand, and private cut budget are defined by finite sums. The formal identities are
 $$
-\operatorname{cross}$F$=A(W-A),
+\operatorname{cross}(F)=A(W-A),
 \qquad
-\operatorname{internal}$F$=A^2-Q,
+\operatorname{internal}(F)=A^2-Q,
 $$
 $$
 \operatorname{private}_\alpha(F)
-=$1-\alpha$(WA-Q).
+=(1-\alpha)(WA-Q).
 $$
 Consequently, the exact cut-deficit identity is
 $$
@@ -302,7 +302,7 @@ These are finite-array inequalities; they do not by themselves establish a spect
 
 [TrianglePositiveError.lean](lean/src/TrianglePositiveError.lean) constructs an explicit integer-weight profile. For $n\ge2$, its leaf weights are
 $$
-w_i=1+\mathbf 1_{i=0}$n\bmod2$,\qquad W=n+$n\bmod2$.
+w_i=1+\mathbf 1_{i=0}(n\bmod2),\qquad W=n+(n\bmod2).
 $$
 Thus for even $n$, all weights are one and $W=n$; for odd $n$, one leaf has weight two, the others weight one, and $W=n+1$. The file proves positivity, the individual bound $2w_i\le W$, and existence of a subset with exactly half the total weight. For a balanced cut with side weight $A=W/2$, the defined cut value satisfies
 $$
@@ -318,7 +318,7 @@ Under that certificate, the module deduces
 $$
 r_+=r_{\rm exact}=W^2/8,
 $$
-and hence the piecewise formula $n^2/8$ for even $n$ and ((n+1)^2/8) for odd $n$. The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
+and hence the piecewise formula $n^2/8$ for even $n$ and ($n+1$^2/8) for odd $n$. The three comparisons are hypotheses, not proved by this file. In particular, the module explicitly does **not** settle the equal-three-leaf positive-error problem; the [limitations register](LIMITATIONS.md) records that problem as OPEN.
 
 ## L. GTC rank-transposition research — separate, non-core
 
