@@ -26,7 +26,9 @@ A reviewer interested in a specific theorem can go directly from the catalogue t
 | `formal/` | Earlier HPG v21 Lean formal baseline | Separate project and toolchain configuration from v22 |
 | `THEOREMS.md` | Human-readable v21 theorem statements | Check statements against v21 source |
 | `MATH_INDEX.md` | Cross-version mathematical navigation | Index, not proof source |
-| `v22/README.md` | v22 documentation landing page | Navigation across catalogues, dossier, source maps, status, and reproduction |\n| `v22/THEOREM_CATALOGUE.md` | Concise researcher-facing v22 mathematical statements | Exposition; exact types remain in Lean |\n| `v22/COMPREHENSIVE_RESEARCH_DOSSIER.md` | Full foundations-to-frontier research narrative | Broad exposition; not every claim is a registered Lean theorem |
+| `v22/README.md` | v22 documentation landing page | Navigation across catalogues, dossier, source maps, status, and reproduction |
+| `v22/THEOREM_CATALOGUE.md` | Concise researcher-facing v22 mathematical statements | Exposition; exact types remain in Lean |
+| `v22/COMPREHENSIVE_RESEARCH_DOSSIER.md` | Full foundations-to-frontier research narrative | Broad exposition; not every claim is a registered Lean theorem |
 | `v22/DECLARATION_INDEX.md` | Named declaration inventory with source-line links | Navigation inventory; not a theorem-quality assessment |
 | `v22/MATHEMATICS.md` | v22 source and topic map | Scope and navigation |
 | `v22/LIMITATIONS.md` | Open problems and non-claims | Read alongside any broad application claim |
