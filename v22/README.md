@@ -4,11 +4,12 @@ HPG v22 extends the research programme beyond the earlier robust-identification 
 
 ## Find the mathematics
 
-Start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)** for researcher-facing mathematical statements, definitions, hypotheses, conclusions, and conditionality. Then use the [complete mathematics and source guide](MATHEMATICS.md) to navigate all 18 registered Lean source roots and the eight separate GTC Scratch modules. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
+Start with the **[HPG v22 theorem catalogue](THEOREM_CATALOGUE.md)** for researcher-facing mathematical statements, definitions, hypotheses, conclusions, and conditionality. The [complete declaration index](DECLARATION_INDEX.md) lists all 220 named declarations across the 18 registered core roots with source-line links. Then use the [complete mathematics and source guide](MATHEMATICS.md) to navigate the full package and the eight separate GTC Scratch modules. The repository-wide [HPG mathematics index](../MATH_INDEX.md) links v21 and v22 mathematics from one place; the [v22 research dossier](HPG_v22_Public_Dossier.md) provides the broader research overview.
 
 ## Read the research and status
 
 1. [Theorem catalogue — mathematical statements](THEOREM_CATALOGUE.md)
+2. [Complete declaration index — all 220 named declarations](DECLARATION_INDEX.md)
 2. [Complete mathematics/source guide](MATHEMATICS.md)
 3. [Mathematical research dossier](HPG_v22_Public_Dossier.md)
 4. [Limitations and open questions](LIMITATIONS.md)
